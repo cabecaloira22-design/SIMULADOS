@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulado MFC II — Revisão da Prova Somativa</title>
+<style>
+:root{
+  --bg:#f5f6f8;--card:#fff;--ink:#1d2330;--muted:#5d6676;--line:#e2e5ea;
+  --accent:#1f5fa8;--accent-soft:#e8f0fa;--ok:#1d7a46;--ok-soft:#e5f5ec;
+  --bad:#b3261e;--bad-soft:#fbeaea;--warn:#8a5a00;--warn-soft:#fff5dc;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+header.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0}
+.bar h1{font-size:16px;margin:0;flex:1 1 200px;letter-spacing:.2px}
+.stats{display:flex;gap:14px;align-items:center;font-size:14px;color:var(--muted)}
+.stats b{color:var(--ink)}
+.pct{font-size:20px;font-weight:700;color:var(--accent);min-width:64px;text-align:right}
+.progress{height:4px;background:var(--line)}
+.progress>div{height:100%;width:0;background:var(--accent);transition:width .25s}
+.controls{display:flex;gap:8px;flex-wrap:wrap;padding:14px 0 4px}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-size:14px;color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:7px 12px;font-size:14px}
+.seg button.on{background:var(--accent);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 0 14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-size:13px;color:var(--muted)}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:600}
+.intro{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0;font-size:14px;color:var(--muted)}
+.intro b{color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 16px}
+.qhead{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.qnum{font-weight:700;color:var(--accent)}
+.tag{font-size:12px;background:var(--accent-soft);color:var(--accent);padding:2px 8px;border-radius:999px}
+.tag.sub{background:#f0f1f4;color:var(--muted)}
+.stem{margin:0 0 12px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:0 0 8px;font-size:15px;color:var(--ink)}
+.opt:hover:not([disabled]){border-color:var(--accent);background:#fafcff}
+.opt .l{font-weight:700;min-width:18px;color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .l{color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .l{color:var(--bad)}
+.opt[disabled]{cursor:default}
+.exp{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;font-size:15px}
+.exp.show{display:block}
+.verdict{font-weight:700;margin-bottom:6px}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.exp p{margin:6px 0}
+.exp ul{margin:6px 0;padding-left:20px}
+.key{background:var(--accent-soft);border-left:3px solid var(--accent);padding:8px 10px;border-radius:6px;margin:10px 0 6px;font-size:14px}
+.alert{background:var(--warn-soft);border-left:3px solid var(--warn);padding:8px 10px;border-radius:6px;margin:10px 0 6px;font-size:14px;color:#4d3400}
+.src{font-size:13px;color:var(--muted);margin-top:8px}
+.finish{text-align:center;margin:8px 0 40px}
+.result{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin:16px 0}
+.result h2{margin:0 0 8px;font-size:18px}
+.result table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.result td,.result th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.result th{color:var(--muted);font-weight:600}
+.hidden{display:none!important}
+footer{font-size:12px;color:var(--muted);text-align:center;padding:10px 0 40px}
+@media (max-width:560px){.bar h1{font-size:15px}.pct{font-size:18px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <h1>Simulado MFC II — Prova Somativa</h1>
+      <div class="stats">
+        <span>Respondidas <b id="sAns">0</b>/<b id="sTot">0</b></span>
+        <span id="sHitWrap">Acertos <b id="sHit">0</b></span>
+        <span class="pct" id="sPct">—</span>
+      </div>
+    </div>
+  </div>
+  <div class="progress"><div id="prog"></div></div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <b>28 questões</b> montadas a partir dos pontos de revisão passados pelo professor. Cada questão traz explicação baseada nas diretrizes vigentes (SBC/SBH/SBN 2025, SBD, Diretriz de Dislipidemias 2025, Ministério da Saúde) e na abordagem da MFC.
+    <b>Modo estudo</b>: correção imediata e porcentagem de acertos ao vivo. <b>Modo prova</b>: correção só ao finalizar.
+    Onde o gabarito do professor diverge da diretriz, há um aviso em amarelo.
+  </div>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Modo">
+      <button id="mStudy" class="on">Modo estudo</button>
+      <button id="mExam">Modo prova</button>
+    </div>
+    <button class="btn" id="bShuffle">Embaralhar questões</button>
+    <button class="btn" id="bWrong">Refazer só as erradas</button>
+    <button class="btn" id="bReset">Reiniciar</button>
+  </div>
+  <div class="chips" id="chips"></div>
+
+  <div id="list"></div>
+
+  <div class="finish"><button class="btn primary hidden" id="bFinish">Finalizar e corrigir</button></div>
+  <div id="result"></div>
+  <footer>Material de estudo. Confira sempre o texto integral das diretrizes citadas.</footer>
+</main>
+
+<script>
+const L = ['A','B','C','D','E'];
+const Q = [
+/* ================= DIABETES ================= */
+{t:'Diabetes', s:'Diagnóstico de DM2',
+q:`Homem, 52 anos, assintomático, comparece à UBS para check-up. Exames coletados na <b>mesma amostra</b>: glicemia de jejum 135 mg/dL e HbA1c 6,9%. Qual a conduta diagnóstica mais adequada?`,
+o:[`Repetir a glicemia de jejum em outro dia antes de qualquer conclusão`,
+`Solicitar TOTG 75 g, pois a HbA1c isolada não diagnostica diabetes`,
+`Classificar como pré-diabetes e reavaliar em 1 ano`,
+`Confirmar o diagnóstico de DM2, pois há dois testes diferentes alterados`,
+`Solicitar peptídeo C e anti-GAD antes de firmar o diagnóstico`],
+c:3,
+e:`<p>Critérios diagnósticos (SBD/ADA): <b>GJ ≥126 mg/dL</b>, <b>HbA1c ≥6,5%</b>, glicemia 2 h no TOTG ≥200 mg/dL (a SBD também aceita 1 h ≥209 mg/dL) ou glicemia ao acaso ≥200 mg/dL com sintomas clássicos.</p>
+<p>Sem hiperglicemia inequívoca, são necessários <b>dois resultados alterados</b>, que podem ser <b>dois testes diferentes na mesma amostra</b> (caso da questão) ou o mesmo teste em duas amostras. GJ 135 + HbA1c 6,9% fecham o diagnóstico em uma única consulta.</p>
+<p>Se os testes fossem discordantes (um alterado e outro normal), repete-se o teste alterado. Peptídeo C e anti-GAD ficam para dúvida sobre o tipo de diabetes (jovem, magro, cetose, perda de peso rápida).</p>`,
+k:`Dois exames diferentes alterados na mesma amostra = DM confirmado, sem necessidade de repetir.`,
+f:`Diretriz da Sociedade Brasileira de Diabetes (capítulo de diagnóstico); ADA Standards of Care in Diabetes 2025, seção 2.`},
+
+{t:'Diabetes', s:'Insulinização e sulfonilureias',
+q:`Mulher, 61 anos, DM2 há 12 anos, em uso de metformina 2 g/dia e glibenclamida 10 mg/dia, HbA1c 9,4%. Será iniciada insulina NPH ao deitar. Qual medicamento deve ser reconsiderado (reduzido ou suspenso), principalmente ao intensificar a insulinoterapia, pelo potencial de hipoglicemia?`,
+o:[`Metformina`,`Glibenclamida`,`Losartana`,`Sinvastatina`,`Dapagliflozina`],
+c:1,
+e:`<p>Sulfonilureias estimulam a secreção de insulina <b>independentemente da glicemia</b>, somando efeito hipoglicemiante ao da insulina exógena. A glibenclamida é a pior delas: meia-vida longa, metabólitos ativos de eliminação renal, maior risco em idosos e na DRC.</p>
+<p>Ao iniciar insulina basal: <b>mantém-se a metformina</b> (reduz a dose de insulina e o ganho de peso) e <b>reavalia-se a sulfonilureia</b>, que costuma ser suspensa ao avançar para esquema basal-plus/basal-bolus. Se mantida na fase basal, preferir gliclazida MR ou glimepirida em dose reduzida. iSGLT2 e arGLP-1 podem ser mantidos (baixo risco de hipoglicemia).</p>`,
+k:`Insulina + sulfonilureia = maior risco de hipoglicemia. Metformina fica; sulfonilureia é reconsiderada.`,
+f:`Diretriz SBD (tratamento farmacológico do DM2 e insulinoterapia); ADA Standards of Care 2025, seção 9.`},
+
+{t:'Diabetes', s:'Rastreamento da retinopatia',
+q:`Sobre o rastreamento da retinopatia diabética (fundoscopia ou retinografia), assinale a alternativa correta:`,
+o:[`No DM1 e no DM2, iniciar 5 anos após o diagnóstico`,
+`No DM1, iniciar ao diagnóstico; no DM2, 5 anos após o diagnóstico`,
+`No DM1, iniciar 5 anos após o diagnóstico; no DM2, já no momento do diagnóstico`,
+`Só é necessário quando o paciente referir baixa de acuidade visual`,
+`No DM2, é dispensável se a HbA1c estiver abaixo de 7%`],
+c:2,
+e:`<p>No <b>DM1</b>, o início é bem definido e as complicações microvasculares raramente surgem nos primeiros anos: primeiro exame <b>5 anos após o diagnóstico</b>. No <b>DM2</b>, o diagnóstico costuma ser tardio (anos de hiperglicemia silenciosa), por isso o exame é feito <b>já ao diagnóstico</b>.</p>
+<p>Depois, anual (intervalo de 1 a 2 anos pode ser considerado se exames normais e bom controle). A retinopatia pode ser <b>assintomática por longo período</b>, de modo que não se espera queixa visual para rastrear. A mesma lógica temporal vale para a doença renal (RAC + TFGe) e a neuropatia (monofilamento).</p>`,
+k:`DM1: 5 anos após o diagnóstico. DM2: imediatamente. Depois, anual.`,
+f:`Diretriz SBD (retinopatia diabética); ADA Standards of Care 2025, seção 12.`},
+
+{t:'Diabetes', s:'iSGLT2 no idoso com DRC',
+q:`Homem, 74 anos, DM2 há 15 anos, em uso de metformina 1.500 mg/dia e losartana 100 mg/dia. HbA1c 7,6%, TFGe 38 mL/min/1,73 m², relação albumina/creatinina urinária 420 mg/g. Qual a melhor conduta para controle glicêmico e proteção renal?`,
+o:[`Suspender a metformina e iniciar glibenclamida`,
+`Associar iSGLT2 (dapagliflozina 10 mg ou empagliflozina 10 mg) e reduzir a metformina para no máximo 1.000 mg/dia`,
+`Iniciar pioglitazona`,
+`iSGLT2 está contraindicado, pois a TFGe é menor que 45`,
+`Suspender a losartana por causa da albuminúria`],
+c:1,
+e:`<p>Os iSGLT2 têm benefício renal e cardiovascular <b>independente do efeito glicêmico</b> (DAPA-CKD, EMPA-KIDNEY, CREDENCE). Podem ser <b>iniciados com TFGe ≥20 mL/min/1,73 m²</b> e mantidos mesmo se a TFGe cair abaixo disso, até a diálise, salvo intolerância. Com TFG baixa, o efeito na HbA1c diminui, mas a proteção renal se mantém.</p>
+<p>Metformina: com TFGe 30–44, dose máxima de 1.000 mg/dia; abaixo de 30, suspender. O BRA em dose máxima deve ser <b>mantido</b> (é nefroprotetor na albuminúria).</p>
+<p>Cuidados no idoso: queda inicial de até ~30% da TFG é esperada (efeito hemodinâmico), risco de depleção de volume (reavaliar diuréticos), infecção genital, cetoacidose euglicêmica (suspender 3 dias antes de cirurgias). Se a albuminúria persistir, considerar finerenona e/ou arGLP-1 (semaglutida).</p>`,
+k:`DM2 + DRC com TFGe ≥20 = iSGLT2 (dapagliflozina/empagliflozina).`,
+f:`Diretriz SBD de Doença Renal do Diabetes (atualização 2026); KDIGO 2022 Diabetes in CKD.`},
+
+{t:'Diabetes', s:'iSGLT2: limite de TFG',
+q:`Mulher, 56 anos, DM2, TFGe caiu de 72 para 46 mL/min/1,73 m² em 2 anos, RAC 180 mg/g, em uso de metformina e enalapril em dose máxima. HbA1c 7,4%. Sobre a introdução de um iSGLT2, é correto afirmar:`,
+o:[`Só pode ser iniciado se a TFGe for ≥60 mL/min/1,73 m²`,
+`É contraindicado em associação com IECA`,
+`Deve ser suspenso se a TFGe cair 10% após o início`,
+`Pode ser iniciado com TFGe ≥20 e mantido mesmo que a TFGe caia abaixo desse valor, até a diálise, salvo intolerância`,
+`Só traz benefício se a HbA1c for maior que 9%`],
+c:3,
+e:`<p>Paciente com DM2, mais de 50 anos e declínio progressivo da função renal com albuminúria: indicação clássica de iSGLT2, <b>independentemente da HbA1c</b>.</p>
+<ul><li>Início: TFGe ≥20 mL/min/1,73 m².</li>
+<li>Manutenção: continuar mesmo abaixo de 20, até terapia renal substitutiva, se tolerado.</li>
+<li>Queda inicial de TFG de até ~30% nas primeiras semanas é hemodinâmica e esperada: não suspender.</li>
+<li>Associação com IECA/BRA é recomendada (efeitos aditivos).</li></ul>`,
+k:`Limite para iniciar iSGLT2: TFGe ≥20. Não precisa de HbA1c alta para indicar.`,
+f:`KDIGO 2022; ISN, CKM SGLT2i Nuts and Bolts (2025); Diretriz SBD de Doença Renal do Diabetes.`},
+
+/* ================= HIPERTENSÃO ================= */
+{t:'Hipertensão', s:'Estágio 1: confirmação diagnóstica',
+q:`Homem, 44 anos, assintomático, sem comorbidades. Na primeira consulta, média de duas medidas: 148/94 mmHg. Exame físico normal. Segundo a Diretriz Brasileira de Hipertensão Arterial 2025, a melhor conduta é:`,
+o:[`Diagnosticar HAS e iniciar terapia dupla em combinação fixa`,
+`Confirmar com medidas fora do consultório (MAPA ou MRPA), pela possibilidade de hipertensão do avental branco`,
+`Encaminhar ao cardiologista`,
+`Considerar PA normal e reavaliar em 1 ano`,
+`Iniciar hidroclorotiazida e reavaliar em 1 semana`],
+c:1,
+e:`<p>Classificação 2025 (consultório): normal &lt;120/80; <b>pré-hipertensão 120–139 e/ou 80–89</b>; HAS estágio 1 140–159/90–99; estágio 2 160–179/100–109; estágio 3 ≥180/110.</p>
+<p>Uma única consulta com PA em estágio 1, sem lesão de órgão-alvo e sem alto risco, <b>não fecha diagnóstico</b>: a diretriz recomenda confirmação com <b>MAPA</b> (média de 24 h ≥130/80) ou <b>MRPA</b> (média ≥130/80). Isso identifica a <b>hipertensão do avental branco</b> (alta no consultório, normal fora) e a hipertensão mascarada.</p>
+<p>No estágio 2 a probabilidade de HAS sustentada é alta, e no estágio 3 inicia-se tratamento de imediato. Meta pressórica da nova diretriz: &lt;130/80 mmHg para todos os hipertensos.</p>`,
+k:`HAS estágio 1 em uma consulta = MAPA/MRPA para excluir avental branco.`,
+f:`Diretriz Brasileira de Hipertensão Arterial 2025 (SBC/SBH/SBN).`},
+
+{t:'Hipertensão', s:'HAS resistente',
+q:`Mulher, 58 anos, em uso de losartana 100 mg, anlodipino 10 mg e clortalidona 25 mg há 6 meses. Técnica de medida e adesão verificadas; MAPA confirma média de 24 h de 146/90 mmHg. Potássio 3,6 mEq/L. Qual a conduta mais adequada?`,
+o:[`Trocar a clortalidona por furosemida`,
+`Associar atenolol como 4º fármaco de escolha`,
+`Associar enalapril à losartana`,
+`Classificar como HAS resistente, investigar causas secundárias (SAOS, hiperaldosteronismo primário, DRC, uso de AINE) e associar espironolactona como 4º fármaco`,
+`Aumentar o anlodipino para 20 mg`],
+c:3,
+e:`<p><b>HAS resistente</b>: PA acima da meta com 3 classes em doses otimizadas, incluindo um diurético (preferir tiazídico-símile), ou PA controlada com 4 ou mais fármacos. Antes do rótulo, excluir pseudorresistência: técnica de medida, adesão, avental branco (MAPA), doses subótimas.</p>
+<p>Investigar causas secundárias, em especial <b>hiperaldosteronismo primário</b> (frequente nesse grupo) e <b>SAOS</b>, além de DRC e drogas (AINE, descongestionantes, corticoide, álcool).</p>
+<p>4ª droga de escolha: <b>espironolactona 25–50 mg</b> (estudo PATHWAY-2), monitorando potássio e creatinina. Faz sentido fisiopatológico: grande parte desses pacientes tem excesso de aldosterona. Betabloqueador fica como alternativa. IECA + BRA é associação contraindicada. HAS refratária: sem controle com 5 ou mais fármacos.</p>`,
+k:`3 drogas (com diurético) otimizadas e sem controle = HAS resistente, investigar secundária e 4ª droga é a espironolactona.`,
+f:`Diretriz Brasileira de Hipertensão Arterial 2025; Williams B et al., PATHWAY-2, Lancet 2015.`},
+
+{t:'Hipertensão', s:'Hiperaldosteronismo primário',
+q:`Na investigação de hiperaldosteronismo primário em paciente com HAS resistente em uso de espironolactona, qual o exame de rastreamento e o cuidado pré-analítico mais importante?`,
+o:[`Cortisol salivar noturno, mantendo a espironolactona`,
+`TC de adrenais como primeiro exame`,
+`Relação aldosterona/renina, suspendendo a espironolactona por cerca de 4 a 6 semanas e corrigindo a hipocalemia antes da coleta`,
+`Metanefrinas plasmáticas livres`,
+`Teste de supressão com 1 mg de dexametasona`],
+c:2,
+e:`<p>O rastreamento é a <b>relação aldosterona/renina (RAR)</b>: aldosterona sérica dividida pela atividade de renina plasmática (ou concentração direta de renina), coletadas juntas, de preferência pela manhã.</p>
+<p>A <b>espironolactona (e a eplerenona) eleva a renina</b> e pode causar falso-negativo: em geral, suspende-se por <b>pelo menos 4 semanas</b> (4–6) antes da coleta, substituindo por fármacos com pouca interferência (anlodipino, hidralazina, doxazosina, verapamil). A <b>hipocalemia reduz a aldosterona</b> e também deve ser corrigida.</p>
+<p>RAR elevada (com renina suprimida) leva a teste confirmatório (sobrecarga salina, captopril), depois TC de adrenais e, se candidato a cirurgia, cateterismo de veias adrenais. O guideline da Endocrine Society de 2025 passou a recomendar o rastreio em todos os hipertensos.</p>`,
+k:`Exame de escolha: relação aldosterona/renina. Suspender espironolactona por cerca de 4 semanas.`,
+f:`Endocrine Society, Primary Aldosteronism Guideline (J Clin Endocrinol Metab, 2025); Diretriz Brasileira de HAS 2025.`},
+
+{t:'Hipertensão', s:'Diretriz 2025: pré-hipertensão',
+q:`A Diretriz Brasileira de HAS 2025 passou a classificar como pré-hipertensão PAS 120–139 e/ou PAD 80–89 mmHg (antes, a pré-hipertensão começava em 130/85). Do ponto de vista epidemiológico, reduzir o ponto de corte da categoria de risco:`,
+o:[`Aumenta a especificidade e reduz os falsos positivos`,
+`Reduz a sensibilidade e aumenta os falsos negativos`,
+`Aumenta a sensibilidade, reduz a especificidade e aumenta os falsos positivos`,
+`Não altera sensibilidade nem especificidade`,
+`Aumenta o valor preditivo positivo`],
+c:2,
+e:`<p>Quando o ponto de corte de um teste é <b>reduzido</b>, mais pessoas passam a ser classificadas como "positivas": a <b>sensibilidade aumenta</b> (menos falsos negativos), mas a <b>especificidade cai</b> e os <b>falsos positivos aumentam</b>. O valor preditivo positivo tende a cair.</p>
+<p>Na MFC, isso conversa com a <b>prevenção quaternária</b>: mais pessoas rotuladas, risco de medicalização. Para a pré-hipertensão, a conduta é principalmente não medicamentosa (MEV, controle de peso, sódio, álcool, atividade física, sono) e estratificação do risco cardiovascular.</p>`,
+w:`Na anotação de revisão consta "de 120-139 para 120-129", mas o que mudou foi o contrário: na diretriz de 2020, 120–129/80–84 era "PA normal" e a pré-hipertensão era 130–139/85–89. Em 2025, a pré-hipertensão passou a ser <b>120–139/80–89</b> (o início da faixa caiu de 130 para 120).`,
+k:`Corte mais baixo = mais sensibilidade, menos especificidade, mais falsos positivos.`,
+f:`Diretriz Brasileira de Hipertensão Arterial 2025 (SBC/SBH/SBN); Diretriz de 2020 para comparação.`},
+
+/* ================= RISCO CV / DISLIPIDEMIA ================= */
+{t:'Risco CV e dislipidemia', s:'Calculadora PREVENT',
+q:`As diretrizes brasileiras de 2025 (HAS e dislipidemias) adotaram o escore PREVENT para estratificar o risco cardiovascular. Em qual paciente a calculadora <b>NÃO</b> deve ser utilizada?`,
+o:[`Mulher, 45 anos, hipertensa, sem doença cardiovascular`,
+`Homem, 62 anos, tabagista, sem doença cardiovascular`,
+`Homem, 58 anos, com infarto agudo do miocárdio há 2 anos`,
+`Mulher, 70 anos, com DRC estágio 3a`,
+`Homem, 40 anos, dislipidêmico, sem outras comorbidades`],
+c:2,
+e:`<p>O PREVENT (AHA) é uma ferramenta de <b>prevenção primária</b>, validada para <b>30 a 79 anos</b>. Inclui idade, sexo, colesterol total e HDL, PAS, tratamento anti-hipertensivo, estatina, DM, tabagismo, TFGe e IMC, estimando risco de DCV total, DAC, AVC e IC em 10 e 30 anos.</p>
+<p><b>Não se usa</b> em quem já tem doença cardiovascular aterosclerótica estabelecida (IAM, AVC, DAOP sintomática), doença subclínica grave, DRC terminal ou expectativa de vida muito limitada: esses pacientes já são automaticamente de alto, muito alto ou extremo risco. A DRC 3a não impede o uso (a TFGe é uma das variáveis).</p>`,
+k:`PREVENT = prevenção primária, 30 a 79 anos. Evento cardiovascular prévio = não calcular.`,
+f:`Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose 2025 (SBC); Diretriz Brasileira de HAS 2025.`},
+
+{t:'Risco CV e dislipidemia', s:'DAOP: muito alto risco',
+q:`Homem, 64 anos, DM2, hipertenso, tabagista (40 maços-ano), com claudicação intermitente e índice tornozelo-braquial de 0,7. LDL 128 mg/dL, sem estatina. Classificação de risco e conduta:`,
+o:[`Risco intermediário: calcular o PREVENT antes de decidir`,
+`Muito alto risco (doença aterosclerótica estabelecida): estatina de alta potência (atorvastatina 40–80 mg ou rosuvastatina 20–40 mg), considerar associar ezetimiba para meta de LDL <50 mg/dL, cessação do tabagismo`,
+`Baixo risco: apenas MEV`,
+`Alto risco: sinvastatina 10 mg`,
+`Muito alto risco: fibrato como primeira escolha`],
+c:1,
+e:`<p>DAOP sintomática (claudicação, ITB &lt;0,9) é <b>doença aterosclerótica estabelecida</b>: não se calcula escore. Pelo gabarito do professor, é <b>muito alto risco</b>, com metas da diretriz 2025 de <b>LDL &lt;50 mg/dL</b> e não-HDL &lt;80 mg/dL.</p>
+<p>Estatinas de alta potência: <b>atorvastatina 40–80 mg</b>, <b>rosuvastatina 20–40 mg</b>; sinvastatina 40 mg + ezetimiba 10 mg tem potência equivalente. Para ir de 128 a &lt;50 mg/dL é preciso reduzir cerca de 60%, mais que a estatina isolada costuma alcançar (~50%): por isso a diretriz 2025 estimula a <b>terapia combinada desde o início</b> em alto, muito alto e extremo risco.</p>
+<p>Também: cessação do tabagismo (prioridade máxima), antiagregação plaquetária, exercício supervisionado, controle de PA e glicemia (iSGLT2/arGLP-1 com benefício cardiovascular).</p>`,
+w:`Pela Diretriz de Dislipidemias 2025, um evento cardiovascular maior associado a duas ou mais condições de alto risco (aqui: DM e tabagismo) pode levar à categoria <b>risco extremo</b> (LDL &lt;40 mg/dL). Na prova do professor, a resposta esperada é <b>muito alto risco</b>.`,
+k:`Diabético, tabagista com DAOP = muito alto risco, estatina de alta potência (± ezetimiba).`,
+f:`Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose 2025 (SBC).`},
+
+{t:'Risco CV e dislipidemia', s:'LDL elevado sem outros riscos',
+q:`Mulher, 38 anos, sem comorbidades, não tabagista, PA normal, IMC 26, sedentária e com dieta rica em ultraprocessados. Exame de rotina: LDL 192 mg/dL. De acordo com o gabarito defendido pelo professor, qual a conduta inicial?`,
+o:[`Iniciar rosuvastatina 20 mg + ezetimiba 10 mg`,
+`Iniciar fibrato`,
+`Mudança de estilo de vida (dieta, atividade física, perda de peso), investigação de causas secundárias e reavaliação do perfil lipídico`,
+`Encaminhar ao cardiologista`,
+`Nenhuma conduta, pois não há outros fatores de risco`],
+c:2,
+e:`<p>Gabarito do professor: <b>MEV</b> como conduta inicial em paciente sem outros fatores de risco, com reavaliação do perfil lipídico. Antes de tudo, excluir causas secundárias: hipotireoidismo, síndrome nefrótica, colestase, DM, drogas (corticoide, retinoides, progestágenos, imunossupressores).</p>
+<p>Pontos que a questão pode cobrar: LDL ≥190 mg/dL deve levantar suspeita de <b>hipercolesterolemia familiar</b> (critérios da Dutch Lipid Clinic Network, história familiar de DAC precoce, xantomas, arco corneano) e merece rastreamento em cascata dos familiares.</p>`,
+w:`<b>Divergência com a diretriz:</b> a Diretriz de Dislipidemias 2025 classifica <b>LDL ≥190 mg/dL como alto risco por si só</b> (sem necessidade de escore), e a recomendação formal é estatina de alta potência (redução ≥50%, meta LDL &lt;70 mg/dL). Na prova do professor marque MEV; em ENAMED e residência, marque estatina.`,
+k:`Prova do professor: LDL alto isolado = MEV. Diretriz: LDL ≥190 = alto risco e estatina.`,
+f:`Diretriz Brasileira de Dislipidemias e Prevenção da Aterosclerose 2025 (SBC); orientação do professor na revisão.`},
+
+/* ================= OBESIDADE ================= */
+{t:'Obesidade', s:'Limitações do IMC',
+q:`Homem, 28 anos, praticante de musculação, IMC 31 kg/m², circunferência abdominal 84 cm, relação cintura-estatura 0,46. Sem queixas. Sobre o diagnóstico de obesidade, é correto afirmar:`,
+o:[`Tem obesidade grau I, pois IMC ≥30 é suficiente para o diagnóstico`,
+`O IMC é o padrão-ouro para quantificar a adiposidade`,
+`Deve iniciar arGLP-1 imediatamente`,
+`O IMC isolado não confirma excesso de adiposidade; deve ser confirmado por outra medida (circunferência abdominal, relação cintura-estatura, relação cintura-quadril) ou por medida direta da gordura corporal`,
+`A relação cintura-estatura não tem utilidade clínica`],
+c:3,
+e:`<p>O IMC é um marcador substituto: não distingue massa magra de massa gorda nem mostra a distribuição da gordura. Em pessoas musculosas, superestima a adiposidade; em idosos com sarcopenia, pode subestimar.</p>
+<p>A Comissão do Lancet Diabetes &amp; Endocrinology (2025) recomenda confirmar o excesso de adiposidade com <b>pelo menos uma medida antropométrica</b> (circunferência abdominal, relação cintura-quadril ou <b>relação cintura-estatura &gt;0,5</b>) ou com medida direta (DEXA, bioimpedância). Com IMC &gt;40, o excesso de adiposidade pode ser presumido.</p>
+<p>Neste paciente, CA e RCE normais sugerem que o IMC elevado reflete massa muscular.</p>`,
+k:`IMC não deve ser o único parâmetro: confirmar com CA ou RCE (>0,5) ou composição corporal.`,
+f:`Rubino F et al. Definition and diagnostic criteria of clinical obesity. Lancet Diabetes Endocrinol, 2025; ABESO/SBEM.`},
+
+{t:'Obesidade', s:'Obesidade clínica x pré-clínica',
+q:`Paciente A: mulher, 47 anos, IMC 36, CA 108 cm, com dor e limitação para caminhar por gonartrose bilateral, dispneia aos pequenos esforços e dificuldade nas atividades de vida diária. Paciente B: mulher, 39 anos, IMC 33, CA 98 cm, sem disfunção orgânica nem limitações. Assinale a correta:`,
+o:[`Ambas têm obesidade clínica e devem receber o mesmo tratamento`,
+`A paciente B tem obesidade clínica, pois tem IMC >30`,
+`A paciente A tem obesidade clínica, com indicação de tratamento mais intensivo e precoce (incluindo farmacológico); a paciente B tem obesidade pré-clínica, em que se prioriza MEV, monitorização e prevenção de progressão`,
+`Obesidade pré-clínica não exige nenhuma abordagem`,
+`A distinção entre clínica e pré-clínica depende apenas do grau de IMC`],
+c:2,
+e:`<p><b>Obesidade clínica</b>: doença crônica em que o excesso de adiposidade causa <b>alteração de função de órgãos/tecidos</b> (ex.: IC, apneia, DRGE, esteatose, gonartrose) e/ou <b>limitação das atividades de vida diária, mobilidade ou vida social</b>. Indica tratamento ativo e precoce, com farmacoterapia (arGLP-1, tirzepatida) e, quando indicado, cirurgia, além de MEV.</p>
+<p><b>Obesidade pré-clínica</b>: excesso de adiposidade confirmado, com funções preservadas e sem limitação no momento, mas com risco aumentado. Abordagem: MEV, aconselhamento, monitorização periódica e prevenção de progressão; farmacoterapia pode ser considerada em casos selecionados de alto risco.</p>
+<p>A classificação depende da <b>repercussão funcional</b>, não do valor do IMC.</p>`,
+k:`Clínica = disfunção orgânica ou limitação de vida diária, tratamento intensivo. Pré-clínica = só adiposidade, MEV.`,
+f:`Rubino F et al., Lancet Diabetes Endocrinol, 2025 (Commission on Clinical Obesity).`},
+
+/* ================= SAÚDE MENTAL ================= */
+{t:'Saúde mental', s:'Antes de diagnosticar e medicar',
+q:`Mulher, 34 anos, chega à UBS dizendo: "Acho que estou com depressão, quero um remédio". Relata desânimo há 3 semanas, após conflito no trabalho. Qual a conduta inicial mais adequada segundo a abordagem da MFC?`,
+o:[`Prescrever ISRS imediatamente, pois a paciente solicitou`,
+`Explorar a experiência da doença (método clínico centrado na pessoa), avaliar critérios diagnósticos e risco de suicídio e aplicar escala validada (como o PHQ-9) antes de diagnosticar ou medicalizar`,
+`Encaminhar ao psiquiatra`,
+`Prescrever benzodiazepínico por 30 dias`,
+`Solicitar tomografia de crânio`],
+c:1,
+e:`<p>Na APS, nem todo sofrimento é transtorno mental. Antes do diagnóstico e da medicalização:</p>
+<ul><li>Explorar a experiência da doença (SIFE: sentimentos, ideias, efeito no funcionamento, expectativas) e o contexto (trabalho, família, rede de apoio).</li>
+<li>Checar critérios (DSM-5: ≥5 sintomas por ≥2 semanas, incluindo humor deprimido ou anedonia) e diferenciar de reação de ajustamento/luto.</li>
+<li>Usar escala validada: <b>PHQ-2</b> para triagem, <b>PHQ-9</b> para gravidade (5, 10, 15 e 20 = leve, moderada, moderadamente grave, grave). O item 9 rastreia ideação suicida.</li>
+<li>Cuidado escalonado: casos leves com abordagem psicossocial, psicoeducação e retorno programado (decisão compartilhada).</li></ul>
+<p>Isso é <b>prevenção quaternária</b>: evitar medicalização desnecessária.</p>`,
+k:`Saúde mental na APS: explorar antes de rotular, usar escala validada (PHQ-9), evitar medicalização precoce.`,
+f:`Tratado de Medicina de Família e Comunidade (Gusso &amp; Lopes); NICE NG222 (Depression in adults, 2022); Kroenke K et al., J Gen Intern Med, 2001 (PHQ-9).`},
+
+{t:'Saúde mental', s:'Transtorno depressivo maior',
+q:`Mulher, 41 anos, auxiliar administrativa, há 2 meses com fadiga, ganho de 7 kg, hipersonia, desânimo, perda de prazer nas atividades e tristeza "sem motivo", com faltas e queda de rendimento no trabalho. TSH, hemograma, glicemia, vitamina B12 e função renal normais. PHQ-9 = 17, sem ideação suicida e sem história de euforia. Qual a conduta?`,
+o:[`Levotiroxina empírica, pelo quadro de fadiga e ganho de peso`,
+`Clonazepam ao deitar`,
+`Orientar que é cansaço do trabalho, sem seguimento programado`,
+`Encaminhar para internação psiquiátrica`,
+`Diagnosticar TDM moderadamente grave e iniciar ISRS (ex.: sertralina 50 mg/dia), associado a psicoterapia, com reavaliação em 2 a 4 semanas`],
+c:4,
+e:`<p>Com <b>causas orgânicas excluídas</b> (hipotireoidismo, anemia, DM, deficiência de B12), o quadro preenche critérios de TDM com características atípicas (hipersonia, ganho de peso). PHQ-9 de 15–19 indica gravidade moderadamente grave: tratamento farmacológico + psicoterapia.</p>
+<p><b>ISRS são primeira linha</b>: sertralina, fluoxetina, escitalopram, paroxetina (esta com mais ganho de peso e efeitos anticolinérgicos). Resposta em 4–6 semanas; após remissão, manter por 6 a 12 meses.</p>
+<p>Antes de iniciar ISRS, <b>sempre perguntar sobre episódios de euforia ou mania</b>, pelo risco de virada maníaca no TAB (ver questão de bipolaridade). Benzodiazepínico não trata depressão.</p>`,
+k:`Fadiga + ganho de peso + anedonia, com causas orgânicas excluídas = TDM, ISRS (sertralina, fluoxetina, paroxetina).`,
+f:`NICE NG222 (2022); DSM-5-TR; Tratado de MFC (Gusso &amp; Lopes).`},
+
+{t:'Saúde mental', s:'Transtorno psicótico e RAPS',
+q:`Rapaz, 22 anos, levado pela mãe à UBS porque "não está conseguindo falar direito". Há 8 meses isolou-se, abandonou a faculdade, diz ouvir vozes que comentam suas ações e acredita que os vizinhos instalaram câmeras para vigiá-lo. Nega uso de substâncias; sem risco iminente para si ou terceiros. Qual o ponto de atenção da RAPS mais adequado para compartilhar o cuidado?`,
+o:[`CAPS AD`,
+`Hospital psiquiátrico para internação de longa permanência`,
+`Ambulatório de neurologia`,
+`CAPS (I, II ou III, conforme o município), com a APS mantendo a coordenação do cuidado`,
+`Apenas centro de convivência`],
+c:3,
+e:`<p>Alucinações auditivas, delírios persecutórios, discurso empobrecido e sintomas negativos (isolamento, queda funcional) há mais de 6 meses sugerem <b>esquizofrenia</b> (DSM-5: ≥6 meses de sinais contínuos).</p>
+<p>Na Rede de Atenção Psicossocial (Portaria 3.088/2011), o <b>CAPS</b> é o serviço estratégico para <b>transtornos mentais graves e persistentes</b>. CAPS AD é para álcool e outras drogas; CAPSi, para crianças e adolescentes. A Lei 10.216/2001 prevê internação só quando os recursos extra-hospitalares forem insuficientes, preferencialmente em leito de hospital geral, sem caráter asilar.</p>
+<p>A APS continua coordenando o cuidado: exclui causas orgânicas, pode iniciar antipsicótico (risperidona, haloperidol) e acompanha a família.</p>`,
+k:`Psicose (vozes, delírios) = transtorno mental grave = CAPS, com APS como coordenadora do cuidado.`,
+f:`Portaria GM/MS 3.088/2011 (RAPS); Lei 10.216/2001; DSM-5-TR.`},
+
+{t:'Saúde mental', s:'Transtorno afetivo bipolar',
+q:`Mulher, 33 anos, há 1 mês com tristeza, desânimo, muito sono, dificuldade de concentração ("um pouco confusa") e faltas ao trabalho. O marido conta que, há 3 meses, ela passou duas semanas "elétrica": dormia 3 horas por noite sem cansaço, ia a todas as festas, falava sem parar e estourou o limite de três cartões de crédito. Conduta mais adequada:`,
+o:[`TDM: fluoxetina em monoterapia`,
+`TDAH: metilfenidato`,
+`Suspeitar de transtorno afetivo bipolar (episódio depressivo com história de mania), evitar antidepressivo em monoterapia e considerar estabilizador de humor ou antipsicótico (lítio, quetiapina, lamotrigina), compartilhando o cuidado com a saúde mental`,
+`Transtorno de personalidade borderline: apenas psicoterapia`,
+`Hipotireoidismo: solicitar TSH e aguardar`],
+c:2,
+e:`<p>Episódio de <b>mania</b> (≥1 semana de humor elevado com redução da necessidade de sono, loquacidade, gastos excessivos, prejuízo) seguido de episódio depressivo = <b>TAB tipo I</b>. Hipomania (≥4 dias, sem prejuízo grave) + depressão = TAB tipo II.</p>
+<p><b>ISRS em monoterapia</b> no bipolar pode induzir <b>virada maníaca</b> e ciclagem rápida. Por isso, todo paciente deprimido deve ser questionado sobre episódios prévios de euforia (o MDQ ajuda).</p>
+<p>Depressão bipolar: quetiapina, lurasidona, lamotrigina, lítio (exige monitorar nível sérico, função renal e tireoidiana). Compartilhar com CAPS ou psiquiatria, conforme gravidade.</p>`,
+k:`Depressão + história de euforia, gastos, pouco sono = pensar em TAB e não prescrever ISRS isolado.`,
+f:`DSM-5-TR; CANMAT/ISBD Guidelines for Bipolar Disorder (2018, atualização 2023).`},
+
+{t:'Saúde mental', s:'Transtorno de pânico',
+q:`Mulher, 29 anos, há 3 meses tem crises súbitas de palpitação, taquicardia, falta de ar, tremor e sensação de que algo terrível vai acontecer, com pico em cerca de 10 minutos, muitas vezes em situações de adversidade no trabalho. Passou a ter medo constante de novas crises e não consegue permanecer em salas fechadas. ECG, TSH e hemograma normais. Diagnóstico e tratamento:`,
+o:[`Transtorno de ansiedade generalizada: benzodiazepínico contínuo`,
+`Esquizofrenia paranoide: haloperidol`,
+`Hipertireoidismo: metimazol`,
+`Transtorno de pânico (possível agorafobia): ISRS (iniciar em dose baixa) + terapia cognitivo-comportamental; benzodiazepínico só por curto período, se necessário`,
+`Feocromocitoma: metanefrinas e encaminhamento cirúrgico`],
+c:3,
+e:`<p><b>Transtorno de pânico</b>: ataques de pânico recorrentes (pico em minutos, com sintomas autonômicos e medo de morrer ou perder o controle) + pelo menos 1 mês de preocupação persistente com novas crises ou mudança de comportamento (evitação). Evitar lugares de onde seria difícil sair caracteriza <b>agorafobia</b>.</p>
+<p>Diferencial importante: o medo de ameaça durante a crise é diferente do <b>delírio persecutório</b> (crença fixa e inabalável de estar sendo perseguido, típica de psicose). Excluir causas orgânicas: hipertireoidismo, arritmias, hipoglicemia, cafeína e estimulantes.</p>
+<p>Tratamento: <b>ISRS</b> (sertralina, escitalopram, paroxetina), começando com dose baixa pela ativação inicial, + <b>TCC</b>. Benzodiazepínicos apenas como ponte breve (risco de dependência).</p>`,
+k:`Palpitação + medo intenso em crises recorrentes + evitação = pânico, ISRS + TCC.`,
+f:`DSM-5-TR; NICE CG113 (Generalised anxiety disorder and panic disorder in adults).`},
+
+/* ================= SONO ================= */
+{t:'Sono', s:'Insônia: mais de 10 h na cama',
+q:`Homem, 58 anos, aposentado, deita às 21 h e levanta às 8 h (mais de 10 horas na cama), mas demora mais de 1 hora para adormecer e fica "rolando na cama". Usa o celular deitado e cochila à tarde. Pede "um remédio para dormir, tipo clonazepam ou zolpidem". Conduta mais adequada:`,
+o:[`Prescrever clonazepam 2 mg ao deitar`,
+`Prescrever zolpidem de uso contínuo`,
+`Orientar higiene do sono e técnicas da TCC para insônia, sobretudo restrição do tempo na cama e controle de estímulos (sem telas, levantar se não dormir, evitar cochilos)`,
+`Solicitar polissonografia de urgência`,
+`Prescrever amitriptilina 75 mg`],
+c:2,
+e:`<p>Insônia de início (dificuldade para iniciar o sono). Ficar <b>tempo excessivo na cama</b> reduz a eficiência do sono e o fragmenta: o paciente passa horas acordado deitado e associa a cama à vigília.</p>
+<p>A <b>TCC-I é a primeira linha</b>: restrição de sono (limitar o tempo na cama ao tempo real dormido), controle de estímulos (cama só para dormir, levantar se não adormecer em ~20 min), higiene do sono (sem telas, cafeína ou álcool à noite, horários regulares, sem cochilos longos), além de investigar ansiedade e depressão.</p>
+<p>Benzodiazepínicos e drogas Z não tratam a causa e trazem tolerância, dependência, quedas e prejuízo cognitivo, sobretudo em idosos (critérios de Beers). Polissonografia não é rotina na insônia.</p>`,
+k:`Mais de 10 h na cama com dificuldade para iniciar o sono = higiene do sono/TCC-I, não benzodiazepínico.`,
+f:`Consenso Brasileiro de Insônia (ABS, 2019); AASM Clinical Practice Guideline for chronic insomnia (2017/2021).`},
+
+{t:'Sono', s:'Síndrome do sono insuficiente',
+q:`Mulher, 30 anos, enfermeira com dois vínculos de trabalho, dorme cerca de 5 horas por noite nos dias úteis e 10 horas nos fins de semana. Queixa-se de sonolência diurna, irritabilidade e dificuldade de concentração. Sem roncos ou pausas respiratórias. Diagnóstico mais provável e conduta:`,
+o:[`Narcolepsia: metilfenidato`,
+`Insônia crônica: zolpidem`,
+`SAOS: CPAP`,
+`Síndrome do sono insuficiente: reorganizar a rotina para aumentar o tempo de sono e orientar higiene do sono, sem medicalização`,
+`Hipotireoidismo: levotiroxina`],
+c:3,
+e:`<p><b>Síndrome do sono insuficiente</b>: restrição crônica do tempo de sono (por trabalho, estudo, telas), com sonolência diurna. Pista típica: <b>"rebote" de sono</b> nos dias livres e melhora quando o tempo de sono aumenta.</p>
+<p>O tratamento é <b>aumentar o tempo de sono</b> e ajustar hábitos. Não demanda medicalização imediata e, mesmo que se prescreva algo, o problema não se resolve, porque a causa é comportamental ou de contexto. Na MFC, vale abordar a sobrecarga de trabalho e as condições de vida.</p>`,
+k:`Sono curto nos dias úteis + "rebote" no fim de semana = sono insuficiente, ajustar hábitos, não medicar.`,
+f:`International Classification of Sleep Disorders, 3ª ed. (ICSD-3, AASM); Tratado de MFC (Gusso &amp; Lopes).`},
+
+{t:'Sono', s:'Apneia obstrutiva do sono',
+q:`Homem, 52 anos, IMC 34, circunferência cervical 44 cm, hipertenso. A esposa relata roncos altos e pausas respiratórias durante o sono. Ele acorda várias vezes de madrugada, levanta cansado, tem cefaleia matinal e já cochilou ao volante. Próximo passo:`,
+o:[`Higiene do sono e zolpidem`,
+`Diagnosticar depressão e iniciar ISRS`,
+`Benzodiazepínico para melhorar a qualidade do sono`,
+`Suspeitar de SAOS (STOP-Bang elevado), solicitar polissonografia (ou poligrafia domiciliar), orientar não dirigir com sonolência e perda de peso`,
+`Solicitar eletroencefalograma`],
+c:3,
+e:`<p>Sono fragmentado, despertares noturnos, sono não reparador, cefaleia matinal, <b>sonolência ao volante</b>, roncos e apneias testemunhadas: quadro típico de <b>SAOS</b>.</p>
+<p><b>STOP-Bang</b>: ronco, cansaço, apneia observada, pressão alta, IMC &gt;35, idade &gt;50, pescoço &gt;40 cm, sexo masculino; ≥5 pontos = alto risco. Escala de Epworth avalia a sonolência. Diagnóstico por <b>polissonografia</b> (IAH ≥5 com sintomas ou ≥15).</p>
+<p>Tratamento: CPAP nos casos moderados a graves ou sintomáticos, perda de peso, evitar álcool e sedativos (benzodiazepínicos pioram as apneias). A SAOS é causa importante de <b>HAS resistente</b>. Sonolência ao volante exige orientação imediata sobre risco de acidente.</p>`,
+k:`Sono picado + acorda cansado + dorme ao volante + ronco = SAOS, polissonografia.`,
+f:`AASM Clinical Practice Guideline for Diagnostic Testing for OSA (2017); Diretriz Brasileira de HAS 2025 (SAOS como causa secundária).`},
+
+/* ================= PROCEDIMENTOS / SAÚDE DA MULHER ================= */
+{t:'Procedimentos e saúde da mulher', s:'Implante de etonogestrel na APS',
+q:`Sobre o implante subdérmico de etonogestrel (Implanon) na APS do SUS, assinale a alternativa correta:`,
+o:[`Deve ser oferecido apenas a populações específicas (situação de rua, privadas de liberdade, vivendo com HIV), como na incorporação inicial`,
+`A inserção é exclusiva do ginecologista em ambulatório especializado`,
+`Tem eficácia contraceptiva inferior à da pílula combinada`,
+`Exige ultrassonografia transvaginal antes da inserção`,
+`O uso foi ampliado para mulheres adultas de 18 a 49 anos; médicos de família (e enfermeiros) capacitados devem inserir e retirar na APS, garantindo acesso amplo e escolha informada`],
+c:4,
+e:`<p>A incorporação inicial (2021) era restrita a grupos específicos. A <b>Portaria SECTICS/MS nº 47, de 8 de julho de 2025</b>, ampliou o uso para <b>mulheres adultas de 18 a 49 anos</b>. O Ministério da Saúde adquiriu 1,8 milhão de implantes, com oferta <b>prioritariamente na APS</b>, pelas equipes de Saúde da Família.</p>
+<p>A Nota Técnica Conjunta nº 419/2025 dá respaldo à inserção e retirada de LARCs (DIU e implante) por <b>médicos e enfermeiros habilitados</b>. Por isso, todo MFC deve estar capacitado: o acesso não pode depender de encaminhamento.</p>
+<p>O implante é um dos métodos mais eficazes que existem (índice de Pearl ~0,05), dura 3 anos (bula) e tem como principal efeito adverso o sangramento irregular, que deve ser explicado no aconselhamento.</p>`,
+k:`Implanon: ampliado para mulheres de 18 a 49 anos no SUS; todo MFC deve saber inserir.`,
+f:`Portaria SECTICS/MS nº 47/2025; Nota Técnica Conjunta nº 156/2025 e nº 419/2025 (SAPS/MS); Relatório Conitec nº 530 (2025).`},
+
+{t:'Procedimentos e saúde da mulher', s:'Pequenos procedimentos e TCLE',
+q:`Homem, 39 anos, deseja retirar lipoma de 3 cm no dorso, móvel, indolor, de crescimento lento há 4 anos. O MFC pretende realizar a exérese na UBS. Qual cuidado é obrigatório antes do procedimento?`,
+o:[`Nenhum, pois pequenos procedimentos dispensam consentimento formal`,
+`Explicar indicação, benefícios, riscos (infecção, sangramento, cicatriz, recidiva) e alternativas, e obter e registrar o Termo de Consentimento Livre e Esclarecido`,
+`Encaminhar ao cirurgião plástico, pois lipoma não pode ser retirado na APS`,
+`Solicitar ressonância magnética de rotina`,
+`O consentimento verbal de um familiar é suficiente`],
+c:1,
+e:`<p>A APS deve oferecer pequenos procedimentos: exérese de lipoma e de cisto epidérmico ("sebáceo"), cantoplastia/cantectomia, sutura, drenagem de abscesso, biópsias, retirada de corpo estranho. Isso amplia o acesso e a resolutividade.</p>
+<p>O Código de Ética Médica veda deixar de obter o consentimento do paciente após esclarecê-lo sobre o procedimento. Em procedimentos invasivos, o consentimento deve ser <b>documentado (TCLE)</b> e registrado no prontuário. Enviar a peça para anatomopatológico.</p>
+<p>Sinais que pedem encaminhamento: lipoma &gt;5 cm, endurecido, aderido a planos profundos, com crescimento rápido (suspeita de lipossarcoma) ou em áreas de risco (face, mãos, região cervical próxima a estruturas nobres).</p>`,
+k:`Pequeno procedimento na APS: informar riscos e benefícios e obter TCLE.`,
+f:`Código de Ética Médica (Resolução CFM nº 2.217/2018), art. 22; Tratado de MFC (Gusso &amp; Lopes), capítulos de procedimentos.`},
+
+/* ================= ABORDAGEM FAMILIAR ================= */
+{t:'Abordagem familiar', s:'Ecomapa',
+q:`Família acompanhada pela equipe de Saúde da Família: mãe solo, três filhos, um deles com TEA. A equipe quer representar graficamente as relações da família com a escola, o CAPSi, a igreja, o trabalho da mãe, os vizinhos e a UBS, identificando vínculos fortes, frágeis e conflituosos. A ferramenta adequada é:`,
+o:[`Genograma`,`APGAR familiar`,`Ecomapa`,`Ciclo de vida familiar`,`FIRO`],
+c:2,
+e:`<ul><li><b>Ecomapa</b>: representa as <b>interações da pessoa/família com a comunidade e os sistemas externos</b> (escola, trabalho, serviços de saúde, igreja, amigos). Linhas indicam vínculos fortes, fracos ou conflituosos, e setas, o fluxo de energia/recursos. Ajuda a identificar rede de apoio e isolamento.</li>
+<li><b>Genograma</b>: estrutura familiar em pelo menos 3 gerações, doenças, padrões de repetição e relações internas.</li>
+<li><b>APGAR familiar</b>: funcionalidade percebida (adaptação, participação, crescimento, afeição, resolução).</li>
+<li><b>FIRO</b>: inclusão, controle e intimidade nas relações familiares.</li>
+<li><b>Ciclo de vida</b>: fases e crises previsíveis da família.</li></ul>`,
+k:`Relações da família com a comunidade e serviços = ecomapa. Estrutura intergeracional = genograma.`,
+f:`Tratado de MFC (Gusso &amp; Lopes), capítulo de abordagem familiar; Wilson L. Trabalhando com famílias.`},
+
+/* ================= IDOSO ================= */
+{t:'Idoso', s:'Polifarmácia e hipotensão postural',
+q:`Senhora, 86 anos, DM2, dislipidemia, hipotireoidismo e depressão, usa 8 medicamentos: metformina, glibenclamida, losartana, hidroclorotiazida, anlodipino, sinvastatina, levotiroxina e amitriptilina. Queixa-se de tontura ao levantar e teve uma queda recente. Conduta inicial mais adequada:`,
+o:[`Prescrever betaistina ou flunarizina`,
+`Medir a PA deitada e em pé (pesquisar hipotensão postural) e revisar a prescrição com foco em desprescrição (critérios de Beers/STOPP): anti-hipertensivos, glibenclamida e amitriptilina`,
+`Solicitar ressonância de crânio e encaminhar ao neurologista`,
+`Acrescentar meclizina`,
+`Aumentar a dose de levotiroxina`],
+c:1,
+e:`<p>Idosa polimedicada com tontura postural e queda: pensar primeiro em <b>efeito adverso de medicamento</b>. <b>Hipotensão ortostática</b>: queda ≥20 mmHg na PAS e/ou ≥10 mmHg na PAD até 3 minutos em pé.</p>
+<p>Fármacos suspeitos: diurético e anlodipino (hipotensão), <b>amitriptilina</b> (anticolinérgica, bloqueio alfa, sedação; evitar em idosos segundo Beers), <b>glibenclamida</b> (hipoglicemia prolongada; sulfonilureia a evitar em idosos). Metas devem ser menos rígidas em idosos frágeis (HbA1c &lt;8–8,5%).</p>
+<p>Acrescentar antivertiginoso é <b>cascata de prescrição</b>. A conduta é <b>prevenção quaternária</b>: revisar, priorizar e desprescrever, com decisão compartilhada.</p>`,
+k:`Idosa, 8 remédios, tontura = rever prescrição, desprescrever e pesquisar hipotensão postural.`,
+f:`American Geriatrics Society Beers Criteria (2023); STOPP/START v3 (2023); Jamoulle M. (prevenção quaternária).`},
+
+/* ================= OTORRINO ================= */
+{t:'Otorrino na APS', s:'Lavagem otológica',
+q:`Homem, 45 anos, refere plenitude auricular e hipoacusia à direita há uma semana. Otoscopia: rolha de cerume obstruindo o conduto. Em qual situação a lavagem otológica pode ser realizada na própria UBS?`,
+o:[`Otalgia intensa, febre e membrana timpânica abaulada`,
+`História de perfuração timpânica prévia`,
+`Tubo de ventilação e otorreia`,
+`Otite externa aguda com edema do conduto e dor à tração do pavilhão`,
+`Plenitude auricular com rolha de cerume, sem história de perfuração, otite ou cirurgia otológica`],
+c:4,
+e:`<p><b>Indicação</b>: rolha de cerume sintomática (plenitude, hipoacusia, zumbido) confirmada à otoscopia, ou que impede a visualização da membrana timpânica.</p>
+<p><b>Contraindicações</b>: perfuração timpânica atual ou prévia, otite média aguda, otite externa aguda, otorreia, tubo de ventilação, cirurgia otológica prévia, corpo estranho vegetal (incha com água).</p>
+<p>Técnica: ceruminolítico prévio por alguns dias facilita a remoção; água à temperatura corporal (evita vertigem por estímulo calórico); jato direcionado à parede posterossuperior do conduto; reavaliar a otoscopia ao final.</p>`,
+k:`Lavagem na APS: plenitude + rolha de cerume, sem OEA, OMA ou perfuração.`,
+f:`NICE NG98 (Hearing loss in adults, earwax management, 2018); Tratado de MFC (Gusso &amp; Lopes).`},
+
+/* ================= PEDIATRIA ================= */
+{t:'Pediatria', s:'Hérnia inguinal no lactente',
+q:`Lactente de 4 meses, nascido a termo, com abaulamento em região inguinal direita que aumenta ao chorar e reduz espontaneamente. Sem sinais de encarceramento. Conduta:`,
+o:[`Observar até os 2 anos, pois a hérnia fecha espontaneamente`,
+`Realizar herniorrafia na UBS`,
+`Usar faixa ou funda compressiva`,
+`Encaminhar ao cirurgião pediátrico para herniorrafia eletiva precoce e orientar os sinais de encarceramento, que exigem ida imediata à urgência`,
+`Reduzir manualmente todos os dias até o fechamento`],
+c:3,
+e:`<p>No lactente, a hérnia inguinal é quase sempre <b>indireta</b>, por persistência do conduto peritoneovaginal. <b>Não fecha espontaneamente</b>, e o risco de <b>encarceramento é maior no primeiro ano</b> (e em prematuros), por isso a correção é feita logo após o diagnóstico.</p>
+<p>Herniorrafia não é procedimento de APS: o papel do MFC é <b>referenciar ao especialista focal</b> (cirurgião pediátrico) e orientar a família sobre encarceramento (abaulamento endurecido, doloroso, irredutível, choro inconsolável, vômitos), que é emergência.</p>
+<p>Diferenciar: <b>hérnia umbilical</b> costuma fechar até 4–5 anos (observar); <b>hidrocele comunicante</b> pode ser observada até 12–18 meses.</p>`,
+k:`Hérnia inguinal no lactente = encaminhar para cirurgia (não fecha sozinha). Umbilical = observar.`,
+f:`Nelson Textbook of Pediatrics; Sociedade Brasileira de Pediatria; Tratado de MFC (Gusso &amp; Lopes).`}
+];
+
+/* ================= ENGINE ================= */
+let order = Q.map((_,i)=>i);
+let answers = {};          // idx -> chosen option
+let mode = 'study';        // 'study' | 'exam'
+let finished = false;
+let filter = 'Todos';
+let onlyIdx = null;        // subset (refazer erradas)
+
+const $ = id => document.getElementById(id);
+const temas = ['Todos', ...Array.from(new Set(Q.map(x=>x.t)))];
+
+function visibleIdx(){
+  return order.filter(i => (filter==='Todos' || Q[i].t===filter) && (!onlyIdx || onlyIdx.has(i)));
+}
+
+function renderChips(){
+  $('chips').innerHTML = temas.map(t=>`<button class="chip ${t===filter?'on':''}" data-t="${t}">${t}</button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filter=b.dataset.t;renderChips();render();});
+}
+
+function render(){
+  const vis = visibleIdx();
+  const reveal = mode==='study' || finished;
+  $('list').innerHTML = vis.map((i,n)=>{
+    const x = Q[i], a = answers[i];
+    const answered = a!==undefined;
+    const showFb = reveal && answered;
+    const opts = x.o.map((txt,j)=>{
+      let cls='opt';
+      if(showFb){ if(j===x.c) cls+=' right'; else if(j===a) cls+=' wrong'; }
+      else if(answered && j===a) cls+=' sel';
+      const dis = (mode==='study' && answered) || finished ? 'disabled' : '';
+      return `<button class="${cls}" data-i="${i}" data-j="${j}" ${dis}><span class="l">${L[j]}</span><span>${txt}</span></button>`;
+    }).join('');
+    const ok = a===x.c;
+    const exp = `<div class="exp ${showFb?'show':''}">
+      <div class="verdict ${ok?'ok':'bad'}">${ok?'Correto.':'Incorreto. Gabarito: '+L[x.c]+'.'}</div>
+      ${x.e}
+      ${x.w?`<div class="alert">${x.w}</div>`:''}
+      <div class="key"><b>Ponto-chave:</b> ${x.k}</div>
+      <div class="src"><b>Fontes:</b> ${x.f}</div>
+    </div>`;
+    return `<article class="card" id="q${i}">
+      <div class="qhead"><span class="qnum">Questão ${n+1}</span><span class="tag">${x.t}</span><span class="tag sub">${x.s}</span></div>
+      <p class="stem">${x.q}</p>${opts}${exp}</article>`;
+  }).join('');
+  $('list').querySelectorAll('.opt').forEach(b=>b.onclick=()=>choose(+b.dataset.i,+b.dataset.j));
+  $('bFinish').classList.toggle('hidden', mode!=='exam' || finished);
+  updateStats();
+}
+
+function choose(i,j){
+  if(finished) return;
+  if(mode==='study' && answers[i]!==undefined) return;
+  answers[i]=j;
+  const y = window.scrollY;
+  render();
+  window.scrollTo(0,y);
+}
+
+function updateStats(){
+  const vis = visibleIdx();
+  const ans = vis.filter(i=>answers[i]!==undefined);
+  const hit = ans.filter(i=>answers[i]===Q[i].c).length;
+  $('sTot').textContent = vis.length;
+  $('sAns').textContent = ans.length;
+  $('prog').style.width = vis.length ? (ans.length/vis.length*100)+'%' : '0';
+  const showScore = mode==='study' || finished;
+  $('sHitWrap').classList.toggle('hidden', !showScore);
+  $('sHit').textContent = hit;
+  $('sPct').textContent = showScore && ans.length ? Math.round(hit/ans.length*100)+'%' : '—';
+}
+
+function showResult(){
+  const vis = visibleIdx();
+  const byT = {};
+  vis.forEach(i=>{
+    const t=Q[i].t; byT[t]=byT[t]||{n:0,h:0};
+    byT[t].n++; if(answers[i]===Q[i].c) byT[t].h++;
+  });
+  const tot = vis.length, hit = vis.filter(i=>answers[i]===Q[i].c).length;
+  $('result').innerHTML = `<div class="result"><h2>Resultado: ${hit}/${tot} (${tot?Math.round(hit/tot*100):0}%)</h2>
+    <table><tr><th>Tema</th><th>Acertos</th><th>%</th></tr>
+    ${Object.entries(byT).map(([t,v])=>`<tr><td>${t}</td><td>${v.h}/${v.n}</td><td>${Math.round(v.h/v.n*100)}%</td></tr>`).join('')}
+    </table></div>`;
+}
+
+$('bFinish').onclick=()=>{finished=true;render();showResult();window.scrollTo({top:0,behavior:'smooth'});};
+$('mStudy').onclick=()=>{mode='study';finished=false;$('mStudy').classList.add('on');$('mExam').classList.remove('on');$('result').innerHTML='';render();};
+$('mExam').onclick=()=>{mode='exam';finished=false;answers={};$('mExam').classList.add('on');$('mStudy').classList.remove('on');$('result').innerHTML='';render();};
+$('bShuffle').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}render();};
+$('bReset').onclick=()=>{answers={};finished=false;onlyIdx=null;order=Q.map((_,i)=>i);$('result').innerHTML='';render();window.scrollTo(0,0);};
+$('bWrong').onclick=()=>{
+  const wrong = Q.map((_,i)=>i).filter(i=>answers[i]!==undefined && answers[i]!==Q[i].c);
+  if(!wrong.length){alertBox('Nenhuma questão errada respondida até agora.');return;}
+  onlyIdx = new Set(wrong); wrong.forEach(i=>delete answers[i]); finished=false; $('result').innerHTML=''; render(); window.scrollTo(0,0);
+};
+function alertBox(msg){$('result').innerHTML=`<div class="result">${msg}</div>`;}
+
+renderChips();
+render();
+</script>
+</body>
+</html>
