@@ -331,6 +331,7 @@ details.reveal>div{padding:2px 14px 12px}
 .drw{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:8px 0}
 .drw figure{margin:0;text-align:center;font-size:.8rem;max-width:130px}
 .drw svg{display:block;margin:0 auto 4px}
+[hidden]{display:none!important}
 
 </style>
 </head>
@@ -364,6 +365,7 @@ details.reveal>div{padding:2px 14px 12px}
     <a class="nav" href="#dispneia"><span class="dot"></span>Dispneia e pneumotórax</a>
     <div class="navgroup">Treino</div>
     <a class="nav" href="#anotacoes"><span class="dot"></span>Anotações da professora</a>
+    <a class="nav" href="#checklists"><span class="dot"></span>Checklists de procedimentos</a>
     <a class="nav" href="#casos"><span class="dot"></span>Casos evolutivos</a>
     <a class="nav" href="#ecg-questoes"><span class="dot"></span>Questões de ECG</a>
     <a class="nav" href="#procedimentos"><span class="dot"></span>Procedimentos comuns</a>
@@ -382,6 +384,7 @@ details.reveal>div{padding:2px 14px 12px}
   <h2>Estações</h2>
   <div class="home-grid">
     <a href="#anotacoes"><b>Anotações da professora</b><span>As 39 fotos do quadro interpretadas por matéria: dramatização do caso Judite (AVC), trauma da UPA Leste, MOVE-EG, choque, sepse, CAD, convulsão, PCR e ofídicos.</span></a>
+    <a href="#checklists"><b>Checklists de procedimentos</b><span>12 manejos do resumo da OSCE (SRI, gasometria, pneumotórax, CAD, sepse, TCE, AVC, choque hemorrágico, afogamento, anafilaxia, ofídico) em modo estudo e modo prova.</span></a>
     <a href="#casos"><b>Casos evolutivos · 23 casos</b><span>Casos que pioram enquanto você conduz, ligando estações: picada → anafilaxia → via aérea cirúrgica; IAM → BAVT; CAD → TV polimórfica.</span></a>
     <a href="#ecg-questoes"><b>Questões de ECG</b><span>Identificação contínua, ECG + tratamento com contexto clínico e prova mista de 20 questões com placar ao vivo.</span></a>
     <a href="#ecg"><b>Laboratório de ECG</b><span>20 ritmos gerados em papel milimetrado, monitor animado, compasso, leitura guiada e quiz.</span></a>
@@ -3205,6 +3208,18 @@ details.reveal>div{padding:2px 14px 12px}
   </div>
 </section>
 
+<section class="module" id="checklists">
+  <div class="mhead">
+    <div class="eyebrow">Treino ativo · 12 procedimentos do resumo OSCE TH VIII</div>
+    <h1>Checklists de procedimentos</h1>
+    <p class="lede">Os manejos do resumo da OSCE (e da Revisão Curta) transformados em checklists pontuados, só das matérias que o site já cobre. No <b>modo estudo</b> você vê o checklist completo, com doses e detalhes, e marca o que já domina. No <b>modo prova</b> você escreve passo a passo o que faria, confere com o gabarito, se autoavalia e só então passa para o próximo item — como na estação. Onde o resumo difere da diretriz atual ou do quadro da professora, há um aviso <span class="chip upd">Atualização</span>.</p>
+  </div>
+  <div class="rhythm-picker" id="pk-mode"><button type="button" data-m="estudo">Modo estudo</button><button type="button" data-m="prova">Modo prova</button></div>
+  <div class="stickybar" id="pk-score"></div>
+  <div class="caselist" id="pk-list"></div>
+  <div id="pk-view" hidden></div>
+</section>
+
   </main>
 </div>
 <script>
@@ -4619,6 +4634,355 @@ MODULE_INIT['ecg-questoes'] = root => {
   }
   $('#eq-modes', root).addEventListener('click', e => { const b = e.target.closest('[data-m]'); b && setMode(b.dataset.m); });
   setMode('id');
+};
+
+/* ===== Checklists de procedimentos (resumo OSCE TH VIII + Revisão Curta) ===== */
+/* Formato do passo: {p:'Fase'} ou [texto que se fala, detalhe/dose, peso] */
+const PROCS = [
+{ id:'ira', t:'Dispneia grave e intubação (SRI)', area:'Via aérea e respiração', mod:'dispneia', src:'Resumo p. 1–4; Revisão Curta p. 1',
+  cen:'Homem, 64 anos, dispneia intensa há 2 h. Agitado, fala entrecortada, tiragem intercostal e uso de musculatura acessória. FR 36, SatO2 84% em ar ambiente, FC 124, PA 150/90.',
+  s:[ {p:'Abordagem inicial'},
+    ['Apresentar-se, higienizar as mãos, EPI e chamar ajuda','Na estação, fale em voz alta: "vou chamar a equipe e o carrinho de parada".',1],
+    ['Monitorizar: cardioscópio, oxímetro e PA não invasiva','Começar todo caso pelo MOV.',2],
+    ['Oxigênio escolhido pela gravidade','Leve: cateter nasal 2 L/min (máx. 5 L/min, FiO2 ~40%). Moderada: Venturi 30–50%. Hipóxia ou esforço grave: máscara não reinalante 15 L/min (FiO2 ~100%). Alvo SatO2 92–96%.',2],
+    ['Acesso venoso periférico calibroso','Já colhendo exames.',2],
+    ['Exame físico dirigido','Padrão respiratório; ausculta (estridor, sibilos, estertores, MV reduzido ou abolido); turgência jugular, edema, bulhas, pulso paradoxal.',2],
+    {p:'Exames'},
+    ['Gasometria arterial, Rx de tórax, ECG e POCUS pulmonar','Mais hemograma, eletrólitos e, conforme suspeita, BNP, D-dímero, troponina.',2],
+    {p:'Decisão de IOT'},
+    ['Reconhecer critérios de IOT','Glasgow ≤8, cianose central, tiragem e musculatura acessória, agitação ou confusão, fala entrecortada, intolerância ao decúbito, falha da oxigenação.',3],
+    {p:'Sequência rápida de intubação'},
+    ['Preparar material, drogas e plano B','Laringoscópio testado, tubo 7,5–8 com cuff testado, fio-guia, aspirador ligado, bolsa-válvula-máscara, capnógrafo; drogas aspiradas e identificadas; supraglótico e kit de cricotireoidostomia à mão.',2],
+    ['Pré-oxigenar por 3 min com O2 a 100%','Máscara não reinalante ou bolsa-válvula-máscara, cabeceira elevada.',2],
+    ['Pré-tratamento quando não pode subir catecolamina','HIC, dissecção de aorta, IAM, crise hipertensiva: fentanil 1–3 mcg/kg ou lidocaína 1,5 mg/kg EV.',1],
+    ['Indução','Etomidato 0,3 mg/kg (estável hemodinamicamente). Cetamina 1–2 mg/kg sobe catecolaminas (boa no hipotenso e no broncoespasmo). Propofol e midazolam são cardiodepressores.',2],
+    ['Bloqueador neuromuscular','Succinilcolina 1–1,5 mg/kg (despolarizante, fasciculação, curta duração; evitar em hipercalemia, queimado ou esmagamento após 24 h, doença neuromuscular). Rocurônio 1,2 mg/kg quando a succinilcolina é contraindicada.',2],
+    ['Posicionar, laringoscopia e passagem do tubo','Visualizar as cordas, passar o tubo, insuflar o cuff.',2],
+    ['Confirmar a posição do tubo','Capnografia com curva persistente (padrão-ouro), ausculta em 5 pontos (epigástrio, bases, ápices), expansão simétrica; fixar o tubo; Rx de tórax.',3],
+    ['Cuidados pós-intubação','Sedação e analgesia contínuas; ventilação inicial com VC 6–8 mL/kg de peso predito, PEEP 5, FiO2 para SatO2 92–96%; gasometria de controle.',2] ],
+  n:['O resumo coloca a HIC entre as contraindicações da succinilcolina. A literatura atual não a considera contraindicação absoluta na HIC, mas na prova vale seguir o resumo e preferir rocurônio.'],
+  k:['MOV sempre primeiro, IOT decidida por critério clínico.','Dose, via e o porquê de cada droga da SRI.','Confirmação por capnografia.'] },
+
+{ id:'gaso', t:'Interpretação da gasometria arterial', area:'Via aérea e respiração', mod:'dispneia', src:'Resumo p. 4–6; Revisão Curta p. 1',
+  cen:'Gasometria: pH 7,22 · pCO2 22 · HCO3 15 · pO2 106 · Na 134 · Cl 96. Interprete em voz alta, passo a passo.',
+  s:[ ['Olhar o pH','<7,35 acidemia; >7,45 alcalemia. Aqui: 7,22 = acidemia.',2],
+    ['Identificar o distúrbio primário','Qual dos dois (pCO2 ou HCO3) explica o pH. HCO3 15 baixo explica a acidose: acidose metabólica.',2],
+    ['Calcular a compensação esperada','Acidose metabólica (Winter): pCO2 = 1,5 × HCO3 + 8 ± 2. Alcalose metabólica: pCO2 = HCO3 + 15 ou 0,7 × HCO3 + 20 ± 2. Respiratórias: a cada 10 mmHg de pCO2, HCO3 +1 (aguda) ou +3–4 (crônica) na acidose; −2 (aguda) ou −5 (crônica) na alcalose.',3],
+    ['Dizer se há distúrbio misto','Esperado aqui: 1,5 × 15 + 8 = 30,5 (28,5–32,5). pCO2 22 está abaixo: alcalose respiratória associada.',2],
+    ['Calcular o ânion gap','AG = Na − (Cl + HCO3), VR 8–12. Aqui: 134 − (96 + 15) = 23 (elevado).',3],
+    ['Interpretar o AG','Elevado: lactato (sepse, choque), cetoácidos (CAD), IRA, intoxicações. Normal (hiperclorêmica): diarreia, ATR, excesso de SF.',2],
+    ['Completar com pO2, BE e relação P/F','pO2 80–100; BE −2 a +2 (fora do normal sugere processo crônico ou grave); P/F <300 entra no SOFA.',1] ],
+  n:[], k:['Sequência: pH → primário → compensação → misto? → AG.','Winter é a fórmula mais cobrada.'] },
+
+{ id:'ptxh', t:'Pneumotórax hipertensivo', area:'Via aérea e respiração', mod:'dispneia', src:'Resumo p. 6–7',
+  cen:'Homem, 26 anos, tabagista. Dor em pontada no hemitórax direito e dispneia que piora ao deitar. Agitado, FR 38, SatO2 82%, FC 110, PA 80/40, turgência jugular. Hemitórax D com expansibilidade reduzida, hipertimpanismo e MV abolido.',
+  s:[ {p:'MOV'},
+    ['Monitorizar','Cardioscópio, oxímetro, PA.',1],
+    ['Oxigênio em máscara de alto fluxo','Não reinalante 15 L/min.',2],
+    ['Acesso venoso calibroso','',1],
+    {p:'Diagnóstico'},
+    ['Reconhecer pneumotórax hipertensivo pela clínica','MV abolido, hipertimpanismo, expansibilidade reduzida, turgência jugular, hipotensão, hipoxemia, desvio de traqueia para o lado oposto.',3],
+    ['Não esperar o Rx','Diagnóstico é clínico: risco de choque obstrutivo e PCR.',3],
+    ['Analgesia','Morfina 1 mg EV, titulada.',1],
+    {p:'Procedimentos'},
+    ['Toracocentese descompressiva','Antissepsia; jelco 14G na borda superior da costela inferior: 4º ou 5º EIC na linha axilar média/anterior, ou 2º EIC na linha hemiclavicular; saída de ar; manter o jelco até a drenagem.',3],
+    ['Drenagem torácica em selo d\'água','5º EIC entre as linhas axilares anterior e média (triângulo de segurança); anestesia local, incisão, divulsão romba pela borda superior da costela, exploração digital, dreno conectado a frasco com ~500 mL de SF; fixar.',3],
+    ['Confirmar e reavaliar','Oscilação e borbulhamento no frasco, melhora de SatO2 e PA, Rx de tórax de controle.',2] ],
+  n:['O ATLS 10/11 prefere, no adulto, o 4º/5º EIC na linha axilar média para a descompressão (parede mais fina). O resumo aceita os dois pontos.'],
+  k:['Diagnóstico clínico: descomprime antes de imagem.','Agulha → depois dreno em selo d\'água.'] },
+
+{ id:'ptxa', t:'Pneumotórax aberto', area:'Trauma', mod:'dispneia', src:'Resumo p. 7–8',
+  cen:'Homem, 29 anos, acidente automobilístico. Glasgow 13, hálito etílico. FR 27, FC 110, SatO2 88%, PA 105/60. Ferida de 2,5 cm no 5º EIC, linha axilar anterior, com entrada ruidosa de ar.',
+  s:[ ['Segurança da cena e xABCDE','',1],
+    ['X: procurar hemorragia exsanguinante','Sem sangramento ativo neste caso.',1],
+    ['A: via aérea com proteção cervical e O2 a 100%','Máscara ou bolsa-válvula-máscara.',2],
+    ['B: reconhecer pneumotórax aberto','Ferida "soprante", ruído de ar entrando, MV reduzido, taquipneia, dor.',3],
+    ['Curativo de 3 pontas','Plástico oclusivo fixado em 3 lados: funciona como válvula. Não fechar os 4 lados (vira hipertensivo).',3],
+    ['C: acesso venoso calibroso e monitorização','PA, FC, SatO2.',2],
+    ['Analgesia','Morfina 1 mg EV.',1],
+    ['Drenagem torácica em selo d\'água','Em local distante da ferida (5º EIC, linha axilar média); depois síntese da ferida.',3],
+    ['Antibiótico e antitetânica','Cefazolina; avaliar vacinação antitetânica.',1],
+    ['D e E','Glasgow e pupilas; expor e prevenir hipotermia.',1] ],
+  n:[], k:['Curativo de 3 pontas é provisório: o definitivo é a drenagem.'] },
+
+{ id:'cad', t:'Cetoacidose diabética', area:'Metabólicas', mod:'cad', src:'Resumo p. 8–13; Revisão Curta p. 5–7',
+  cen:'Mulher, 19 anos, DM1, 60 kg. Poliúria, polidipsia, vômitos, dor abdominal e febre há 24 h. FR 26, PA 110/65. GC 418, pH 7,22, HCO3 15, Na 134, K 4,8, Cl 96, cetonúria 4+, EAS com nitrito positivo.',
+  s:[ {p:'Abordagem inicial'},
+    ['Reconhecer a suspeita de CAD','Poliúria, polidipsia, vômitos, dor abdominal, respiração de Kussmaul, hálito cetônico.',1],
+    ['MOV + sonda vesical de demora','Monitorizar, O2 se necessário, 2 acessos periféricos, SVD para diurese.',2],
+    ['Jejum (dieta suspensa)','',1],
+    {p:'Exames e diagnóstico'},
+    ['Pedir exames','Glicemia capilar e sérica, cetonemia e cetonúria, gasometria, Na, K, Cl (Mg, fósforo), ureia/creatinina, hemograma, EAS e urocultura, Rx de tórax se foco.',2],
+    ['Calcular AG, Na corrigido e osmolaridade','AG = Na − (Cl + HCO3) = 23. Na corrigido: +1,6 a cada 100 mg/dL de glicose acima de 100. Osm = 2Na + glicose/18.',2],
+    ['Fechar o diagnóstico','Glicemia >250 + cetonemia/cetonúria + pH <7,3 ou HCO3 <15–18.',2],
+    {p:'Tratamento'},
+    ['Hidratação vigorosa','1ª hora: SF 0,9% 1–2 L. Depois 250–500 mL/h: SF 0,9% se Na corrigido baixo, 0,45% se normal ou alto.',3],
+    ['Avaliar o potássio antes da insulina','K <3,3: não iniciar insulina, repor 20–30 mEq/h e dosar em 1 h. K 3,3–5,2: 20–30 mEq por litro de soro. K >5,2: não repor, dosar em 2 h.',3],
+    ['Insulina regular EV','Bolus 0,1–0,15 UI/kg + 0,1 UI/kg/h em BIC (100 UI em 100 mL SF = 1 UI/mL). Para 60 kg: bolus 6–9 UI, 6 mL/h.',3],
+    ['Monitorizar glicemia 1/1 h e exames 2/2 h','Queda alvo 50–70 mg/dL/h; eletrólitos e gasometria a cada 2 h.',2],
+    ['Glicemia <250: soro glicosado e reduzir insulina','SG 5% 150–250 mL/h e insulina pela metade, sem desligar: a insulina trata a acidose.',2],
+    ['Bicarbonato só com pH <6,9','50–100 mEq em 1 L de SF 0,45%.',1],
+    ['Tratar a causa e terapia adjuvante','Ceftriaxona se infecção (aqui ITU), heparina profilática, antiemético.',1],
+    {p:'Resolução'},
+    ['Reconhecer critérios de resolução','Glicemia <200, HCO3 ≥18, pH >7,3, fome, melhora do padrão respiratório.',2],
+    ['Transição para insulina SC','Quando voltar a comer: basal SC e manter a EV por mais 2 h. Primodescompensação: 0,4–0,6 UI/kg/dia, metade basal e metade rápida.',2] ],
+  n:['Consenso ADA 2024: diagnóstico com glicemia ≥200; cortes de K em 3,5 e 5,0; bicarbonato só com pH <7,0. O resumo usa os cortes antigos (3,3 / 5,2 / 6,9). A aba CAD do site traz a versão atual.'],
+  k:['Volume → potássio → insulina.','Glicemia caiu: põe glicose, não desliga insulina.'] },
+
+{ id:'sepse', t:'Sepse e choque séptico', area:'Infecção', mod:'sepse', src:'Resumo p. 13–18; Revisão Curta p. 2–3',
+  cen:'Homem, 25 anos, febre e calafrios há 36 h. PA 70/40, FC 150, FR 40 com musculatura acessória, SatO2 88%, Tax 39,2 °C. Crepitações em base esquerda. Lactato 4,0, plaquetas 50 mil, creatinina 2,2, bilirrubina 2.',
+  s:[ {p:'Reconhecimento e MOV'},
+    ['Dizer por que é sepse','Foco provável (pulmonar) + disfunção orgânica: febre, hipotensão, taquicardia, taquipneia, crepitações, lactato alto.',2],
+    ['MOV + sonda vesical de demora','Monitorizar; O2 conforme SatO2; 2 acessos periféricos; SVD para débito urinário.',2],
+    ['Avaliar critérios de IOT','FR 40, musculatura acessória, SatO2 88%: considerar IOT.',1],
+    {p:'Exames'},
+    ['Exames antes do ATB, sem atrasá-lo','Hemograma, gasometria arterial, lactato, Na/K/Cl, ureia/creatinina, bilirrubinas, TGO/TGP, coagulograma, PCR, 2 hemoculturas de sítios diferentes, culturas do foco, Rx de tórax.',3],
+    ['Calcular SOFA','P/F, plaquetas, bilirrubina, PAM/aminas, Glasgow, creatinina/diurese. ≥2 pontos = sepse. qSOFA é prognóstico, não rastreio.',2],
+    {p:'Tratamento'},
+    ['Ressuscitação volêmica','SF 0,9% ou Ringer: 500–1000 mL nos primeiros 30 min, até 30 mL/kg nas 3 primeiras horas, reavaliando.',3],
+    ['Antibiótico na 1ª hora, pelo foco','Pneumonia: ceftriaxona 2 g EV/dia + claritromicina 500 mg EV 12/12 h (ou azitromicina).',3],
+    ['PAM <65 após volume: noradrenalina','Iniciar em acesso periférico calibroso acima do cotovelo e depois passar a central. Iniciou amina = choque séptico.',3],
+    ['Nora ≥0,25–0,5 mcg/kg/min sem resposta: 2º vasopressor','Vasopressina (ou adrenalina; dobutamina se disfunção cardíaca) = choque refratário.',2],
+    ['Hidrocortisona 50 mg EV 6/6 h','No choque refratário.',2],
+    ['Medidas adicionais e metas','CTI; glicemia 110–180; bicarbonato se pH <7,2; enoxaparina 40 mg/dia; omeprazol 40 mg/dia; dipirona se dor. Metas: PAM ≥65, diurese ≥0,5 mL/kg/h, lactato caindo.',2] ],
+  n:['Surviving Sepsis: hidrocortisona quando a noradrenalina está ≥0,25 mcg/kg/min por ≥4 h (não exige 2º vasopressor); bicarbonato só com pH ≤7,2 e lesão renal aguda. Glicemia-alvo usual 140–180.'],
+  k:['Culturas → ATB em 1 h → volume → noradrenalina.'] },
+
+{ id:'tce', t:'TCE grave e hipertensão intracraniana', area:'Neuro', mod:'tce', src:'Resumo p. 18–25',
+  cen:'Motociclista, 24 anos, colisão em alta velocidade. Abre os olhos à dor, sons incompreensíveis, flexão anormal: Glasgow 7. Pupila direita midriática e pouco reativa. PA 150/90, FC 58.',
+  s:[ {p:'Avaliação primária'},
+    ['Segurança da cena e xABCDE','Anamnese com o socorrista: mecanismo, Glasgow na cena, substâncias, comorbidades, convulsão.',1],
+    ['A: via aérea com proteção cervical','Colar e mobilização em bloco.',2],
+    ['Glasgow ≤8: intubar com SRI protetora','Lidocaína 1,5 mg/kg, etomidato 0,3 mg/kg (evitar cetamina, segundo o resumo), succinilcolina 1,5 mg/kg ou rocurônio.',3],
+    ['B: oxigenação e ventilação','Evitar hipóxia (SatO2 <90 / PaO2 <60); PaCO2 38–42.',2],
+    ['C: evitar hipotensão','PAS ≥90 (resumo) — ATLS/BTF: ≥100–110; acesso venoso, SF 0,9%.',2],
+    ['D: Glasgow + pupilas + déficit focal','Midríase unilateral arreativa = herniação uncal (III par). Posturas de decorticação/descerebração.',3],
+    ['E: exposição e sinais de fratura de base','Battle, olhos de guaxinim, hemotímpano, liquorreia; otoscopia.',1],
+    {p:'Imagem e neurocirurgia'},
+    ['TC de crânio sem contraste (e coluna cervical)','Sempre indicada no moderado e no grave.',2],
+    ['Classificar a gravidade','Leve 13–15, moderado 9–12, grave 3–8.',1],
+    ['Acionar neurocirurgia e citar indicações cirúrgicas','Desvio da linha média >5 mm, compressão das cisternas, piora neurológica, fratura aberta ou com afundamento.',2],
+    {p:'Hipertensão intracraniana'},
+    ['Medidas gerais','Cabeceira a 30°, cabeça alinhada, sedação (propofol; midazolam se hipotenso).',2],
+    ['Osmoterapia','Manitol 20% 0,5–1 g/kg em 15–30 min (osm <320) ou salina hipertônica 2–3% (Na <155).',3],
+    ['Hiperventilação só como ponte','PaCO2 30–35 por curto período; evitar nos primeiros dias.',1],
+    ['Monitorizar PIC e PPC','PIC <20 mmHg; PPC = PAM − PIC ~60.',2],
+    ['Profilaxia de convulsão','Fenitoína 20 mg/kg EV (máx. 50 mg/min), manutenção por 7 dias.',2],
+    ['Evitar insultos secundários','Hipotensão, hipóxia, hipertermia, hipo/hiperglicemia.',1] ],
+  n:['Brain Trauma Foundation (4ª ed.): tratar PIC >22 mmHg; PAS ≥100 (50–69 anos) ou ≥110 (15–49 e >70 anos). O resumo usa PIC 20 e PAS 90.'],
+  k:['Glasgow + pupila são o "D" que manda no caso.','Hipotensão e hipóxia dobram a mortalidade.'] },
+
+{ id:'avc', t:'AVC isquêmico com trombólise', area:'Neuro', mod:'avc', src:'Resumo p. 25–30; Revisão Curta p. 3–4',
+  cen:'Mulher, 72 anos, 70 kg. Desvio de rima e fraqueza no braço direito, fala arrastada, iniciados há 1 h 30. PA 196/112, FC 88 irregular.',
+  s:[ {p:'Reconhecimento'},
+    ['Hora do início (última vez vista bem)','Define a janela.',3],
+    ['Cincinnati','Desvio de rima, queda do braço, fala anormal.',2],
+    ['Glicemia capilar imediata e corrigir','Hipoglicemia imita AVC.',3],
+    ['MOV','Monitorizar, O2 se SatO2 baixa, 2 acessos periféricos.',2],
+    {p:'Imagem e exames'},
+    ['Levar a centro com TC, UTI e hemodinâmica; TC de crânio sem contraste já','Meta da professora: TC em até 10 min. Protocolo: porta-TC 20 min, laudo 45, porta-agulha 60.',3],
+    ['Exames sem atrasar a trombólise','Hemograma, coagulograma, glicemia, ureia/creatinina, enzimas cardíacas, ECG. Só TC e glicemia são obrigatórios antes.',2],
+    ['NIHSS e ASPECTS','NIHSS ≥5 ou déficit incapacitante; ASPECTS >7 (TC "sem nada": sem sangue, sem edema).',2],
+    {p:'Decisão'},
+    ['Checar critérios de inclusão','≥18 anos, <4,5 h, glicemia 60–400, TC sem sangramento, ASPECTS adequado.',2],
+    ['Checar exclusões','PA >185/110 refratária, hemorragia, anticoagulante com RNI >1,7 ou TTPa alargado, plaquetas <100 mil, TCE/AVC/IAM <3 meses, cirurgia grande <14 d, sangramento digestivo/urinário <21 d, punção não compressível <7 d, convulsão no início.',2],
+    ['Baixar a PA para <185/110 antes do trombolítico','Nitroprussiato de sódio em BIC (50 mg em 250 mL, protegido da luz), titulado; manter perto de 180/105.',2],
+    ['Prescrever alteplase','0,9 mg/kg (máx. 90 mg), 10% em bolus e 90% em BIC em 60 min. Para 70 kg: 63 mg → 6,3 mg bolus + 56,7 mg em 1 h.',3],
+    {p:'Pós-trombólise'},
+    ['Monitorização rigorosa','PA <180/105; NIHSS, Glasgow e PA de 15/15 min nas primeiras 2 h, depois 30/30 min, depois 1/1 h até 24 h; glicemia, temperatura, SatO2.',3],
+    ['Restrições nas 24 h','Sem antitrombóticos; sem SNG, cateter central ou PIA; sonda vesical só após 30 min.',2],
+    ['NIHSS piorou ≥4 pontos','Suspender alteplase, TC urgente, neurocirurgia: transformação hemorrágica.',3],
+    ['Grande vaso ocluído: trombectomia','AngioTC; trombectomia até 24 h (ideal <6 h), pode somar à trombólise.',2],
+    ['Após 24 h','Nova TC; sem sangramento: AAS + estatina de alta potência; FA → anticoagular no tempo certo.',2] ],
+  n:['AHA/ASA 2026: idade >80 anos e NIHSS >25 não são contraindicações; tenecteplase 0,25 mg/kg (máx. 25 mg) em bolus é alternativa ao alteplase. Para a PA, a AHA prefere labetalol ou nicardipino; nitroprussiato se refratária.'],
+  k:['Tempo é cérebro: hora do início, glicemia, TC.','Dose do alteplase com a conta pronta.'] },
+
+{ id:'hem', t:'Choque hemorrágico no trauma', area:'Trauma', mod:'choque', src:'Resumo p. 30–35',
+  cen:'Motociclista, 30 anos, 80 kg, fratura exposta de fêmur com sangramento ativo. FC 130, PA 80/50, confuso, pele fria. Chegou 40 min após o acidente.',
+  s:[ {p:'xABCDE'},
+    ['Segurança da cena e EPI','',1],
+    ['X: controlar a hemorragia exsanguinante','Compressão direta por 10 min; se falhar, torniquete 5–10 cm proximal, anotar o horário.',3],
+    ['A: via aérea + colar cervical','',2],
+    ['B: ventilação e oxigênio','Avaliar pneumotórax/hemotórax e necessidade de IOT.',2],
+    ['C: 2 acessos calibrosos (14–16G) ou intraósseo, monitor e SVD','Reconhecer choque: FC, PA, perfusão, índice de choque FC/PAS (>1,4 sugere transfusão maciça).',3],
+    ['Ácido tranexâmico','1 g EV em 10 min + 1 g em 8 h, se até 3 h do trauma.',3],
+    ['Exames','Tipagem e prova cruzada, hemograma, coagulograma, gasometria + lactato + BE, eletrólitos com cálcio iônico, função renal; FAST/POCUS.',2],
+    {p:'Ressuscitação'},
+    ['Cristaloide aquecido e limitado','Resumo: 1 L em 15 min, no máximo 1–1,5 L. Quadro da professora (ATLS 11): <500 mL. Sangue cedo.',2],
+    ['Hipotensão permissiva até controlar o sangramento','Resumo: PAS 70–80 / PAM 50–60. Professora: PAM 60–65. Não usar se houver TCE.',2],
+    ['Classificar o choque (I–IV) e decidir hemotransfusão','Perda, FC, PA, diurese, BE. Classe III: provável transfusão; IV: transfusão maciça.',2],
+    ['Protocolo de transfusão maciça','≥10 CH em 24 h ou ≥4 CH em 1 h; concentrado de hemácias : plasma : plaquetas 1:1:1.',3],
+    ['Repor cálcio','Gluconato de cálcio: o citrato das bolsas quela o cálcio.',2],
+    ['D e E','Glasgow e pupilas; expor e aquecer (manta, hemocomponentes aquecidos).',2],
+    ['Controle definitivo do sangramento','Cirurgia de controle de danos; reavaliar diurese, PA, temperatura e exames seriados.',2],
+    ['Citar o diamante letal','Hipotermia, acidose, coagulopatia, hipocalcemia.',1] ],
+  n:['Os dois materiais diferem no volume e no alvo de PA. Na prova da professora, use o quadro dela (<500 mL; PAM 60–65) e diga que o objetivo é sangue precoce.'],
+  k:['X antes do A.','Ácido tranexâmico até 3 h.','1:1:1 + cálcio + aquecer.'] },
+
+{ id:'afog', t:'Afogamento', area:'Ambientais', mod:'afogamento', src:'Resumo p. 35–38',
+  cen:'Banhista retirado do mar por guarda-vidas, não responde ao chamado.',
+  s:[ ['Posicionamento seguro','Socorrista de costas para o mar; vítima paralela à água; não tentar retirar a água aspirada.',2],
+    ['Checar resposta, abrir via aérea, ver respiração e pulso carotídeo','',2],
+    ['Não respira: 5 ventilações iniciais imediatas','Antes das compressões — é o passo mais importante no afogado irresponsivo.',3],
+    ['Com pulso, sem respiração (grau 5)','Ventilar 12–16/min com O2 15 L/min. Voltou a respirar: tratar como grau 4.',2],
+    ['Sem pulso (grau 6): RCP','5 ventilações e depois 30:2 (resumo: 15:2 com dois socorristas).',3],
+    ['Ritmo esperado','Quase sempre assistolia: DEA raramente choca.',1],
+    ['No hospital','IOT com PEEP, acesso venoso, adrenalina (resumo: 0,01 mg/kg após 3 min de RCP; sem resposta, 0,1 mg/kg a cada 3–5 min).',2],
+    ['Respondeu: decúbito lateral direito','Retirar excesso de espuma; aguardar socorro.',2],
+    ['Graduar e tratar','Resgate: liberar. 1 (tosse sem espuma): repouso, aquecer. 2 (pouca espuma): CN 5 L/min, observar 6–24 h, Rx e gaso. 3 (EAP sem hipotensão): máscara 15 L/min ou IOT, CTI. 4 (EAP com hipotensão): IOT + VM, cristaloide para diurese 0,5–1 mL/kg/h, CTI.',3],
+    ['Aquecer e não desistir cedo','A hipotermia protege o SNC.',1] ],
+  n:['AHA 2025 para adulto: adrenalina 1 mg EV a cada 3–5 min e RCP 30:2 com um ou dois socorristas (15:2 é para criança com dois socorristas). As doses por kg do resumo são do protocolo da SOBRASA.'],
+  k:['5 ventilações antes de comprimir.','Grau define a conduta.'] },
+
+{ id:'anaf', t:'Anafilaxia (ABCDEFGH)', area:'Ambientais', mod:'anafilaxia', src:'Resumo p. 38–40; Revisão Curta p. 4–5',
+  cen:'Mulher, 40 anos, 70 kg, 5 min após dipirona EV: urticária generalizada, edema de lábios, sibilos, rouquidão, PA 70/40.',
+  s:[ ['Reconhecer anafilaxia','≥2 sistemas (pele/mucosa, respiratório, cardiovascular, gastrointestinal) após exposição; hipotensão ou edema de glote isolados já bastam.',3],
+    ['E: adrenalina IM imediata','0,5 mg (0,5 mL da ampola 1 mg/mL) no vasto lateral da coxa; repetir a cada 3–5 min, até 3 vezes.',3],
+    ['Chamar ajuda, MOV e posicionar','Deitada com pernas elevadas (sentada se dispneia).',1],
+    ['A: via aérea','Estridor, edema de úvula ou língua, rouquidão: IOT precoce; cricotireoidostomia se falhar.',2],
+    ['B: oxigênio','Alto fluxo, SatO2 >90–94%.',1],
+    ['C: corrigir hipotensão','',1],
+    ['D: descontaminar','Parar a infusão/afastar o desencadeador. No soro antiofídico: suspender e reiniciar mais diluído e lento.',2],
+    ['F: fluidoterapia','Cristaloide 1–2 L EV rápido.',2],
+    ['Hipotensão persistente: adrenalina EV contínua','0,1 mcg/kg/min em BIC.',2],
+    ['G: glicocorticoide','Hidrocortisona 250–500 mg EV ou metilprednisolona 80–125 mg EV; depois prednisolona 40–60 mg VO por 5–7 dias.',1],
+    ['H: anti-histamínicos','Difenidramina 25–50 mg EV ou prometazina 25 mg EV/IM; anti-H2.',1],
+    ['Observar e orientar alta','Observação ≥6–12 h (reação bifásica); orientar e prescrever adrenalina autoinjetável.',1] ],
+  n:['Corticoide e anti-histamínico são adjuvantes e nunca substituem a adrenalina. A ranitidina citada no resumo está suspensa pela Anvisa desde 2020.'],
+  k:['Adrenalina IM na coxa primeiro, com dose.'] },
+
+{ id:'ofid', t:'Acidente ofídico', area:'Ambientais', mod:'anafilaxia', src:'Resumo p. 40–43',
+  cen:'Lavrador picado no pé há 2 h. Dor intensa, edema até o joelho, equimose e sangramento gengival.',
+  s:[ ['Orientar o pré-hospitalar','Repouso, membro elevado; sem torniquete, sem cortar ou sugar.',2],
+    ['ABCDE + MOV','Acesso venoso no membro não acometido.',2],
+    ['Jejum e hidratação com cristaloide','Manter diurese para prevenir lesão renal.',2],
+    ['Identificar o gênero pela clínica','Sem pedir captura. Botrópico: local intenso + coagulopatia. Crotálico: pouco local, fácies miastênica, mialgia, urina escura. Laquético: local + síndrome vagal. Elapídico: neurotoxicidade rápida.',3],
+    ['Exames','Hemograma, tempo de coagulação/coagulograma, CK, ureia/creatinina, função hepática, eletrólitos, EAS.',2],
+    ['Soro específico pela gravidade','Antibotrópico 3/6/12 ampolas (MS 2024; o resumo traz 4/8/12); anticrotálico 5/10/20; antibotrópico-laquético 10/20; antielapídico 10. EV.',3],
+    ['Preparar para anafilaxia ao soro','Adrenalina à mão; se reação, suspender, tratar e reiniciar mais diluído e lento.',2],
+    ['Cuidar da ferida','Água e sabão, sem curativo oclusivo; analgesia com dipirona; profilaxia antitetânica.',1],
+    ['Reavaliar em 6 h','Diurese (furosemida se oligúria), coagulação (nova dose se continuar alterada), síndrome compartimental (fasciotomia), infecção, IRA.',2],
+    ['Alta após 24 h se estável','',1] ],
+  n:[], k:['Soro específico é a prioridade; a gravidade decide as ampolas.'] }
+];
+
+/* ---------- Motor ---------- */
+MODULE_INIT['checklists'] = root => {
+  const list = $('#pk-list', root), view = $('#pk-view', root), bar = $('#pk-score', root), modeBox = $('#pk-mode', root);
+  let mode = store.get('pk:mode', 'estudo');
+  const items = p => p.s.filter(x => Array.isArray(x));
+  const total = p => items(p).reduce((a, x) => a + x[2], 0);
+  const best = id => store.get('pkp:' + id, null);
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const STOP = new Set('para pela pelo como com sem antes depois quando entre sobre mais menos fazer dizer ainda apenas cada este esta isso porque nunca sempre aqui apos isso pode deve'.split(' '));
+  const kw = t => [...new Set(norm(t).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length >= 4 && !STOP.has(w)))];
+
+  function setMode(m) {
+    mode = m; store.set('pk:mode', m);
+    $$('button', modeBox).forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+    drawList();
+  }
+  modeBox.addEventListener('click', e => { const b = e.target.closest('[data-m]'); b && setMode(b.dataset.m); });
+  function updBar(extra = '') {
+    const done = PROCS.filter(p => best(p.id)).length;
+    bar.innerHTML = `<span><b>${mode === 'prova' ? 'Modo prova' : 'Modo estudo'}</b></span><span>${extra}Feitos na prova: <b>${done}/${PROCS.length}</b></span>`;
+  }
+  function drawList() {
+    view.hidden = true; list.hidden = false;
+    list.innerHTML = PROCS.map((p, i) => {
+      const b = best(p.id);
+      const pill = b ? `<span class="pill ${b.got / b.tot >= .8 ? 'ok' : b.got / b.tot >= .5 ? 'warn' : 'crit'}">Prova: ${Math.round(b.got / b.tot * 100)}%</span>` : '<span class="pill info">Prova: não feito</span>';
+      return `<button type="button" class="casecard" data-id="${p.id}"><span class="eyebrow">${esc(p.area)} · ${items(p).length} itens · ${total(p)} pts</span><b>${esc(p.t)}</b><span class="small">${esc(p.cen.slice(0, 110))}${p.cen.length > 110 ? '…' : ''}</span>${pill}</button>`;
+    }).join('');
+    updBar();
+  }
+  list.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (!b) return; mode === 'prova' ? openExam(b.dataset.id) : openStudy(b.dataset.id); });
+  const head = (p, extra = '') => `<div class="row" style="margin-bottom:10px"><button class="btn small" type="button" data-back>← Todos os checklists</button>${extra}</div>
+    <div class="case"><div class="vignette"><span class="eyebrow">${esc(p.area)} · fonte: ${esc(p.src)}</span><h2 style="margin:.2em 0">${esc(p.t)}</h2><p style="margin:.3em 0 0"><b>Cenário:</b> ${esc(p.cen)}</p><p class="small" style="margin:.4em 0 0">Teoria completa na aba <a href="#${p.mod}">${esc(document.querySelector('#' + p.mod + ' h1')?.textContent || p.mod)}</a>.</p></div><div class="host"></div></div>`;
+  const notesHTML = p => (p.n.length ? p.n.map(x => `<div class="updbox"><span class="tag">Atualização</span>${x}</div>`).join('') : '') +
+    `<div class="callout ok"><b>Pontos-chave:</b><ul style="margin:.3em 0 0">${p.k.map(x => `<li>${x}</li>`).join('')}</ul></div>`;
+
+  function openStudy(id) {
+    const p = PROCS.find(x => x.id === id);
+    list.hidden = true; view.hidden = false;
+    view.innerHTML = head(p, '<button class="btn small primary" type="button" data-exam>Treinar no modo prova →</button>');
+    const host = $('.host', view);
+    host.innerHTML = `<div class="stage"><ul class="checklist" data-key="proc-${p.id}">${p.s.map(x => Array.isArray(x)
+      ? `<li data-w="${x[2]}"><span><b>${x[0]}</b>${x[1] ? `<br><span class="small">${x[1]}</span>` : ''}</span></li>`
+      : `<li class="phase">${x.p}</li>`).join('')}</ul>${notesHTML(p)}</div>`;
+    initChecklists(host);
+    $('[data-back]', view).addEventListener('click', drawList);
+    $('[data-exam]', view).addEventListener('click', () => openExam(p.id));
+    updBar(); window.scrollTo(0, 0);
+  }
+
+  function openExam(id, only) {
+    const p = PROCS.find(x => x.id === id);
+    const all = items(p);
+    const seq = only ? all.filter(x => only.includes(x)) : all;
+    const phaseOf = it => { let ph = ''; for (const x of p.s) { if (!Array.isArray(x)) ph = x.p; else if (x === it) return ph; } return ph; };
+    let i = 0, got = 0, tot = 0; const res = [];
+    list.hidden = true; view.hidden = false;
+    view.innerHTML = head(p, '<button class="btn small" type="button" data-study>Ver checklist completo</button>');
+    $('[data-back]', view).addEventListener('click', drawList);
+    $('[data-study]', view).addEventListener('click', () => openStudy(p.id));
+    const host = $('.host', view);
+    const intro = document.createElement('div'); intro.className = 'stage';
+    intro.innerHTML = `<p class="small" style="margin:0">${only ? `Refazendo só os ${seq.length} itens que você errou ou fez em parte.` : `São ${seq.length} passos. Em cada um, escreva o que você faria agora — como falaria para o avaliador — e depois confira.`} O título da fase aparece como dica; tente não olhar o modo estudo.</p>`;
+    host.appendChild(intro);
+    function step() {
+      const it = seq[i], ph = phaseOf(it);
+      const div = document.createElement('div'); div.className = 'stage';
+      const tid = `pk-${p.id}-${i}`;
+      div.innerHTML = `<h4>Passo ${i + 1} de ${seq.length}${ph ? ` <span class="small" style="font-weight:400">· fase: ${ph}</span>` : ''}</h4>
+        <label class="small" for="${tid}">${i === 0 ? 'Qual é o primeiro passo?' : 'E agora, o que você faz?'}</label>
+        <textarea class="openans" id="${tid}" rows="2" placeholder="Escreva antes de conferir…"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn primary" type="button" data-show>Conferir</button><span class="small">vale ${it[2]} pt</span></div><div class="fb"></div>`;
+      host.appendChild(div);
+      const ta = $('textarea', div);
+      ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('[data-show]', div)?.click(); });
+      $('[data-show]', div).addEventListener('click', ev => {
+        ev.target.remove(); ta.readOnly = true;
+        const mine = norm(ta.value), keys = kw(it[0] + ' ' + it[1]);
+        const hit = keys.filter(k => mine.includes(k.slice(0, Math.max(5, k.length - 2))));
+        $('.fb', div).innerHTML = `<div class="callout ok"><b>Esperado:</b> ${it[0]}${it[1] ? `<br><span class="small">${it[1]}</span>` : ''}</div>
+          ${ta.value.trim() ? `<p class="small" style="margin:6px 0">${hit.length ? `Termos do gabarito que aparecem na sua resposta: ${hit.slice(0, 8).map(h => `<i class="chip">${h}</i>`).join(' ')}` : 'Nenhum termo-chave do gabarito apareceu na sua resposta.'}</p>` : '<p class="small">Você não escreveu nada neste passo.</p>'}
+          <p style="margin:10px 0 6px"><b>Avalie:</b></p>
+          <div class="row selfgrade"><button class="btn" type="button" data-g="1">Fiz</button><button class="btn" type="button" data-g="0.5">Fiz em parte</button><button class="btn" type="button" data-g="0">Esqueci / errei</button></div><div class="nx"></div>`;
+        $$('[data-g]', div).forEach(b => b.addEventListener('click', () => {
+          if (div.dataset.done) return; div.dataset.done = 1;
+          const g = +b.dataset.g; got += g * it[2]; tot += it[2]; res.push([it, g]);
+          $$('[data-g]', div).forEach(x => { x.disabled = true; x.setAttribute('aria-pressed', x === b); });
+          updBar(`Neste checklist: <b>${fmtPts(got)}/${tot}</b> · `);
+          if (i < seq.length - 1) {
+            $('.nx', div).innerHTML = '<button class="btn primary" type="button" data-next style="margin-top:10px">Próximo passo →</button>';
+            $('[data-next]', div).addEventListener('click', e3 => { e3.target.remove(); i++; step(); });
+          } else finish();
+        }));
+      });
+      div.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      setTimeout(() => ta.focus({ preventScroll: true }), 50);
+    }
+    function finish() {
+      const pct = tot ? Math.round(got / tot * 100) : 0;
+      if (!only) { const prev = best(p.id); if (!prev || got > prev.got) store.set('pkp:' + p.id, { got, tot: total(p) }); }
+      const miss = res.filter(r => r[1] < 1);
+      const next = PROCS[(PROCS.indexOf(p) + 1) % PROCS.length];
+      const div = document.createElement('div'); div.className = 'stage';
+      div.innerHTML = `<div class="callout ${pct >= 80 ? 'ok' : 'warn'}"><b>Resultado: ${fmtPts(got)}/${tot} pontos (${pct}%).</b></div>
+        ${miss.length ? `<h4>Para revisar</h4><ul>${miss.map(r => `<li>${r[1] ? '<span class="pill warn">em parte</span> ' : '<span class="pill crit">esqueceu</span> '}<b>${r[0][0]}</b>${r[0][1] ? ` — <span class="small">${r[0][1]}</span>` : ''}</li>`).join('')}</ul>` : '<p>Nenhum item esquecido.</p>'}
+        ${notesHTML(p)}
+        <div class="row">${miss.length ? '<button class="btn primary" type="button" data-miss>Refazer só os que errei</button>' : ''}<button class="btn" type="button" data-redo>Refazer tudo</button><button class="btn" type="button" data-nx>Próximo: ${esc(next.t)} →</button><button class="btn" type="button" data-back2>Todos</button></div>`;
+      host.appendChild(div);
+      $('[data-miss]', div)?.addEventListener('click', () => openExam(p.id, miss.map(r => r[0])));
+      $('[data-redo]', div).addEventListener('click', () => openExam(p.id));
+      $('[data-nx]', div).addEventListener('click', () => openExam(next.id));
+      $('[data-back2]', div).addEventListener('click', drawList);
+      div.scrollIntoView({ block: 'start' });
+    }
+    updBar(); step(); window.scrollTo(0, 0);
+  }
+  setMode(mode);
 };
 
 </script>
