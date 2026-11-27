@@ -313,6 +313,10 @@ details.reveal>div{padding:2px 14px 12px}
 .qcard .vitals{display:flex;flex-wrap:wrap;gap:8px}
 #eq-modes button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 
+.openans{width:100%;font:inherit;font-size:.96rem;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);resize:vertical;margin-top:4px}
+.openans:focus{outline:2px solid var(--info);outline-offset:1px}
+.selfgrade button[aria-pressed="true"]{background:var(--info);border-color:var(--info);color:#fff}
+
 </style>
 </head>
 <body>
@@ -2582,7 +2586,7 @@ details.reveal>div{padding:2px 14px 12px}
   <div class="mhead">
     <div class="eyebrow">Treino ativo · 23 casos interligados</div>
     <h1>Casos evolutivos</h1>
-    <p class="lede">Casos que pioram enquanto você conduz, atravessando estações: a picada vira anafilaxia, a anafilaxia fecha a via aérea; o infarto vira BAVT; a cetoacidose vira TV polimórfica. Em cada etapa, escolha o que faz agora. A resposta vem com dose, via e o porquê.</p>
+    <p class="lede">Casos que pioram enquanto você conduz, atravessando estações: a picada vira anafilaxia, a anafilaxia fecha a via aérea; o infarto vira BAVT; a cetoacidose vira TV polimórfica. Em cada etapa você <b>escreve</b> o que faria — como falaria para o avaliador — e só depois abre a resposta esperada, com dose, via e o porquê. Compare e se autoavalie: acertei (1 ponto), em parte (0,5) ou errei (0).</p>
   </div>
   <div class="stickybar" id="cs-score"></div>
   <div class="rhythm-picker" id="cs-tags"></div>
@@ -3516,7 +3520,7 @@ const CASES = [
   { n: 'Tempo de coagulação (Lee-White) >30 min (incoagulável). Creatinina normal. Edema em 3 segmentos (pé, perna, coxa) com sangramento sem comprometer o estado geral.',
     q: 'Gênero, gravidade e soro?', o: ['Botrópico moderado: soro antibotrópico 6 ampolas IV', 'Botrópico leve: 3 ampolas', 'Crotálico moderado: anticrotálico 10 ampolas', 'Elapídico: antielapídico 10 ampolas'], a: 0,
     e: 'Fosseta loreal + cauda lisa + quadro proteolítico/coagulante = Bothrops. Edema que ultrapassa o segmento picado com sangramento sem repercussão = moderado (MS: 3/6/12). A guia antiga usava 4/8/12.' },
-  { n: 'O soro chegou.', q: 'Como administrar?', o: ['IV, diluído 1:5–1:10 em SF, em 20–60 min, começando devagar, com adrenalina e material de via aérea à mão', 'IM no local da picada', 'IV em bolus rápido sem diluir', 'Subcutâneo ao redor da picada'], a: 0,
+  { n: 'O soro chegou.', q: 'Como você administra o soro?', o: ['IV, diluído 1:5–1:10 em SF, em 20–60 min, começando devagar, com adrenalina e material de via aérea à mão', 'IM no local da picada', 'IV em bolus rápido sem diluir', 'Subcutâneo ao redor da picada'], a: 0,
     e: 'Soro heterólogo pode causar anafilaxia: infusão monitorizada, lenta no início, e kit de emergência pronto. Mesma dose para adulto e criança.' },
   { n: 'Aos 10 min de infusão: urticária generalizada, rouquidão, sibilos.', v: ['!PA 82/50', '!FC 124', '!SpO2 90%'],
     q: 'Conduta imediata?', o: ['Parar o soro e fazer adrenalina 0,5 mg IM na face anterolateral da coxa', 'Hidrocortisona 500 mg IV e observar', 'Adrenalina 1 mg IV em bolus', 'Acelerar o soro para terminar logo'], a: 0,
@@ -3546,7 +3550,7 @@ const CASES = [
     q: 'Primeira droga?', o: ['Gluconato de cálcio 10% 30 mL IV em 5–10 min (ou cloreto de cálcio 10% 10 mL)', 'Insulina regular 10 UI + glicose 25 g', 'Resina de troca (poliestirenossulfonato) VO', 'Furosemida 80 mg IV'], a: 0,
     e: 'Com alteração no ECG, o cálcio vem primeiro: estabiliza a membrana em minutos (não baixa o K). Depois desloca K para dentro (insulina + glicose, salbutamol, bicarbonato se acidose) e remove (diálise).' },
   { n: 'Feito o cálcio. Qual o passo seguinte para baixar o K rapidamente?',
-    q: 'Escolha a combinação correta:', o: ['Insulina regular 10 UI IV + 50 mL de glicose 50% (25 g) e salbutamol inalatório; programar hemodiálise', 'Só repetir o cálcio a cada hora', 'Bicarbonato isolado, sem acidose', 'Aguardar o soro resolver'], a: 0,
+    q: 'Quais drogas para baixar o K rapidamente e qual o plano definitivo?', o: ['Insulina regular 10 UI IV + 50 mL de glicose 50% (25 g) e salbutamol inalatório; programar hemodiálise', 'Só repetir o cálcio a cada hora', 'Bicarbonato isolado, sem acidose', 'Aguardar o soro resolver'], a: 0,
     e: 'Insulina + glicose baixa ~0,6–1 mEq/L em 30–60 min. Monitorar glicemia (risco de hipoglicemia). Oligúrico com K refratário = diálise.' },
   { n: 'Antes da diálise, perde a consciência. Sem pulso carotídeo. Monitor: complexos largos e lentos, quase sinusoidais.',
     q: 'Conduta?', o: ['RCP + adrenalina 1 mg + cálcio e bicarbonato empíricos pela hipercalemia; não chocar ritmo organizado', 'Desfibrilar 200 J', 'Atropina 1 mg', 'Amiodarona 300 mg'], a: 0,
@@ -3645,7 +3649,7 @@ const CASES = [
     e: 'Benzodiazepínico + anticonvulsivante de 2ª linha. Profilaxia por 7 dias no TCE grave.' },
   { n: 'Pupila direita midriática fixa, coma.', v: ['!PA 180/100', '!FC 48', 'Respiração irregular'], q: 'Interpretação e conduta?', o: ['Herniação uncal com tríade de Cushing: IOT por sequência rápida, cabeceira 30°, salina hipertônica ou manitol 1 g/kg, hiperventilação breve (PaCO2 30–35) e neurocirurgia', 'Atropina para a bradicardia e anti-hipertensivo', 'Dexametasona 10 mg', 'Punção lombar'], a: 0,
     e: 'Cushing = HIC grave. Não tratar a PA nem a FC isoladamente; corticoide é contraindicado (CRASH).' },
-  { n: 'Intubado. Para a indução, drogas?', q: 'Escolha:', o: ['Etomidato 0,3 mg/kg ou cetamina 1–2 mg/kg + rocurônio 1,2 mg/kg (ou succinilcolina 1,5 mg/kg)', 'Propofol 3 mg/kg em bolus em paciente instável', 'Só midazolam 2 mg', 'Morfina 0,1 mg/kg'], a: 0,
+  { n: 'Vai ser intubado.', q: 'Quais drogas e doses para a sequência rápida?', o: ['Etomidato 0,3 mg/kg ou cetamina 1–2 mg/kg + rocurônio 1,2 mg/kg (ou succinilcolina 1,5 mg/kg)', 'Propofol 3 mg/kg em bolus em paciente instável', 'Só midazolam 2 mg', 'Morfina 0,1 mg/kg'], a: 0,
     e: 'Evitar hipotensão e hipóxia durante a IOT.' },
   { n: 'TC: hematoma subdural agudo direito de 14 mm, desvio de linha média de 8 mm.', q: 'Conduta e alvo pressórico?', o: ['Craniotomia de urgência; manter PAS ≥110 mmHg', 'Tratamento clínico e TC em 24 h; PAS 90', 'Hipotensão permissiva até a cirurgia', 'Só manitol'], a: 0,
     e: 'HSDA >10 mm ou desvio >5 mm opera. BTF: PAS ≥110 de 15–49 anos.' }
@@ -3695,7 +3699,7 @@ const CASES = [
   { n: 'Homem, 68 anos, 80 kg, febre, tosse, confuso. Usa propranolol.', v: ['T 38,9 °C', '!PA 84/50', '!FC 118', '!FR 28', '!SpO2 89%'],
     q: 'Prioridades da primeira hora?', o: ['O2, lactato, 2 pares de hemoculturas, antibiótico IV ≤1 h e cristaloide ≥30 mL/kg em bolus com reavaliação', 'Esperar RX para confirmar pneumonia antes do antibiótico', 'qSOFA para decidir se é sepse', 'Corticoide antes do antibiótico'], a: 0,
     e: 'Sepse provável com hipotensão: pacote da 1ª hora (SSC 2026).' },
-  { n: 'Esquema empírico?', q: 'Escolha:', o: ['Ceftriaxona 2 g IV + azitromicina 500 mg IV; cristaloide balanceado 2.400 mL', 'Amoxicilina VO', 'Vancomicina isolada', 'Ceftriaxona 1 g IM'], a: 0, e: 'PAC grave: betalactâmico + macrolídeo. 30 mL/kg × 80 kg = 2.400 mL.' },
+  { n: 'Hemoculturas colhidas.', q: 'Qual antibiótico empírico e quanto de volume (80 kg)?', o: ['Ceftriaxona 2 g IV + azitromicina 500 mg IV; cristaloide balanceado 2.400 mL', 'Amoxicilina VO', 'Vancomicina isolada', 'Ceftriaxona 1 g IM'], a: 0, e: 'PAC grave: betalactâmico + macrolídeo. 30 mL/kg × 80 kg = 2.400 mL.' },
   { n: 'Após 2 L: PAM 58, lactato 4,8.', q: 'Conduta?', o: ['Noradrenalina já (pode iniciar em veia periférica calibrosa), alvo PAM 65 (60–65 por ter ≥65 anos)', 'Mais 4 L de SF antes de qualquer vasopressor', 'Dopamina como 1ª escolha', 'Esperar o cateter central'], a: 0, e: 'SSC 2026: não atrasar vasopressor pelo acesso central.' },
   { n: 'Durante a ceftriaxona: urticária, sibilos, PA 60/30.', q: 'Conduta?', o: ['Parar a ceftriaxona e adrenalina 0,5 mg IM', 'Aumentar a noradrenalina e seguir', 'Hidrocortisona isolada', 'Prometazina e observar'], a: 0, e: 'Anafilaxia: adrenalina IM primeiro. Trocar o antibiótico por outra classe.' },
   { n: 'Duas doses de adrenalina IM sem resposta. Lembre: propranolol.', q: 'Opção específica?', o: ['Glucagon 1–5 mg IV em 5 min, depois infusão 5–15 mcg/min', 'Atropina 3 mg', 'Mais adrenalina IM a cada minuto', 'Naloxona'], a: 0, e: 'Betabloqueio torna a adrenalina menos eficaz; glucagon age por outra via.' },
@@ -3745,7 +3749,7 @@ CASES.push(
     e: 'Mergulho em água rasa é a principal indicação de restrição cervical no afogamento.' },
   { n: 'No hospital: pele quente e seca.', v: ['!PA 78/40', '!FC 48'], q: 'Tipo de choque e conduta?', o: ['Neurogênico: volume e noradrenalina; atropina se bradicardia sintomática; excluir sangramento', 'Hipovolêmico: 4 L de SF', 'Séptico: antibiótico', 'Cardiogênico: dobutamina'], a: 0, e: 'Perda do tônus simpático: hipotensão com bradicardia e pele quente.' },
   { n: 'Respiração paradoxal, FR 34, cansando. Lesão em C4.', q: 'Via aérea?', o: ['IOT precoce com estabilização manual em linha (videolaringoscópio se disponível)', 'Esperar a gasometria piorar', 'Cricotireoidostomia direto', 'Hiperextensão do pescoço para intubar'], a: 0, e: 'Lesões altas (C3–C5) comprometem o diafragma.' },
-  { n: 'Família pergunta sobre "corticoide para a medula".', q: 'Resposta?', o: ['Metilprednisolona em altas doses não é recomendada de rotina', 'Obrigatória nas primeiras 8 h', 'Dexametasona 40 mg', 'Hidrocortisona 500 mg'], a: 0, e: 'Riscos superam benefícios incertos.' }
+  { n: 'Família pergunta sobre "corticoide para a medula".', q: 'O que você responde?', o: ['Metilprednisolona em altas doses não é recomendada de rotina', 'Obrigatória nas primeiras 8 h', 'Dexametasona 40 mg', 'Hidrocortisona 500 mg'], a: 0, e: 'Riscos superam benefícios incertos.' }
   ], k: ['Mergulho em água rasa = proteger a cervical.', 'Choque neurogênico: hipotensão + bradicardia.'] },
 
 { id: 'c17', t: 'O "AVC" que era açúcar', tags: ['AVC', 'Metabólico'], sum: 'Hipoglicemia por sulfonilureia simulando AVC.',
@@ -3784,7 +3788,7 @@ CASES.push(
   { n: 'Mulher, 23 anos, tomou uma cartela de amitriptilina há 2 h. Sonolenta, pupilas midriáticas, pele quente.', v: ['FC 132', 'PA 96/60', '!QRS 130 ms'], q: 'Conduta?', o: ['Bicarbonato de sódio 8,4% 1–2 mEq/kg IV em bolus, repetir até QRS estreitar (pH 7,45–7,55)', 'Flumazenil', 'Procainamida', 'Fisostigmina'], a: 0, e: 'Bloqueio de canal de sódio: carga de sódio + alcalinização.' },
   { n: 'Convulsiona.', q: 'Tratamento?', o: ['Benzodiazepínico (midazolam/diazepam)', 'Fenitoína', 'Flumazenil', 'Haloperidol'], a: 0, e: 'Fenitoína não funciona bem e pode piorar a cardiotoxicidade.' },
   { n: 'TV com pulso, hipotensa.', ecg: 'tvmono', q: 'Conduta?', o: ['Cardioversão sincronizada + mais bicarbonato; lidocaína se refratária; evitar procainamida e amiodarona', 'Procainamida 17 mg/kg', 'Adenosina', 'Verapamil'], a: 0, e: 'Antiarrítmicos classe IA/IC e III pioram.' },
-  { n: 'Colega sugere flumazenil porque "pode ter benzodiazepínico junto".', q: 'Resposta?', o: ['Contraindicado: reduz o limiar convulsivo na intoxicação por tricíclico', 'Fazer 0,5 mg', 'Fazer 2 mg', 'Só se Glasgow 15'], a: 0, e: 'Flumazenil não é rotina em intoxicação mista.' }
+  { n: 'Colega sugere flumazenil porque "pode ter benzodiazepínico junto".', q: 'O que você responde?', o: ['Contraindicado: reduz o limiar convulsivo na intoxicação por tricíclico', 'Fazer 0,5 mg', 'Fazer 2 mg', 'Só se Glasgow 15'], a: 0, e: 'Flumazenil não é rotina em intoxicação mista.' }
   ], k: ['Tricíclico: bicarbonato.', 'Convulsão: benzo.', 'Evitar flumazenil e procainamida.'] },
 
 { id: 'c22', t: 'Amendoim na festa', tags: ['Anafilaxia', 'Pediatria'], sum: 'Anafilaxia em criança: dose por peso, posição, observação.',
@@ -3858,6 +3862,7 @@ const ECG_TX = [
 
 /* ===== Motores de treino: casos evolutivos e questões de ECG ===== */
 function vitHTML(v) { return (v || []).map(x => x[0] === '!' ? `<span class="bad">${esc(x.slice(1))}</span>` : `<span>${esc(x)}</span>`).join(''); }
+function fmtPts(x) { return String(Math.round(x * 10) / 10).replace('.', ','); }
 function shuffledOpts(o, a) { const idx = shuffle(o.map((_, i) => i)); return { list: idx.map(i => o[i]), correct: idx.indexOf(a) }; }
 
 /* ---------- Casos evolutivos ---------- */
@@ -3868,7 +3873,7 @@ MODULE_INIT['casos'] = root => {
   function updBar(extra = '') {
     const done = CASES.filter(c => best(c.id)).length;
     const pct = sess.tot ? Math.round(sess.got / sess.tot * 100) : 0;
-    bar.innerHTML = `<span>Sessão: <b>${sess.got}/${sess.tot}</b> · <b>${pct}%</b></span><span>${extra}Casos concluídos: <b>${done}/${CASES.length}</b></span>`;
+    bar.innerHTML = `<span>Sessão: <b>${fmtPts(sess.got)}/${sess.tot}</b> · <b>${pct}%</b></span><span>${extra}Casos concluídos: <b>${done}/${CASES.length}</b></span>`;
   }
   const tags = ['Todos', ...[...new Set(CASES.flatMap(c => c.tags))].sort()];
   chips.innerHTML = tags.map(t => `<button type="button" data-t="${t}" aria-pressed="${t === filter}">${t}</button>`).join('');
@@ -3877,7 +3882,7 @@ MODULE_INIT['casos'] = root => {
     view.hidden = true; list.hidden = false; chips.hidden = false;
     list.innerHTML = CASES.filter(c => filter === 'Todos' || c.tags.includes(filter)).map((c, i) => {
       const b = best(c.id); const n = CASES.indexOf(c) + 1;
-      return `<button type="button" class="casecard" data-id="${c.id}"><span class="eyebrow">Caso ${n} · ${c.s.length} etapas</span><b>${esc(c.t)}</b><span class="small">${esc(c.sum)}</span><span class="tagrow">${c.tags.map(t => `<i>${t}</i>`).join('')}</span>${b ? `<span class="pill ${b.got / b.tot >= .8 ? 'ok' : b.got / b.tot >= .5 ? 'warn' : 'crit'}">Melhor: ${b.got}/${b.tot}</span>` : '<span class="pill info">Não feito</span>'}</button>`;
+      return `<button type="button" class="casecard" data-id="${c.id}"><span class="eyebrow">Caso ${n} · ${c.s.length} etapas</span><b>${esc(c.t)}</b><span class="small">${esc(c.sum)}</span><span class="tagrow">${c.tags.map(t => `<i>${t}</i>`).join('')}</span>${b ? `<span class="pill ${b.got / b.tot >= .8 ? 'ok' : b.got / b.tot >= .5 ? 'warn' : 'crit'}">Melhor: ${fmtPts(b.got)}/${b.tot}</span>` : '<span class="pill info">Não feito</span>'}</button>`;
     }).join('');
     updBar();
   }
@@ -3891,31 +3896,48 @@ MODULE_INIT['casos'] = root => {
     $('[data-back]', view).addEventListener('click', drawList);
     const host = $('.steps-host', view);
     function step() {
-      const s = c.s[i]; const { list: opts, correct } = shuffledOpts(s.o, s.a);
+      const s = c.s[i];
       const div = document.createElement('div'); div.className = 'stage';
+      const tid = 'ans-' + c.id + '-' + i;
       div.innerHTML = `<h4>Etapa ${i + 1} de ${c.s.length}</h4><p>${s.n}</p>${s.v ? `<div class="vitals">${vitHTML(s.v)}</div>` : ''}${s.ecg ? `<div class="ecgwrap" style="margin-top:10px">${ECG.svg(s.ecg, { dur: 6000 })}</div>` : ''}
-        <p style="margin-top:12px"><b>${s.q}</b></p><div class="optlist">${opts.map((o, k) => `<button type="button" data-k="${k}">${o}</button>`).join('')}</div><div class="fb"></div>`;
+        <p style="margin-top:12px"><b>${s.q}</b></p>
+        <label class="small" for="${tid}">Sua resposta (conduta, droga, dose, via — como falaria na estação)</label>
+        <textarea class="openans" id="${tid}" rows="3" placeholder="Escreva aqui antes de ver a resposta…"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn primary" type="button" data-show>Ver resposta</button></div><div class="fb"></div>`;
       host.appendChild(div);
       $$('.ecgwrap', div).forEach(w => ECG.attachCaliper(w));
-      $$('[data-k]', div).forEach(b => b.addEventListener('click', () => {
-        if (div.dataset.done) return; div.dataset.done = 1;
-        const ok = +b.dataset.k === correct; if (ok) got++; sess.tot++; if (ok) sess.got++;
-        $$('[data-k]', div).forEach((x, k) => { x.disabled = true; if (k === correct) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
-        const last = i === c.s.length - 1;
-        $('.fb', div).innerHTML = `<div class="callout ${ok ? 'ok' : 'crit'}"><b>${ok ? 'Correto.' : 'Não é essa.'}</b> ${s.e}</div>${s.ecg ? `<button class="btn small" type="button" data-ann>Ver traçado com marcações</button> ` : ''}${last ? '' : '<button class="btn primary" type="button" data-next>Continuar o caso →</button>'}`;
-        $('[data-ann]', div)?.addEventListener('click', ev => { $('.ecgwrap', div).innerHTML = ECG.svg(s.ecg, { dur: 6000, ann: true }); ev.target.remove(); });
-        $('[data-next]', div)?.addEventListener('click', ev => { ev.target.remove(); i++; step(); });
-        if (last) finish();
-        updBar(`Neste caso: <b>${got}/${i + 1}</b> · `);
-      }));
+      const ta = $('textarea', div);
+      $('[data-show]', div).addEventListener('click', ev => {
+        ev.target.remove(); ta.readOnly = true;
+        const mine = ta.value.trim();
+        $('.fb', div).innerHTML = `${mine ? '' : '<p class="small">Você não escreveu nada — tente responder antes na próxima etapa.</p>'}
+          <div class="callout ok"><b>Resposta esperada:</b> ${s.o[s.a]}</div><div class="callout"><b>Por quê:</b> ${s.e}</div>
+          ${s.o.length > 1 ? `<details class="reveal"><summary>Erros comuns nesta etapa</summary><div><ul>${s.o.filter((_, k) => k !== s.a).map(x => `<li>${x}</li>`).join('')}</ul></div></details>` : ''}
+          ${s.ecg ? '<button class="btn small" type="button" data-ann>Ver traçado com marcações</button>' : ''}
+          <p style="margin:12px 0 6px"><b>Compare com a sua resposta e avalie:</b></p>
+          <div class="row selfgrade"><button class="btn" type="button" data-g="1">Acertei</button><button class="btn" type="button" data-g="0.5">Acertei em parte</button><button class="btn" type="button" data-g="0">Errei</button></div><div class="nx"></div>`;
+        $('[data-ann]', div)?.addEventListener('click', e2 => { $('.ecgwrap', div).innerHTML = ECG.svg(s.ecg, { dur: 6000, ann: true }); e2.target.remove(); });
+        $$('[data-g]', div).forEach(b => b.addEventListener('click', () => {
+          if (div.dataset.done) return; div.dataset.done = 1;
+          const g = +b.dataset.g; got += g; sess.got += g; sess.tot++;
+          $$('[data-g]', div).forEach(x => { x.disabled = true; x.setAttribute('aria-pressed', x === b); });
+          const last = i === c.s.length - 1;
+          if (!last) {
+            $('.nx', div).innerHTML = '<button class="btn primary" type="button" data-next style="margin-top:10px">Continuar o caso →</button>';
+            $('[data-next]', div).addEventListener('click', e3 => { e3.target.remove(); i++; step(); });
+          } else finish();
+          updBar(`Neste caso: <b>${fmtPts(got)}/${i + 1}</b> · `);
+        }));
+      });
       div.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      setTimeout(() => ta.focus({ preventScroll: true }), 50);
     }
     function finish() {
       const tot = c.s.length, prev = best(c.id);
       if (!prev || got > prev.got) store.set('case:' + c.id, { got, tot });
       const next = CASES[(CASES.indexOf(c) + 1) % CASES.length];
       const div = document.createElement('div'); div.className = 'stage';
-      div.innerHTML = `<div class="callout ${got / tot >= .8 ? 'ok' : 'warn'}"><b>Resultado: ${got}/${tot} (${Math.round(got / tot * 100)}%).</b></div><h4>Pontos-chave para a OSCE</h4><ul>${c.k.map(x => `<li>${x}</li>`).join('')}</ul>
+      div.innerHTML = `<div class="callout ${got / tot >= .8 ? 'ok' : 'warn'}"><b>Resultado: ${fmtPts(got)}/${tot} pontos (${Math.round(got / tot * 100)}%).</b></div><h4>Pontos-chave para a OSCE</h4><ul>${c.k.map(x => `<li>${x}</li>`).join('')}</ul>
         <div class="row"><button class="btn" type="button" data-redo>Refazer este caso</button><button class="btn primary" type="button" data-nx>Próximo: ${esc(next.t)} →</button><button class="btn" type="button" data-back2>Todos os casos</button></div>`;
       host.appendChild(div);
       $('[data-redo]', div).addEventListener('click', () => openCase(c.id));
