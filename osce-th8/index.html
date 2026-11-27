@@ -292,6 +292,27 @@ details.reveal>div{padding:2px 14px 12px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.side,.topbar,.tabs{display:none}.module{display:block!important}.tabpanel{display:block!important}}
 
+/* ---------- Treino: casos e questões ---------- */
+.stickybar{position:sticky;top:8px;z-index:6;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:var(--ink);color:var(--surface);padding:9px 14px;border-radius:10px;margin:10px 0;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.stickybar{top:58px}}
+.caselist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:8px}
+.casecard{display:flex;flex-direction:column;gap:5px;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;cursor:pointer;box-shadow:var(--shadow)}
+.casecard:hover{border-color:var(--accent)}
+.casecard b{font-family:var(--font-display);font-size:1.02rem}
+.casecard .pill{align-self:flex-start}
+.tagrow{display:flex;flex-wrap:wrap;gap:4px}
+.tagrow i{font-style:normal;font-size:.72rem;padding:1px 7px;border-radius:999px;background:var(--info-soft);color:var(--info)}
+.optlist{display:grid;gap:7px;margin-top:6px}
+.optlist button{text-align:left;font:inherit;padding:9px 13px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+.optlist button:hover:not(:disabled){border-color:var(--info)}
+.optlist button.right{background:var(--ok-soft);border-color:var(--ok);font-weight:600}
+.optlist button.wrong{background:var(--crit-soft);border-color:var(--crit)}
+.case .stage .vitals{margin-top:6px}
+.qcard .vitals span{font-family:var(--font-mono);font-size:.82rem;background:var(--surface);border:1px solid var(--line);padding:3px 8px;border-radius:6px}
+.qcard .vitals span.bad{border-color:var(--crit);color:var(--crit)}
+.qcard .vitals{display:flex;flex-wrap:wrap;gap:8px}
+#eq-modes button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+
 </style>
 </head>
 <body>
@@ -323,6 +344,8 @@ details.reveal>div{padding:2px 14px 12px}
     <a class="nav" href="#afogamento"><span class="dot"></span>Afogamento</a>
     <a class="nav" href="#dispneia"><span class="dot"></span>Dispneia e pneumotórax</a>
     <div class="navgroup">Treino</div>
+    <a class="nav" href="#casos"><span class="dot"></span>Casos evolutivos</a>
+    <a class="nav" href="#ecg-questoes"><span class="dot"></span>Questões de ECG</a>
     <a class="nav" href="#procedimentos"><span class="dot"></span>Procedimentos comuns</a>
     <a class="nav" href="#doses"><span class="dot"></span>Doses e números</a>
     <button class="btn small themebtn" type="button">Alternar tema claro/escuro</button>
@@ -338,6 +361,8 @@ details.reveal>div{padding:2px 14px 12px}
 
   <h2>Estações</h2>
   <div class="home-grid">
+    <a href="#casos"><b>Casos evolutivos · 23 casos</b><span>Casos que pioram enquanto você conduz, ligando estações: picada → anafilaxia → via aérea cirúrgica; IAM → BAVT; CAD → TV polimórfica.</span></a>
+    <a href="#ecg-questoes"><b>Questões de ECG</b><span>Identificação contínua, ECG + tratamento com contexto clínico e prova mista de 20 questões com placar ao vivo.</span></a>
     <a href="#ecg"><b>Laboratório de ECG</b><span>20 ritmos gerados em papel milimetrado, monitor animado, compasso, leitura guiada e quiz.</span></a>
     <a href="#arritmias"><b>Taquiarritmias e bradiarritmias</b><span>Algoritmos AHA 2025 navegáveis, cardioversão sincronizada, adenosina, marca-passo.</span></a>
     <a href="#pcr-chocavel"><b>PCR em ritmo chocável</b><span>FV/TV sem pulso, desfibrilação, torsades e hipomagnesemia (caso da guia).</span></a>
@@ -2553,6 +2578,34 @@ details.reveal>div{padding:2px 14px 12px}
   </div>
 </section>
 
+<section class="module" id="casos">
+  <div class="mhead">
+    <div class="eyebrow">Treino ativo · 23 casos interligados</div>
+    <h1>Casos evolutivos</h1>
+    <p class="lede">Casos que pioram enquanto você conduz, atravessando estações: a picada vira anafilaxia, a anafilaxia fecha a via aérea; o infarto vira BAVT; a cetoacidose vira TV polimórfica. Em cada etapa, escolha o que faz agora. A resposta vem com dose, via e o porquê.</p>
+  </div>
+  <div class="stickybar" id="cs-score"></div>
+  <div class="rhythm-picker" id="cs-tags"></div>
+  <div class="caselist" id="cs-list"></div>
+  <div id="cs-view" hidden></div>
+</section>
+
+<section class="module" id="ecg-questoes">
+  <div class="mhead">
+    <div class="eyebrow">Treino ativo · ECG</div>
+    <h1>Questões de ECG</h1>
+    <p class="lede">Aparece o traçado, você diz qual é e o que fazer. Treine identificação pura até ficar automático, depois o ECG com contexto clínico e tratamento, e feche com a prova mista de 20 questões.</p>
+  </div>
+  <div class="row eq-top" id="eq-modes" style="margin:12px 0">
+    <button class="btn" type="button" data-m="id">Identificação (contínuo)</button>
+    <button class="btn" type="button" data-m="tx">ECG + tratamento</button>
+    <button class="btn" type="button" data-m="prova">Prova mista (20)</button>
+  </div>
+  <div class="stickybar" id="eq-score"></div>
+  <div id="eq-host"></div>
+  <p class="small">Dica: o compasso funciona nos traçados (clique em dois pontos para medir). Depois de responder, abra o traçado com marcações para conferir P, PR, QRS e RR.</p>
+</section>
+
   </main>
 </div>
 <script>
@@ -3451,6 +3504,505 @@ function initCT(root) {
   drawCT('edh');
 }
 document.addEventListener('module:shown', e => { const m = document.getElementById(e.detail); if (!m) return; initMetro(m); initCT(m); });
+
+/* ===== Casos evolutivos (parte 1) =====
+   Cada etapa: n = narrativa, v = sinais (prefixo ! = alterado), ecg = ritmo, q = pergunta, o = opções, a = índice correto, e = explicação */
+const CASES = [
+{ id: 'c01', t: 'Picada no canavial', tags: ['Peçonhentos', 'Anafilaxia', 'Via aérea'], sum: 'Jararaca → reação ao soro → edema de glote → via aérea cirúrgica.',
+  s: [
+  { n: `Homem, 34 anos, cortador de cana, picado no pé direito há 2 h. O colega descreve uma serpente de cabeça triangular, com "buraquinho entre o olho e a narina" e cauda lisa. Edema do pé até a metade da coxa, dor intensa, equimose e gengivorragia discreta. Chegou com um garrote de borracha na coxa.`, v: ['PA 118/76', 'FC 96', 'FR 18', 'SpO2 97%'],
+    q: 'O que você faz primeiro?', o: ['ABC, MOV, retirar o garrote, acesso venoso no membro NÃO picado e colher tempo de coagulação e exames', 'Manter o garrote até o soro chegar', 'Incisar e aspirar o local da picada', 'Pré-medicar com hidrocortisona e prometazina antes de qualquer coisa'], a: 0,
+    e: 'Garrote, incisão e sucção pioram necrose e síndrome compartimental. Acesso no membro sadio. Pré-medicação de rotina não é recomendada pelo MS (não previne anafilaxia).' },
+  { n: 'Tempo de coagulação (Lee-White) >30 min (incoagulável). Creatinina normal. Edema em 3 segmentos (pé, perna, coxa) com sangramento sem comprometer o estado geral.',
+    q: 'Gênero, gravidade e soro?', o: ['Botrópico moderado: soro antibotrópico 6 ampolas IV', 'Botrópico leve: 3 ampolas', 'Crotálico moderado: anticrotálico 10 ampolas', 'Elapídico: antielapídico 10 ampolas'], a: 0,
+    e: 'Fosseta loreal + cauda lisa + quadro proteolítico/coagulante = Bothrops. Edema que ultrapassa o segmento picado com sangramento sem repercussão = moderado (MS: 3/6/12). A guia antiga usava 4/8/12.' },
+  { n: 'O soro chegou.', q: 'Como administrar?', o: ['IV, diluído 1:5–1:10 em SF, em 20–60 min, começando devagar, com adrenalina e material de via aérea à mão', 'IM no local da picada', 'IV em bolus rápido sem diluir', 'Subcutâneo ao redor da picada'], a: 0,
+    e: 'Soro heterólogo pode causar anafilaxia: infusão monitorizada, lenta no início, e kit de emergência pronto. Mesma dose para adulto e criança.' },
+  { n: 'Aos 10 min de infusão: urticária generalizada, rouquidão, sibilos.', v: ['!PA 82/50', '!FC 124', '!SpO2 90%'],
+    q: 'Conduta imediata?', o: ['Parar o soro e fazer adrenalina 0,5 mg IM na face anterolateral da coxa', 'Hidrocortisona 500 mg IV e observar', 'Adrenalina 1 mg IV em bolus', 'Acelerar o soro para terminar logo'], a: 0,
+    e: 'Anafilaxia (pele + respiratório + hipotensão). Adrenalina IM 0,01 mg/kg, máx. 0,5 mg (1 mg/mL = 1:1.000). Bolus IV de 1 mg é dose de PCR e pode causar arritmia/isquemia. Corticoide é adjuvante.' },
+  { n: 'Melhora parcial. Cinco minutos depois: estridor, voz abafada, salivação, SpO2 85% com máscara.',
+    q: 'Próximo passo?', o: ['Repetir adrenalina IM, O2 alto fluxo, deitar com pernas elevadas, cristaloide 1–2 L e preparar via aérea difícil para intubação precoce', 'Esperar o corticoide agir', 'Prometazina 25 mg IV e reavaliar em 1 h', 'Sentar o paciente em pé para respirar melhor'], a: 0,
+    e: 'Edema de via aérea progride rápido: intubar cedo, por quem tem mais experiência, com plano B pronto. Nunca colocar em pé (síndrome do ventrículo vazio).' },
+  { n: 'Laringoscopia: úvula e glote edemaciadas, cordas não visíveis. Bolsa-válvula-máscara não ventila. SpO2 70%.',
+    q: 'O que fazer?', o: ['Cricotireoidostomia cirúrgica (bisturi–bougie–tubo 6.0)', 'Quarta tentativa de laringoscopia direta', 'Levar ao centro cirúrgico para traqueostomia', 'Intubação nasotraqueal às cegas'], a: 0,
+    e: 'Não intuba e não oxigena (CICO) = via aérea cirúrgica imediata, na membrana cricotireoidea, incisão transversal.' },
+  { n: 'Tubo pela membrana cricotireoidea, capnografia com curva, SpO2 96%, PA 100/64 com adrenalina em infusão.',
+    q: 'E o envenenamento?', o: ['Reiniciar o soro antibotrópico mais diluído e mais lento', 'Suspender o soro definitivamente', 'Trocar por plasma fresco para corrigir a coagulação', 'Dar só vitamina K'], a: 0,
+    e: 'O antiveneno continua indispensável. Plasma/plaquetas não corrigem a coagulopatia do veneno; o soro corrige em horas. TC de controle em 12–24 h.' }
+  ], k: ['Nada de garrote, incisão ou sucção.', 'Botrópico 3/6/12 ampolas (MS).', 'Anafilaxia = adrenalina IM 0,5 mg, repetir a cada 5–15 min.', 'CICO = cricotireoidostomia.', 'Depois de estabilizar, o soro volta.'] },
+
+{ id: 'c02', t: 'Cascavel e o potássio', tags: ['Peçonhentos', 'Hipercalemia', 'PCR'], sum: 'Crotálico → rabdomiólise → lesão renal → hiperpotassemia → PCR.',
+  s: [
+  { n: 'Lavrador, 50 anos, picado na mão há 4 h por serpente "com guizo no rabo". Pouca dor e pouco edema local. Pálpebras caídas, visão dupla, dor muscular generalizada intensa, urina cor de coca-cola.', v: ['PA 130/80', 'FC 92', 'FR 20', 'SpO2 96%'],
+    q: 'Qual o acidente?', o: ['Crotálico (cascavel)', 'Botrópico (jararaca)', 'Elapídico (coral)', 'Laquético (surucucu)'], a: 0,
+    e: 'Pouco local + fácies miastênica (neurotóxico) + mialgia e urina escura (miotóxico/rabdomiólise) = Crotalus.' },
+  { n: 'Fácies miastênica evidente, mialgia intensa e generalizada, urina escura.',
+    q: 'Gravidade e número de ampolas?', o: ['Grave: soro anticrotálico 20 ampolas', 'Leve: 5 ampolas', 'Moderado: 10 ampolas', 'Antibotrópico 12 ampolas'], a: 0,
+    e: 'MS: crotálico 5/10/20. Mialgia intensa + urina escura = grave.' },
+  { n: 'Soro em curso.', q: 'Qual medida é tão importante quanto o soro neste acidente?', o: ['Hidratação vigorosa para diurese de 1–2 mL/kg/h, monitorando débito urinário', 'Restrição hídrica para evitar edema', 'Furosemida em dose alta sem volume', 'Antibiótico profilático'], a: 0,
+    e: 'Mioglobina causa lesão tubular. Volume generoso previne a lesão renal aguda; diurético só se oligúria após volemia adequada.' },
+  { n: '12 h depois, oligúria. K 7,8 mEq/L. ECG com T apiculadas e QRS alargando.', v: ['!FC 48', 'PA 140/90'],
+    q: 'Primeira droga?', o: ['Gluconato de cálcio 10% 30 mL IV em 5–10 min (ou cloreto de cálcio 10% 10 mL)', 'Insulina regular 10 UI + glicose 25 g', 'Resina de troca (poliestirenossulfonato) VO', 'Furosemida 80 mg IV'], a: 0,
+    e: 'Com alteração no ECG, o cálcio vem primeiro: estabiliza a membrana em minutos (não baixa o K). Depois desloca K para dentro (insulina + glicose, salbutamol, bicarbonato se acidose) e remove (diálise).' },
+  { n: 'Feito o cálcio. Qual o passo seguinte para baixar o K rapidamente?',
+    q: 'Escolha a combinação correta:', o: ['Insulina regular 10 UI IV + 50 mL de glicose 50% (25 g) e salbutamol inalatório; programar hemodiálise', 'Só repetir o cálcio a cada hora', 'Bicarbonato isolado, sem acidose', 'Aguardar o soro resolver'], a: 0,
+    e: 'Insulina + glicose baixa ~0,6–1 mEq/L em 30–60 min. Monitorar glicemia (risco de hipoglicemia). Oligúrico com K refratário = diálise.' },
+  { n: 'Antes da diálise, perde a consciência. Sem pulso carotídeo. Monitor: complexos largos e lentos, quase sinusoidais.',
+    q: 'Conduta?', o: ['RCP + adrenalina 1 mg + cálcio e bicarbonato empíricos pela hipercalemia; não chocar ritmo organizado', 'Desfibrilar 200 J', 'Atropina 1 mg', 'Amiodarona 300 mg'], a: 0,
+    e: 'AESP por hiperK (QRS largo e lento = causa metabólica). Tratar a causa durante a RCP.' },
+  { n: 'Retorno da circulação após 3 ciclos.', q: 'Tratamento definitivo da hipercalemia aqui?', o: ['Hemodiálise de urgência', 'Mais insulina', 'Resina oral', 'Alta com dieta pobre em potássio'], a: 0,
+    e: 'Lesão renal oligúrica por rabdomiólise + hiperK com PCR = diálise.' }
+  ], k: ['Crotálico: neuro + mio + coagulante, pouco local.', '5/10/20 ampolas.', 'HiperK com ECG alterado: cálcio primeiro.', 'Insulina 10 UI + glicose 25 g; diálise.'] },
+
+{ id: 'c03', t: 'Palpitação na faculdade', tags: ['Arritmias', 'ECG'], sum: 'TSV → manobra vagal → adenosina → pré-excitação → FA pré-excitada.',
+  s: [
+  { n: 'Estudante, 22 anos, palpitação de início súbito há 30 min. Lúcida, sem dor, sem dispneia.', v: ['PA 118/76', '!FC 190', 'FR 18', 'SpO2 99%'], ecg: 'tsv',
+    q: 'Ritmo e primeira conduta?', o: ['TSV estável: manobra vagal (Valsalva modificada)', 'TV: amiodarona 150 mg', 'Taquicardia sinusal: tratar ansiedade', 'TSV: cardioversão sincronizada 100 J'], a: 0,
+    e: 'Regular, QRS estreito, ~190, sem P visível = TSV (provável TRN). Estável: vagal primeiro (REVERT: sopra seringa 15 s sentada, deita e eleva pernas).' },
+  { n: 'A manobra vagal não reverteu.', q: 'Como dar a adenosina?', o: ['6 mg em bolus rápido em veia antecubital, seguido de flush de 20 mL de SF e elevação do braço, com monitor registrando', '6 mg diluídos em 100 mL em 10 min', '12 mg IM', '3 mg em bolus lento em veia da mão'], a: 0,
+    e: 'Meia-vida de segundos: bolus rápido e proximal. Avisar sobre a sensação de morte iminente transitória.' },
+  { n: 'Sem reversão após 1–2 min.', q: 'Próximo passo?', o: ['Adenosina 12 mg em bolus rápido', 'Repetir 6 mg', 'Amiodarona 300 mg', 'Cardioversão imediata 200 J'], a: 0,
+    e: 'Segunda dose 12 mg (pode repetir 12 mg uma vez).' },
+  { n: 'Reverteu. ECG basal: PR curto (100 ms), empastamento inicial do QRS (onda delta).', q: 'O que é e o que orientar?', o: ['Síndrome de Wolff-Parkinson-White: encaminhar para eletrofisiologia (ablação) e evitar bloqueadores do nó AV se surgir FA', 'BAV de 1º grau: observar', 'Normal após adenosina', 'Bloqueio de ramo esquerdo: cateterismo'], a: 0,
+    e: 'Via acessória. A ablação é curativa.' },
+  { n: 'Meses depois, volta com palpitação: ritmo muito irregular, QRS largo e de morfologia variável, FC até 260.', v: ['PA 100/64', '!FC 240'],
+    q: 'Qual conduta é adequada?', o: ['Procainamida IV ou cardioversão elétrica sincronizada; evitar adenosina, betabloqueador, BCC, digoxina e amiodarona', 'Adenosina 12 mg', 'Diltiazem 0,25 mg/kg', 'Metoprolol 5 mg IV'], a: 0,
+    e: 'FA pré-excitada: bloquear o nó AV joga toda a condução pela via acessória e pode degenerar em FV.' }
+  ], k: ['TSV estável: vagal → adenosina 6 → 12 mg.', 'Instável: sincronizada 50–100 J.', 'WPW + FA: nada de bloqueador do nó AV.'] },
+
+{ id: 'c04', t: 'A fibrilação que virou AVC', tags: ['AVC', 'Arritmias'], sum: 'FA sem anticoagulação → AVC de ACM esquerda → trombólise → trombectomia → transformação hemorrágica.',
+  s: [
+  { n: 'Mulher, 74 anos, hipertensa, "coração acelerado" há meses, sem tratamento. A filha a viu bem às 9h; às 9h20 não conseguia falar e não mexia o braço direito. Chega às 9h50.', v: ['!PA 198/112', 'FC 104 irregular', 'SpO2 95%'], ecg: 'fa',
+    q: 'Primeiras ações?', o: ['Glicemia capilar, horário do último momento visto bem (9h), código AVC e TC de crânio sem contraste imediata', 'AAS 300 mg imediatamente', 'Esperar coagulograma e plaquetas antes da TC', 'Reduzir a PA para 120/80 com nitroprussiato'], a: 0,
+    e: 'Hipoglicemia imita AVC. AAS antes da TC pode ser deletério (hemorragia/trombólise). Exames não atrasam a TC. PA só precisa ficar <185/110 se for trombolisar.' },
+  { n: 'Glicemia 132. NIHSS 12 (afasia, paresia facial e braquial direita). TC: sem sangramento, sem hipodensidade.', q: 'Pode trombolisar agora?', o: ['Ainda não: baixar a PA para <185/110 (ex.: metoprolol 5 mg IV, nitroprussiato ou labetalol) e então trombolisar', 'Sim, a PA não importa', 'Não: NIHSS 12 contraindica', 'Não: FA contraindica trombólise'], a: 0,
+    e: 'PA ≥185/110 não controlada contraindica. Controlada, segue a trombólise (dentro de 4,5 h).' },
+  { n: 'PA 176/98. Peso 60 kg.', q: 'Dose do trombolítico?', o: ['Tenecteplase 15 mg em bolus único (ou alteplase 54 mg: 5,4 mg bolus + 48,6 mg em 60 min)', 'Tenecteplase 30 mg (dose do IAM)', 'Alteplase 90 mg', 'Alteplase 54 mg em bolus único'], a: 0,
+    e: 'TNK 0,25 mg/kg (máx. 25) — AHA/ASA 2026. Alteplase 0,9 mg/kg (máx. 90), 10% bolus.' },
+  { n: 'Angio-TC: oclusão do segmento M1 da ACM esquerda.', q: 'E agora?', o: ['Encaminhar para trombectomia mecânica sem esperar o efeito do trombolítico', 'Esperar 1 h e repetir NIHSS', 'Anticoagular com heparina plena', 'AAS + clopidogrel'], a: 0,
+    e: 'Terapias sequenciais: trombolítico + trombectomia, sem atraso.' },
+  { n: 'Após 50 min: cefaleia súbita intensa, vômitos, NIHSS sobe para 20.', v: ['!PA 210/115'], q: 'Conduta?', o: ['Suspeitar transformação hemorrágica: parar o trombolítico se ainda correndo, TC urgente, controlar PA, crioprecipitado e ácido tranexâmico, neurocirurgia', 'Repetir o trombolítico', 'Manitol e alta da UTI', 'AAS 300 mg'], a: 0,
+    e: 'Piora neurológica, cefaleia, vômitos ou HAS súbita após trombólise = hemorragia até prova em contrário.' },
+  { n: 'Sobreviveu com sequela moderada. Neurologia pergunta sobre prevenção secundária.', q: 'Qual a estratégia para a causa do AVC?', o: ['Anticoagulação oral (preferir DOAC) quando a neurologia considerar seguro após a hemorragia', 'AAS + clopidogrel por 21 dias', 'Nenhuma: risco de sangrar', 'Só controle da FC'], a: 0,
+    e: 'AVC cardioembólico por FA: anticoagulação. A dupla antiagregação é para AVC menor não cardioembólico.' }
+  ], k: ['Glicemia antes de tudo.', 'PA <185/110 antes; <180/105 por 24 h.', 'TNK 0,25 mg/kg ou alteplase 0,9 mg/kg.', 'Oclusão de grande vaso: trombectomia.', 'FA: anticoagular.'] },
+
+{ id: 'c05', t: 'Vômitos, álcool e um QT longo', tags: ['Arritmias', 'PCR', 'Eletrólitos'], sum: 'Etilista com hipoK/hipoMg → QT longo → torsades → PCR → pós-PCR (caso da guia).',
+  s: [
+  { n: 'Mulher, 32 anos, etilista, vômitos há 2 semanas, icterícia. K 2,5; Mg 0,9; QTc 560 ms. Usa fenitoína.', v: ['PA 130/80', 'FC 120', 'T 38,9 °C'], ecg: 'qtlongo',
+    q: 'Prescrição mais segura agora?', o: ['Sulfato de magnésio 2 g IV + reposição de K, monitor contínuo e evitar drogas que prolongam QT', 'Ondansetrona 8 mg IV para os vômitos', 'Haloperidol para agitação', 'Azitromicina pela febre'], a: 0,
+    e: 'QT longo + hipoK + hipoMg = alto risco de torsades. Ondansetrona, haloperidol e macrolídeos alargam QT.' },
+  { n: 'Surgem salvas de taquicardia polimórfica; entre elas, consciente.', v: ['PA 100/60'], ecg: 'torsades',
+    q: 'Conduta?', o: ['Sulfato de magnésio 1–2 g IV em 15 min e corrigir K; pás no tórax', 'Amiodarona 300 mg', 'Cardioversão sincronizada 50 J', 'Adenosina 6 mg'], a: 0,
+    e: 'Torsades com pulso: Mg é a droga de escolha. Amiodarona prolonga QT. Sincronizar QRS polimórfico não funciona.' },
+  { n: 'Fica irresponsiva, sem pulso. Mesmo traçado.', ecg: 'torsades', q: 'Conduta?', o: ['RCP + desfibrilação não sincronizada (energia máxima)', 'Cardioversão sincronizada 100 J', 'Mais magnésio e esperar', 'Atropina'], a: 0,
+    e: 'Torsades sem pulso = ritmo chocável.' },
+  { n: 'Após o 2º choque, persiste.', q: 'Drogas deste ciclo?', o: ['Adrenalina 1 mg IV + sulfato de magnésio 2 g IV em bolus', 'Amiodarona 300 mg', 'Lidocaína e procainamida juntas', 'Bicarbonato 100 mEq'], a: 0,
+    e: 'Adrenalina entra após falha dos choques iniciais. Mg é específico. Evitar amiodarona/procainamida no QT longo.' },
+  { n: 'RCE. Novos episódios desencadeados por pausas/bradicardia.', q: 'Como prevenir?', o: ['Overdrive: marca-passo temporário a 90–110/min (isoproterenol até o MP), manter K >4 e Mg >2', 'Betabloqueador em dose alta', 'Amiodarona contínua', 'Sotalol'], a: 0,
+    e: 'Aumentar a FC encurta o QT e evita a sequência pausa-longa → torsades.' },
+  { n: 'Intubada, não obedece comandos.', q: 'Metas pós-PCR (AHA 2025)?', o: ['Temperatura controlada 32–37,5 °C por ≥36 h, SpO2 90–98%, PaCO2 35–45, PAM ≥65', 'Hipotermia 30 °C por 72 h', 'SpO2 100% e PaCO2 25', 'Nenhuma meta específica'], a: 0,
+    e: 'Evitar febre, hipóxia e hiperóxia, hipotensão.' }
+  ], k: ['QT longo: corrigir K/Mg e suspender drogas.', 'Torsades: Mg; sem pulso: desfibrilar.', 'Evitar amiodarona no QT longo.'] },
+
+{ id: 'c06', t: 'Infarto inferior que parou o coração', tags: ['IAM', 'Arritmias', 'Choque'], sum: 'IAM inferior → VD → BAVT → marca-passo → reperfusão.',
+  s: [
+  { n: 'Homem, 62 anos, dor precordial em aperto há 1 h, sudorese.', v: ['PA 104/66', 'FC 70', 'SpO2 95%'], ecg: 'supra',
+    q: 'ECG com supra de ST em DII, DIII e aVF. Primeiras condutas?', o: ['AAS 300 mg mastigado, derivações V3R/V4R, acionar hemodinâmica (porta-balão ≤90 min)', 'Nitroglicerina SL e morfina antes de tudo', 'Aguardar troponina para confirmar', 'Trombolisar só se a troponina vier alta'], a: 0,
+    e: 'IAM com supra se diagnostica no ECG; troponina não atrasa reperfusão. Inferior: pesquisar VD antes de nitrato.' },
+  { n: 'Supra em V4R. Agora: PA 82/50, pulmões limpos, jugular túrgida.', q: 'Conduta para a hipotensão?', o: ['Volume: SF 250–500 mL em bolus, reavaliando; evitar nitrato, morfina e diurético', 'Furosemida 40 mg', 'Nitroglicerina IV', 'Restringir líquidos'], a: 0,
+    e: 'IAM de VD é dependente de pré-carga. Se não responder: inotrópico/vasopressor.' },
+  { n: 'FC cai para 36, sonolento.', v: ['!PA 74/40', '!FC 36'], ecg: 'bavt', q: 'Ritmo e conduta?', o: ['BAVT instável: atropina 1 mg IV (pode repetir até 3 mg) e preparar MP transcutâneo/dopamina sem atrasar', 'Bradicardia sinusal: observar', 'Mobitz I: dar alta', 'Adenosina 6 mg'], a: 0,
+    e: 'No IAM inferior o bloqueio costuma ser nodal e pode responder à atropina, mas com instabilidade o MP precisa estar pronto.' },
+  { n: 'Sem resposta. Pás posicionadas.', q: 'Como ajustar o marca-passo transcutâneo?', o: ['Modo demanda, 60–80/min, subir mA até captura elétrica e conferir pulso femoral; analgesia/sedação', 'Modo fixo a 40/min sem checar pulso', 'Usar a energia de 200 J', 'Checar captura só no pulso carotídeo'], a: 0,
+    e: 'Contração muscular engana no carotídeo: use o femoral.' },
+  { n: 'Estabilizou com MP. A hemodinâmica mais próxima só recebe em 3 h.', q: 'Estratégia de reperfusão?', o: ['Fibrinólise em ≤30 min se não houver contraindicação (ex.: tenecteplase por faixa de peso) e transferir para estratégia fármaco-invasiva', 'Esperar 3 h pela angioplastia', 'Só anticoagulação', 'Não reperfundir após BAVT'], a: 0,
+    e: 'Se ICP primária >120 min do diagnóstico, fibrinolítico e transferência (angio em 2–24 h).' }
+  ], k: ['Inferior: V3R/V4R antes de nitrato.', 'VD: volume.', 'BAVT instável: atropina → MP.', 'ICP >120 min: fibrinólise.'] },
+
+{ id: 'c07', t: 'Quarto dia pós-infarto', tags: ['PCR', 'IAM', 'Procedimento'], sum: 'Ruptura de parede livre → tamponamento → AESP → pericardiocentese.',
+  s: [
+  { n: 'Mulher, 70 anos, hipertensa, IAM anterior há 4 dias. Súbita dispneia e mal-estar.', v: ['!PA 70/40', '!FC 122', 'Jugular túrgida', 'Bulhas abafadas'], q: 'Hipótese principal?', o: ['Tamponamento por ruptura de parede livre do VE (tríade de Beck)', 'Reinfarto simples', 'Pneumonia', 'Crise de ansiedade'], a: 0,
+    e: 'Hipotensão + turgência jugular + bulhas abafadas no 3º–5º dia pós-IAM.' },
+  { n: 'Perde a consciência; sem pulso.', ecg: 'aesp', q: 'Conduta?', o: ['RCP + adrenalina 1 mg IV o quanto antes; não chocar', 'Desfibrilar 200 J', 'Atropina 1 mg', 'Amiodarona 300 mg'], a: 0,
+    e: 'AESP: ritmo não chocável. Adrenalina precoce + caçar a causa.' },
+  { n: 'POCUS na checagem de ritmo (sem prolongar a pausa): derrame pericárdico volumoso.', q: 'Procedimento?', o: ['Pericardiocentese: subxifoide, 30–45° com a pele, em direção ao ombro esquerdo, aspirando continuamente', 'Drenagem torácica à direita', 'Toracocentese no 2º EIC', 'Cricotireoidostomia'], a: 0,
+    e: 'Se ultrassom disponível, guiar a punção pela maior coleção.' },
+  { n: 'Durante a punção surge supra de ST no monitor.', q: 'Significado?', o: ['A agulha tocou o epicárdio: recuar', 'Novo infarto: trombolisar', 'Procedimento bem-sucedido', 'Pneumotórax'], a: 0, e: 'Corrente de lesão miocárdica.' },
+  { n: 'Aspirados 60 mL de sangue; RCE com PA 92/60.', q: 'Próximo passo?', o: ['Cirurgia cardíaca de emergência para reparo da ruptura, mantendo cateter pericárdico', 'Alta da UTI em 24 h', 'Trombólise', 'Anticoagulação plena'], a: 0,
+    e: 'A pericardiocentese é ponte; o tratamento é cirúrgico.' }
+  ], k: ['AESP + IAM recente + jugular túrgida = tamponamento.', 'Pericardiocentese é ponte para cirurgia.'] },
+
+{ id: 'c08', t: 'O motoboy do muro de pedras', tags: ['TCE', 'Trauma', 'Via aérea'], sum: 'TCE com deterioração → crise focal → herniação → IOT e osmoterapia (caso da guia).',
+  s: [
+  { n: 'Motoboy, 21 anos, arremessado 10 m contra um muro. Na cena: abre os olhos ao chamado, orientado na maior parte do tempo, obedece comandos. Escoriações na região temporal direita, deformidade na coxa esquerda.', v: ['FC 105', '!FR 36', 'SpO2 97%'],
+    q: 'Prioridade na cena?', o: ['xABCDE com restrição de movimento cervical, O2, acesso, tala na coxa e transporte para centro com neurocirurgia', 'Liberar: Glasgow 14 é leve', 'Retirar o capacete às pressas e deixar sentado', 'Esperar o SAMU decidir'], a: 0,
+    e: 'Mecanismo de alta energia: TCE "leve" é de alto risco.' },
+  { n: 'No caminho vomita e piora. Na sala: abre os olhos só à pressão, sons incompreensíveis, localiza a dor. Hemotímpano à direita, equimose retroauricular direita.', q: 'Glasgow?', o: ['9 (O2 V2 M5)', '7 (O2 V2 M3)', '11 (O3 V3 M5)', '8 (O2 V1 M5)'], a: 0,
+    e: 'TCE moderado e caindo. Hemotímpano + Battle = fratura de base.' },
+  { n: 'Abalos clônicos na mão direita e sialorreia.', q: 'Tratamento da crise?', o: ['Midazolam 10 mg IM (ou diazepam 10 mg IV), depois levetiracetam 60 mg/kg IV (máx. 4,5 g) ou fenitoína 20 mg/kg ≤50 mg/min', 'Fenitoína em bolus rápido isolada', 'Esperar parar sozinha', 'Haloperidol'], a: 0,
+    e: 'Benzodiazepínico + anticonvulsivante de 2ª linha. Profilaxia por 7 dias no TCE grave.' },
+  { n: 'Pupila direita midriática fixa, coma.', v: ['!PA 180/100', '!FC 48', 'Respiração irregular'], q: 'Interpretação e conduta?', o: ['Herniação uncal com tríade de Cushing: IOT por sequência rápida, cabeceira 30°, salina hipertônica ou manitol 1 g/kg, hiperventilação breve (PaCO2 30–35) e neurocirurgia', 'Atropina para a bradicardia e anti-hipertensivo', 'Dexametasona 10 mg', 'Punção lombar'], a: 0,
+    e: 'Cushing = HIC grave. Não tratar a PA nem a FC isoladamente; corticoide é contraindicado (CRASH).' },
+  { n: 'Intubado. Para a indução, drogas?', q: 'Escolha:', o: ['Etomidato 0,3 mg/kg ou cetamina 1–2 mg/kg + rocurônio 1,2 mg/kg (ou succinilcolina 1,5 mg/kg)', 'Propofol 3 mg/kg em bolus em paciente instável', 'Só midazolam 2 mg', 'Morfina 0,1 mg/kg'], a: 0,
+    e: 'Evitar hipotensão e hipóxia durante a IOT.' },
+  { n: 'TC: hematoma subdural agudo direito de 14 mm, desvio de linha média de 8 mm.', q: 'Conduta e alvo pressórico?', o: ['Craniotomia de urgência; manter PAS ≥110 mmHg', 'Tratamento clínico e TC em 24 h; PAS 90', 'Hipotensão permissiva até a cirurgia', 'Só manitol'], a: 0,
+    e: 'HSDA >10 mm ou desvio >5 mm opera. BTF: PAS ≥110 de 15–49 anos.' }
+  ], k: ['Glasgow detalhado + pupilas.', 'Cushing = herniação.', 'PAS ≥110, SpO2 ≥90%.', 'HSDA >10 mm/desvio >5 mm = cirurgia.'] },
+
+{ id: 'c09', t: 'Ejetado do carro', tags: ['Choque', 'Trauma'], sum: 'Hemorragia exsanguinante → choque classe IV → pelve → transfusão maciça → tríade letal.',
+  s: [
+  { n: 'Homem, 28 anos, ejetado do veículo. Na chegada, sangue jorrando de ferida na coxa direita.', v: ['!PA 78/50', '!FC 142', 'FR 28', 'Glasgow 14'],
+    q: 'Primeira ação?', o: ['x do xABCDE: compressão direta e torniquete acima da ferida', 'Via aérea antes de tudo', 'TC de corpo inteiro', 'Acesso central e 2 L de SF'], a: 0,
+    e: 'ATLS 11: hemorragia exsanguinante vem antes da via aérea.' },
+  { n: 'Torniquete às 14h02, sangramento parou. Pelve instável à compressão, FAST sem líquido livre.', q: 'Classe de choque e conduta?', o: ['Classe IV: cinta pélvica nos trocânteres, protocolo de transfusão maciça 1:1:1, ácido tranexâmico 1 g', 'Classe I: observar', 'Classe II: só cristaloide', 'Classe III: noradrenalina'], a: 0,
+    e: 'FC >140, hipotensão. Índice de choque 1,8. FAST negativo + pelve instável = sangramento retroperitoneal pélvico.' },
+  { n: 'O resgate já infundiu 2 L de SF.', q: 'E os fluidos agora?', o: ['Parar cristaloide e seguir com hemácias, plasma e plaquetas 1:1:1', 'Mais 2 L de SF', 'Albumina 20%', 'Soro glicosado'], a: 0,
+    e: 'Cristaloide dilui fatores, esfria e acidifica.' },
+  { n: 'Temperatura 34,5 °C; Ca ionizado 0,8 mmol/L; pH 7,12.', q: 'O que corrigir?', o: ['Aquecimento ativo (manta, fluidos aquecidos) e reposição de cálcio (ex.: gluconato de cálcio 10%)', 'Bicarbonato até pH 7,4', 'Nada até a cirurgia', 'Gelo para reduzir o metabolismo'], a: 0,
+    e: 'Diamante letal: hipotermia, acidose, coagulopatia, hipocalcemia.' },
+  { n: 'Sem TCE.', q: 'Alvo pressórico até controlar o sangramento?', o: ['PAS 80–90 mmHg (hipotensão permissiva)', 'PAS ≥140', 'PAM 90', 'PAS 60'], a: 0, e: 'Sem TCE, tolera-se PA mais baixa até a hemostasia.' },
+  { n: 'Continua instável apesar do sangue.', q: 'Destino?', o: ['Controle definitivo imediato: angioembolização, tamponamento pré-peritoneal ou fixação externa (sala híbrida/centro cirúrgico)', 'TC de abdome e pelve antes', 'UTI para observar', 'Transferir sem sangue'], a: 0,
+    e: 'Instável não vai para a TC.' }
+  ], k: ['xABCDE.', 'Cinta pélvica nos trocânteres.', 'Sangue 1:1:1 + TXA 1 g ≤3 h.', 'Hipotensão permissiva só sem TCE.'] },
+
+{ id: 'c10', t: 'Facada no tórax', tags: ['Trauma', 'Pneumotórax', 'Choque'], sum: 'Pneumotórax aberto → hipertensivo → drenagem → hemotórax maciço.',
+  s: [
+  { n: 'Homem, 24 anos, facada no 5º EIC direito, linha axilar anterior. A ferida "assobia" na respiração.', v: ['PA 112/70', 'FC 116', '!FR 30', '!SpO2 86%'],
+    q: 'Primeira conduta para a ferida?', o: ['Curativo de 3 pontas (ou selo com válvula) + O2 em máscara com reservatório 15 L/min', 'Fechar a ferida com sutura completa na sala', 'Curativo oclusivo nos 4 lados', 'Cateter nasal 1 L/min'], a: 0,
+    e: 'Ferida aspirativa: vedar como válvula. Ocluir os 4 lados pode criar pneumotórax hipertensivo.' },
+  { n: 'Cinco minutos depois: traqueia desviada à esquerda, MV abolido à direita, hipertimpanismo.', v: ['!PA 78/40', '!FC 138', 'Jugular túrgida'],
+    q: 'Conduta?', o: ['Levantar o curativo e descomprimir: agulha 14G longa no 4º–5º EIC anterior à linha axilar média (ou toracostomia digital)', 'RX de tórax primeiro', '2º EIC na linha hemiclavicular com agulha curta', 'Pericardiocentese'], a: 0,
+    e: 'Pneumotórax hipertensivo é diagnóstico clínico. ATLS: 4º–5º EIC no adulto.' },
+  { n: 'Melhorou. Hora do dreno.', q: 'Local e técnica?', o: ['5º EIC entre as linhas axilares anterior e média, longe da ferida, na borda superior da 6ª costela, dissecção romba e exploração digital', 'Pela própria ferida da facada', '2º EIC anterior', '9º EIC posterior'], a: 0,
+    e: 'Triângulo de segurança. O feixe intercostal corre na borda inferior da costela.' },
+  { n: 'Ao conectar o dreno saem 1.600 mL de sangue de uma vez.', v: ['!PA 76/48'], q: 'O que isso significa?', o: ['Hemotórax maciço: toracotomia + transfusão maciça', 'Normal, observar', 'Trocar o dreno', 'Clampear o dreno e liberar'], a: 0,
+    e: '>1.500 mL na inserção (ou >200 mL/h por 2–4 h) com instabilidade = toracotomia.' }
+  ], k: ['Curativo de 3 pontas.', 'Descompressão 4º–5º EIC adulto.', 'Dreno 5º EIC LAA–LAM.', '>1,5 L = toracotomia.'] },
+
+{ id: 'c11', t: 'Pedra de crack e falta de ar', tags: ['Pneumotórax', 'PCR'], sum: 'Pneumotórax espontâneo hipertensivo → AESP → descompressão como "T" das causas.',
+  s: [
+  { n: 'Homem, 26 anos, longilíneo, fuma crack e maconha. Dor pleurítica à direita há dias, piora súbita. Agitado, enfisema subcutâneo, hipertimpanismo e MV abolido à direita.', v: ['!PA 80/40', '!FC 130', '!FR 38', '!SpO2 82%', 'Jugular túrgida'],
+    q: 'Próximo passo?', o: ['Descompressão por agulha imediata, sem esperar RX', 'RX de tórax PA e perfil', 'TC de tórax', 'Nebulização com salbutamol'], a: 0, e: 'Choque obstrutivo por pneumotórax hipertensivo.' },
+  { n: 'Antes da agulha, para. Sem pulso.', ecg: 'aesp', q: 'Conduta?', o: ['RCP + adrenalina e descompressão imediata (causa reversível)', 'Desfibrilar', 'Só RCP por 20 min', 'Atropina'], a: 0, e: 'AESP de causa mecânica: tratar a causa sem parar a RCP.' },
+  { n: 'Saída de ar sob pressão; RCE.', q: 'E depois?', o: ['Drenagem torácica em selo d’água', 'Retirar a agulha e dar alta', 'Apenas observar', 'Pleurodese imediata'], a: 0, e: 'A agulha é ponte.' },
+  { n: 'O selo d’água borbulha continuamente.', q: 'Interpretação?', o: ['Fuga aérea (fístula) ou vazamento no sistema: checar conexões; não clampear', 'Dreno obstruído', 'Pulmão totalmente expandido', 'Hemotórax'], a: 0, e: 'Borbulhamento contínuo = ar entrando no sistema.' }
+  ], k: ['Hipertensivo: descomprimir antes do RX.', 'Pneumotórax é um "T" da PCR.'] },
+
+{ id: 'c12', t: 'Pneumonia que chocou', tags: ['Sepse', 'Anafilaxia', 'Procedimento'], sum: 'PAC → choque séptico → anafilaxia ao antibiótico em usuário de betabloqueador → vasopressina e corticoide.',
+  s: [
+  { n: 'Homem, 68 anos, 80 kg, febre, tosse, confuso. Usa propranolol.', v: ['T 38,9 °C', '!PA 84/50', '!FC 118', '!FR 28', '!SpO2 89%'],
+    q: 'Prioridades da primeira hora?', o: ['O2, lactato, 2 pares de hemoculturas, antibiótico IV ≤1 h e cristaloide ≥30 mL/kg em bolus com reavaliação', 'Esperar RX para confirmar pneumonia antes do antibiótico', 'qSOFA para decidir se é sepse', 'Corticoide antes do antibiótico'], a: 0,
+    e: 'Sepse provável com hipotensão: pacote da 1ª hora (SSC 2026).' },
+  { n: 'Esquema empírico?', q: 'Escolha:', o: ['Ceftriaxona 2 g IV + azitromicina 500 mg IV; cristaloide balanceado 2.400 mL', 'Amoxicilina VO', 'Vancomicina isolada', 'Ceftriaxona 1 g IM'], a: 0, e: 'PAC grave: betalactâmico + macrolídeo. 30 mL/kg × 80 kg = 2.400 mL.' },
+  { n: 'Após 2 L: PAM 58, lactato 4,8.', q: 'Conduta?', o: ['Noradrenalina já (pode iniciar em veia periférica calibrosa), alvo PAM 65 (60–65 por ter ≥65 anos)', 'Mais 4 L de SF antes de qualquer vasopressor', 'Dopamina como 1ª escolha', 'Esperar o cateter central'], a: 0, e: 'SSC 2026: não atrasar vasopressor pelo acesso central.' },
+  { n: 'Durante a ceftriaxona: urticária, sibilos, PA 60/30.', q: 'Conduta?', o: ['Parar a ceftriaxona e adrenalina 0,5 mg IM', 'Aumentar a noradrenalina e seguir', 'Hidrocortisona isolada', 'Prometazina e observar'], a: 0, e: 'Anafilaxia: adrenalina IM primeiro. Trocar o antibiótico por outra classe.' },
+  { n: 'Duas doses de adrenalina IM sem resposta. Lembre: propranolol.', q: 'Opção específica?', o: ['Glucagon 1–5 mg IV em 5 min, depois infusão 5–15 mcg/min', 'Atropina 3 mg', 'Mais adrenalina IM a cada minuto', 'Naloxona'], a: 0, e: 'Betabloqueio torna a adrenalina menos eficaz; glucagon age por outra via.' },
+  { n: 'Estável o suficiente; noradrenalina 0,3 mcg/kg/min.', q: 'O que associar?', o: ['Vasopressina 0,03 U/min e hidrocortisona 50 mg IV 6/6 h', 'Dobutamina obrigatória', 'Bicarbonato', 'Albumina como 1º volume'], a: 0, e: 'Nora em dose crescente: vasopressina; choque séptico: corticoide.' },
+  { n: 'Vai precisar de cateter central na jugular interna.', q: 'Detalhe técnico mais importante?', o: ['Guiar por ultrassom e ocluir o canhão ao desconectar a seringa (embolia gasosa); RX após', 'Pela palpação, cabeceira elevada a 45°', 'Punção medial à carótida', 'Avançar o fio com força se houver resistência'], a: 0, e: 'Trendelenburg, USG, Seldinger, nunca soltar o fio.' }
+  ], k: ['Pacote 1 h.', 'Nora periférica é aceitável.', 'Anafilaxia em betabloqueado: glucagon.', 'Vasopressina + hidrocortisona no choque refratário.'] }
+];
+
+/* ===== Casos evolutivos (parte 2) ===== */
+CASES.push(
+{ id: 'c13', t: 'Diabética com febre e dor na barriga', tags: ['CAD', 'Sepse'], sum: 'CAD moderada com infecção urinária → hidratação, K, insulina → hipocalemia no tratamento → transição (caso da guia).',
+  s: [
+  { n: 'Mulher, 19 anos, DM1, 60 kg. Poliúria, polidipsia e emagrecimento há 3 dias; dor abdominal, vômitos e febre 38,5 °C. Respiração rápida e profunda.', v: ['PA 110/65', 'FC 90', '!FR 26', '!Glicemia 457', '!pH 7,22', '!HCO3 15', '!Cetonúria 4+', 'K 4,8', 'Na 134'],
+    q: 'Diagnóstico e gravidade?', o: ['Cetoacidose diabética moderada', 'Estado hiperosmolar hiperglicêmico', 'CAD leve', 'Abdome agudo cirúrgico'], a: 0,
+    e: 'Glicemia ≥200/DM + cetonas + pH <7,3/HCO3 <18. pH 7,0–7,24 = moderada. Osmolaridade efetiva 293: não é EHH. Dor abdominal é comum e melhora com a hidratação.' },
+  { n: 'K 4,8.', q: 'Prescrição inicial?', o: ['Cristaloide 1 L na 1ª hora; K 20 mEq por litro; insulina regular IV 0,1 UI/kg/h (6 UI/h) ± bolus de 6 UI', 'Insulina 0,4 UI/kg IM e SF', 'Insulina antes de qualquer volume', 'Bicarbonato 100 mEq'], a: 0,
+    e: 'K entre 3,5 e 5: inicia insulina e repõe K. Bicarbonato só se pH <7,0.' },
+  { n: 'Nitrito positivo na urina.', q: 'Conduta para o precipitante?', o: ['Urocultura e ceftriaxona 2 g IV 1x/dia', 'Nada: é contaminação', 'Ciprofloxacino VO e alta', 'Aguardar cultura sem antibiótico'], a: 0, e: 'Infecção é o principal precipitante (30–40%).' },
+  { n: '4 h depois: glicemia 238, pH 7,26, HCO3 16, K 3,2.', q: 'Ajustes?', o: ['Pausar a insulina e repor K até ≥3,5; ao retomar, SG 5–10% e insulina 0,05 UI/kg/h (3 UI/h)', 'Desligar a insulina de vez porque a glicemia normalizou', 'Manter tudo e dar bicarbonato', 'Aumentar a insulina para 10 UI/h'], a: 0,
+    e: 'K <3,5 suspende a insulina (consenso 2024). Glicemia <250: glicose no soro e insulina reduzida, sem desligar: o alvo é a cetose.' },
+  { n: 'No dia seguinte: pH 7,34, HCO3 20, β-OHB 0,4; está com fome.', q: 'Próximo passo?', o: ['CAD resolvida: glargina na dose habitual + insulina prandial, mantendo a bomba por mais 1–2 h', 'Desligar a bomba e dar glargina no dia seguinte', 'Manter bomba por mais 3 dias', 'Dar alta sem insulina basal'], a: 0,
+    e: 'Resolução: pH ≥7,3 ou HCO3 ≥18 e β-OHB <0,6. Sobreposição evita rebote.' }
+  ], k: ['D-K-A.', 'K ≥3,5 para insulina.', 'Glicemia <250: SG + 0,05 UI/kg/h.', 'Resolução por cetose, não por glicemia.'] },
+
+{ id: 'c14', t: 'A insulina que matou o potássio', tags: ['CAD', 'Arritmias', 'PCR'], sum: 'CAD grave com K baixo → insulina iniciada cedo → hipocalemia grave → TV polimórfica.',
+  s: [
+  { n: 'Homem, 25 anos, DM1, abandonou a insulina. Vômitos, sonolento.', v: ['!pH 7,05', '!HCO3 6', '!Glicemia 520', '!K 3,0', 'PA 100/60'],
+    q: 'Conduta inicial correta?', o: ['Volume + KCl 10–20 mEq/h; NÃO iniciar insulina até K ≥3,5', 'Insulina 0,1 UI/kg/h imediatamente', 'Bicarbonato e insulina juntos', 'Só insulina SC'], a: 0, e: 'A insulina joga K para dentro da célula e pode causar arritmia fatal.' },
+  { n: 'Um colega iniciou insulina 10 UI/h sem repor K. Duas horas depois: fraqueza, K 2,1.', ecg: 'qtlongo', q: 'Conduta?', o: ['Suspender a insulina, repor K em acesso central com monitor (até 20–40 mEq/h) e magnésio', 'Aumentar a insulina', 'Furosemida', 'Observar'], a: 0, e: 'HipoK prolonga QT/onda U e precipita TV polimórfica.' },
+  { n: 'Irresponsivo, sem pulso.', ecg: 'tvpoli', q: 'Conduta?', o: ['RCP + desfibrilação não sincronizada', 'Cardioversão sincronizada 100 J', 'Adenosina', 'Atropina'], a: 0, e: 'TV polimórfica sem pulso = chocável.' },
+  { n: 'RCE. pH 6,95.', q: 'Bicarbonato?', o: ['Considerar: NaHCO3 8,4% 100 mEq em 400 mL de água + 20 mEq de KCl em 2 h, até pH ≥7,0', 'Nunca na CAD', 'Sempre que pH <7,3', 'Bolus de 200 mEq sem K'], a: 0, e: 'Indicação clássica: pH <7,0. Bicarbonato também abaixa o K: repor junto.' }
+  ], k: ['K <3,5: sem insulina.', 'Insulina e bicarbonato derrubam o K.'] },
+
+{ id: 'c15', t: 'Mergulho na represa', tags: ['Afogamento', 'PCR'], sum: 'Afogamento grau 6 → RCP com ventilações → RCE → grau 4.',
+  s: [
+  { n: 'Homem, 40 anos, retirado do fundo da represa após ~4 min. Na margem: irresponsivo, não respira.', q: 'O que fazer primeiro após abrir a via aérea?', o: ['5 ventilações de resgate', '30 compressões', 'Manobra de Heimlich para tirar a água', 'Colar cervical'], a: 0,
+    e: 'Parada hipóxica: ventilar primeiro. Não tentar retirar água. Colar só com mecanismo sugestivo.' },
+  { n: 'Sem pulso carotídeo após as ventilações.', q: 'Grau e conduta?', o: ['Grau 6: RCP 30:2 (15:2 com 2 socorristas, SOBRASA) e DEA', 'Grau 5: só ventilar', 'Grau 4: O2 e decúbito lateral', 'Cadáver: não reanimar'], a: 0, e: 'Submersão <1 h: reanimar.' },
+  { n: 'DEA analisa:', ecg: 'assist', q: 'Choque indicado?', o: ['Não: ritmo não chocável; continuar RCP e adrenalina 1 mg IV quando chegar o suporte avançado', 'Sim: chocar 200 J', 'Adrenalina 0,1 mg/kg', 'Parar a RCP'], a: 0, e: 'Quase todas as PCR por afogamento são em assistolia. Dose padrão de adrenalina (a dose alta da guia não melhora desfecho).' },
+  { n: 'Vomita durante as compressões.', q: 'Conduta?', o: ['Lateralizar a cabeça, limpar/aspirar e retomar rapidamente', 'Parar a RCP até ele parar de vomitar', 'Ventilar mais forte', 'Sentar a vítima'], a: 0, e: 'Vômito é a complicação mais comum; evitar ventilar com volume excessivo.' },
+  { n: 'RCE. Muita espuma, estertores difusos, pulso radial ausente.', v: ['!SpO2 82%', '!PA 76/40', 'T 33,8 °C'], q: 'Agora é qual grau e conduta?', o: ['Tratar como grau 4: IOT com PEEP, O2 100%, cristaloide para PA e diurese, CTI', 'Grau 2: cateter nasal 5 L e observação', 'Alta após 6 h', 'Antibiótico profilático e corticoide'], a: 0, e: 'Após RCE, trata-se como grau 4. Antibiótico/corticoide profiláticos não são indicados.' }
+  ], k: ['A-B-C com 5 ventilações.', 'Grau 5 = só ventilar; 6 = RCP.', 'Adrenalina 1 mg padrão.', 'Pós-RCE: grau 4.'] },
+
+{ id: 'c16', t: 'Mergulho de cabeça no rio raso', tags: ['Afogamento', 'Trauma', 'Choque'], sum: 'Afogamento grau 2 + trauma raquimedular → choque neurogênico → insuficiência respiratória.',
+  s: [
+  { n: 'Jovem, 19 anos, mergulhou de cabeça no rio raso. Os amigos o tiraram. Tosse com pouca espuma; não mexe braços nem pernas.', v: ['SpO2 93%', 'FR 26'], q: 'Conduta inicial?', o: ['Estabilização manual da cabeça + colar (TRM provável) e O2 por cateter 5 L/min; tratar como afogamento grau 2', 'Sentar para tossir', 'Colar dispensável: afogado raramente tem TRM', 'IOT imediata na beira do rio'], a: 0,
+    e: 'Mergulho em água rasa é a principal indicação de restrição cervical no afogamento.' },
+  { n: 'No hospital: pele quente e seca.', v: ['!PA 78/40', '!FC 48'], q: 'Tipo de choque e conduta?', o: ['Neurogênico: volume e noradrenalina; atropina se bradicardia sintomática; excluir sangramento', 'Hipovolêmico: 4 L de SF', 'Séptico: antibiótico', 'Cardiogênico: dobutamina'], a: 0, e: 'Perda do tônus simpático: hipotensão com bradicardia e pele quente.' },
+  { n: 'Respiração paradoxal, FR 34, cansando. Lesão em C4.', q: 'Via aérea?', o: ['IOT precoce com estabilização manual em linha (videolaringoscópio se disponível)', 'Esperar a gasometria piorar', 'Cricotireoidostomia direto', 'Hiperextensão do pescoço para intubar'], a: 0, e: 'Lesões altas (C3–C5) comprometem o diafragma.' },
+  { n: 'Família pergunta sobre "corticoide para a medula".', q: 'Resposta?', o: ['Metilprednisolona em altas doses não é recomendada de rotina', 'Obrigatória nas primeiras 8 h', 'Dexametasona 40 mg', 'Hidrocortisona 500 mg'], a: 0, e: 'Riscos superam benefícios incertos.' }
+  ], k: ['Mergulho em água rasa = proteger a cervical.', 'Choque neurogênico: hipotensão + bradicardia.'] },
+
+{ id: 'c17', t: 'O "AVC" que era açúcar', tags: ['AVC', 'Metabólico'], sum: 'Hipoglicemia por sulfonilureia simulando AVC.',
+  s: [
+  { n: 'Homem, 70 anos, DM2 em glibenclamida, comendo pouco por gripe. Encontrado confuso, com fraqueza súbita do lado esquerdo.', v: ['PA 150/90', 'FC 100', 'Sudorese'], q: 'Primeira medida?', o: ['Glicemia capilar', 'TC de crânio e código AVC antes de qualquer coisa', 'AAS 300 mg', 'Trombólise'], a: 0, e: 'Hipoglicemia é o imitador clássico; glicemia capilar é obrigatória antes do trombolítico.' },
+  { n: 'Glicemia 38 mg/dL.', q: 'Tratamento?', o: ['Glicose 50% 50 mL IV (25 g) — tiamina antes se etilista/desnutrido — e reavaliar em 15 min', 'Insulina', 'Glucagon como 1ª escolha com acesso disponível', 'Só suco de laranja com paciente confuso'], a: 0, e: 'Com acesso venoso e rebaixamento: glicose IV.' },
+  { n: 'Déficit desapareceu em 10 min.', q: 'Destino?', o: ['Internar: hipoglicemia por sulfonilureia é prolongada; SG 10% contínuo e glicemias seriadas', 'Alta imediata', 'Dobrar a glibenclamida', 'Trombólise preventiva'], a: 0, e: 'Meia-vida longa: pode recorrer por 24–72 h (octreotida em casos refratários).' }
+  ], k: ['Glicemia antes de tudo no "AVC".', 'Sulfonilureia: internar.'] },
+
+{ id: 'c18', t: 'Síncopes da avó', tags: ['Arritmias', 'Procedimento'], sum: 'Mobitz II → BAVT instável → marca-passo transcutâneo.',
+  s: [
+  { n: 'Mulher, 79 anos, três síncopes nesta semana. Agora assintomática.', v: ['PA 128/70', '!FC 50'], ecg: 'mobitz2', q: 'Ritmo e conduta?', o: ['BAV 2º grau Mobitz II: internar com monitor, pás disponíveis e cardiologia para marca-passo definitivo', 'Mobitz I: alta', 'BAV 1º grau: observar', 'Bradicardia sinusal: tirar o betabloqueador e dar alta'], a: 0,
+    e: 'PR fixo com P bloqueada súbita: infra-hisiano, risco de BAVT e morte súbita.' },
+  { n: 'À noite fica sonolenta.', v: ['!PA 70/40', '!FC 30'], ecg: 'bavt', q: 'Conduta?', o: ['Marca-passo transcutâneo já (atropina tende a falhar no bloqueio infra-hisiano) e/ou dopamina 5–20 mcg/kg/min ou adrenalina 2–10 mcg/min', 'Só atropina 3 mg e esperar', 'Adenosina', 'Amiodarona'], a: 0, e: 'Não atrasar a terapia elétrica.' },
+  { n: 'MP ligado em demanda a 70/min.', q: 'Como saber que funcionou?', o: ['Espícula seguida de QRS largo (captura elétrica) e pulso femoral palpável na mesma frequência (captura mecânica)', 'Só ver a espícula', 'Palpar o carotídeo', 'Paciente parou de se mexer'], a: 0, e: 'Aumentar mA até capturar e somar margem de 10%. Analgesia.' }
+  ], k: ['Mobitz II/BAVT: MP.', 'Captura: elétrica + femoral.'] },
+
+{ id: 'c19', t: 'Quinto dia pós-prótese de quadril', tags: ['TEP', 'PCR', 'Choque'], sum: 'TEP de alto risco → trombólise → PCR em AESP.',
+  s: [
+  { n: 'Mulher, 55 anos, 5º dia de artroplastia de quadril. Dispneia súbita e dor torácica. POCUS: VD dilatado.', v: ['!PA 80/50', '!FC 128', '!SpO2 84%', 'Jugular túrgida'], q: 'Conduta?', o: ['TEP de alto risco: anticoagular e trombolisar (alteplase 100 mg em 2 h) se não houver contraindicação absoluta', 'Só heparina profilática', 'Furosemida', 'AngioTC antes de qualquer tratamento mesmo instável'], a: 0,
+    e: 'Choque obstrutivo. Cirurgia há 5 dias é contraindicação relativa: pesar risco (considerar embolectomia/trombólise dirigida por cateter).' },
+  { n: 'Antes da trombólise, PCR.', ecg: 'aesp', q: 'Conduta?', o: ['RCP + adrenalina e considerar trombolítico durante a RCP', 'Desfibrilar', 'Parar: TEP é irreversível', 'Atropina'], a: 0, e: 'TEP é um "T" tratável.' },
+  { n: 'Trombolítico feito na RCP.', q: 'Por quanto tempo manter a RCP?', o: ['60–90 min antes de considerar interromper', '5 min', '10 min', 'Não muda nada'], a: 0, e: 'O fibrinolítico leva tempo para agir.' }
+  ], k: ['TEP com choque: trombólise.', 'Na PCR por TEP: trombolisar e manter RCP 60–90 min.'] },
+
+{ id: 'c20', t: 'Madrugada sem ar', tags: ['Dispneia', 'Via aérea'], sum: 'Edema agudo de pulmão hipertensivo → VNI → falha → IOT.',
+  s: [
+  { n: 'Homem, 72 anos, acordou sem ar; não consegue deitar. Estertores até os ápices, sudorese.', v: ['!PA 210/120', 'FC 112', '!FR 36', '!SpO2 84%'], q: 'Conduta?', o: ['Sentado, VNI (CPAP/BiPAP), nitrato em dose alta (nitroglicerina IV ou dinitrato SL) e furosemida IV', 'Deitar e dar soro', 'Morfina 10 mg e cateter nasal', 'Betabloqueador IV'], a: 0, e: 'EAP hipertensivo: vasodilatador é a droga-chave; VNI reduz IOT.' },
+  { n: 'VNI ainda não chegou.', q: 'Dispositivo de O2 com maior FiO2 disponível?', o: ['Máscara com reservatório (não reinalante) a 15 L/min', 'Venturi 50%', 'Cateter nasal 6 L', 'Máscara simples 5 L'], a: 0, e: 'Venturi chega a ~50%; não reinalante 60–90%.' },
+  { n: 'Uma hora depois: sonolento, Glasgow 8.', v: ['!pH 7,18', '!PaCO2 70'], q: 'Conduta?', o: ['IOT (indução: etomidato/cetamina + bloqueador)', 'Aumentar o fluxo de O2', 'Bicarbonato', 'Mais furosemida e aguardar'], a: 0, e: 'Rebaixamento, hipercapnia com acidose, falha da VNI.' },
+  { n: 'Tubo passado.', q: 'Melhor confirmação?', o: ['Capnografia em forma de onda + ausculta em 5 pontos', 'Só embaçamento', 'Só RX', 'Ausculta epigástrica isolada'], a: 0, e: 'Capnografia é o padrão.' }
+  ], k: ['EAP: sentar, VNI, nitrato, diurético.', 'Venturi ≤50%.', 'Capnografia confirma o tubo.'] },
+
+{ id: 'c21', t: 'Cartela de amitriptilina', tags: ['Toxicologia', 'Arritmias', 'PCR'], sum: 'Intoxicação por tricíclico → QRS largo → convulsão → TV.',
+  s: [
+  { n: 'Mulher, 23 anos, tomou uma cartela de amitriptilina há 2 h. Sonolenta, pupilas midriáticas, pele quente.', v: ['FC 132', 'PA 96/60', '!QRS 130 ms'], q: 'Conduta?', o: ['Bicarbonato de sódio 8,4% 1–2 mEq/kg IV em bolus, repetir até QRS estreitar (pH 7,45–7,55)', 'Flumazenil', 'Procainamida', 'Fisostigmina'], a: 0, e: 'Bloqueio de canal de sódio: carga de sódio + alcalinização.' },
+  { n: 'Convulsiona.', q: 'Tratamento?', o: ['Benzodiazepínico (midazolam/diazepam)', 'Fenitoína', 'Flumazenil', 'Haloperidol'], a: 0, e: 'Fenitoína não funciona bem e pode piorar a cardiotoxicidade.' },
+  { n: 'TV com pulso, hipotensa.', ecg: 'tvmono', q: 'Conduta?', o: ['Cardioversão sincronizada + mais bicarbonato; lidocaína se refratária; evitar procainamida e amiodarona', 'Procainamida 17 mg/kg', 'Adenosina', 'Verapamil'], a: 0, e: 'Antiarrítmicos classe IA/IC e III pioram.' },
+  { n: 'Colega sugere flumazenil porque "pode ter benzodiazepínico junto".', q: 'Resposta?', o: ['Contraindicado: reduz o limiar convulsivo na intoxicação por tricíclico', 'Fazer 0,5 mg', 'Fazer 2 mg', 'Só se Glasgow 15'], a: 0, e: 'Flumazenil não é rotina em intoxicação mista.' }
+  ], k: ['Tricíclico: bicarbonato.', 'Convulsão: benzo.', 'Evitar flumazenil e procainamida.'] },
+
+{ id: 'c22', t: 'Amendoim na festa', tags: ['Anafilaxia', 'Pediatria'], sum: 'Anafilaxia em criança: dose por peso, posição, observação.',
+  s: [
+  { n: 'Menino, 6 anos, 20 kg, comeu doce com amendoim. Urticária, tosse, sibilos, vomitou duas vezes.', v: ['!FC 140', '!SpO2 91%'], q: 'Dose de adrenalina?', o: ['0,2 mg IM (0,2 mL de 1 mg/mL) na coxa', '1 mg IM', '0,5 mg IV', '0,02 mg SC'], a: 0, e: '0,01 mg/kg = 0,2 mg (máx. 0,3 mg na criança, 0,5 mg no adulto).' },
+  { n: 'A mãe quer colocá-lo em pé no colo para "respirar melhor".', q: 'Posição?', o: ['Deitado com pernas elevadas (sentado se muita dispneia, mas nunca em pé)', 'Em pé', 'Decúbito ventral', 'Tanto faz'], a: 0, e: 'Ficar em pé pode causar colapso cardiovascular.' },
+  { n: 'Melhorou totalmente após 1 dose.', q: 'Alta?', o: ['Observar ≥6 h (reação bifásica), prescrever autoinjetor e encaminhar ao alergista', 'Alta imediata', 'Alta com corticoide e sem orientação', 'Internar por 7 dias'], a: 0, e: 'Plano escrito de ação e autoinjetor (0,15 mg 7,5–25 kg; 0,3 mg ≥25–30 kg).' }
+  ], k: ['0,01 mg/kg IM.', 'Nunca em pé.', 'Observar e prescrever autoinjetor.'] },
+
+{ id: 'c23', t: 'Colapso na academia', tags: ['PCR', 'IAM'], sum: 'FV presenciada → DEA → SAV → RCE → cateterismo e pós-PCR.',
+  s: [
+  { n: 'Homem, 55 anos, cai na esteira. Não responde; respiração ruidosa e irregular (gasping).', q: 'Conduta?', o: ['Gasping = PCR: chamar ajuda/DEA e iniciar compressões', 'Esperar: está respirando', 'Posição lateral de segurança', 'Checar glicemia'], a: 0, e: 'Respiração agônica não é respiração normal.' },
+  { n: 'DEA conectado.', ecg: 'fvgrossa', q: 'Ação?', o: ['Afastar todos, choque e retomar compressões imediatamente por 2 min', 'Checar pulso após o choque', 'Esperar o SAMU para chocar', 'Ventilar 2 min antes'], a: 0, e: 'Choque precoce é o que mais aumenta sobrevida na FV.' },
+  { n: 'SAV chegou. Na 2ª checagem, FV.', ecg: 'fvgrossa', q: 'O que entra neste ciclo?', o: ['Choque + adrenalina 1 mg IV durante os 2 min de RCP', 'Choque + amiodarona 300 mg', 'Só adrenalina, sem choque', 'Lidocaína 3 mg/kg'], a: 0, e: 'Adrenalina após falha dos choques iniciais.' },
+  { n: 'Na 3ª checagem, FV.', ecg: 'fvfina', q: 'E agora?', o: ['Choque + amiodarona 300 mg (ou lidocaína 1–1,5 mg/kg)', 'Sem choque: FV fina não é chocável', 'Adrenalina de novo agora', 'Atropina'], a: 0, e: 'FV fina continua chocável.' },
+  { n: 'RCE. ECG: supra de ST de V1 a V4. Não obedece comandos.', q: 'Plano?', o: ['Cateterismo de emergência + controle de temperatura 32–37,5 °C por ≥36 h, SpO2 90–98%, PAM ≥65', 'Aguardar acordar para decidir', 'Trombólise e alta', 'Hipotermia a 30 °C'], a: 0, e: 'Supra pós-RCE = coronariografia urgente.' }
+  ], k: ['Gasping = PCR.', 'Choque → RCP → adrenalina → amiodarona.', 'Supra pós-RCE: cateterismo.'] }
+);
+
+/* ===== Banco de questões de ECG ===== */
+const ECG_CONF = {
+  sinus: ['taqui', 'bradi', 'bav1'], bradi: ['sinus', 'bav1', 'bavt'], taqui: ['tsv', 'flutter', 'fa'], bav1: ['sinus', 'mobitz1', 'bradi'],
+  mobitz1: ['mobitz2', 'bav1', 'bavt'], mobitz2: ['mobitz1', 'bavt', 'bav1'], bavt: ['mobitz2', 'mobitz1', 'bradi'],
+  tsv: ['taqui', 'flutter', 'fa'], flutter: ['tsv', 'fa', 'taqui'], fa: ['flutter', 'tsv', 'taqui'],
+  tvmono: ['tsv', 'tvpoli', 'torsades'], tvpoli: ['torsades', 'tvmono', 'fvgrossa'], torsades: ['tvpoli', 'fvgrossa', 'tvmono'],
+  fvgrossa: ['fvfina', 'tvpoli', 'torsades'], fvfina: ['assist', 'fvgrossa', 'tvpoli'], assist: ['fvfina', 'aesp', 'bradi'],
+  qtlongo: ['sinus', 'bav1', 'supra'], supra: ['sinus', 'qtlongo', 'bav1'], tvsp: ['tvmono', 'tsv', 'fvgrossa'], aesp: ['sinus', 'bradi', 'assist']
+};
+const ECG_ID_POOL = Object.keys(ECG_CONF).filter(k => !['tvsp', 'aesp'].includes(k));
+/* r = ritmo, c = contexto, v = sinais, o = opções (a = correta), e = explicação */
+const ECG_TX = [
+  { r: 'tsv', c: 'Mulher, 32 anos, palpitação súbita, lúcida.', v: ['PA 120/80', 'FC 186'], o: ['Manobra vagal (Valsalva modificada)', 'Adenosina 12 mg como 1ª droga', 'Cardioversão sincronizada 100 J', 'Amiodarona 300 mg'], a: 0, e: 'Estável: vagal → adenosina 6 → 12 mg.' },
+  { r: 'tsv', c: 'Mesmo caso: a manobra vagal falhou.', v: ['PA 118/76', 'FC 186'], o: ['Adenosina 6 mg em bolus rápido + flush 20 mL', 'Adenosina 6 mg diluída em 10 min', 'Digoxina 0,5 mg', 'Metoprolol 15 mg em bolus'], a: 0, e: 'Bolus rápido em veia proximal com flush.' },
+  { r: 'tsv', c: 'Homem, 50 anos, TSV há 3 h, confuso, sudoreico.', v: ['PA 70/40', 'FC 200'], o: ['Cardioversão sincronizada 50–100 J após sedação breve', 'Manobra vagal', 'Desfibrilação 360 J não sincronizada', 'Diltiazem'], a: 0, e: 'Instável: terapia elétrica sincronizada.' },
+  { r: 'tsv', c: 'Asmático em crise grave, TSV estável, vagal falhou.', v: ['PA 130/80', 'FC 180', 'Sibilos difusos'], o: ['BCC não di-hidropiridínico IV (verapamil 2,5–5 mg ou diltiazem 0,25 mg/kg)', 'Adenosina 12 mg', 'Propranolol IV', 'Cardioversão 200 J'], a: 0, e: 'Adenosina pode precipitar broncoespasmo grave; betabloqueador também.' },
+  { r: 'flutter', c: 'Homem, 66 anos, cansaço, sem instabilidade.', v: ['PA 128/78', 'FC 150'], o: ['Controle de FC (metoprolol 5 mg IV até 15 mg ou diltiazem) e avaliar anticoagulação', 'Cardioversão imediata sem anticoagulação após 2 semanas de sintomas', 'Adenosina para reverter', 'Atropina'], a: 0, e: 'Flutter é tratado como FA quanto a frequência e anticoagulação. Adenosina só revela as ondas F.' },
+  { r: 'flutter', c: 'Mesmo ritmo, agora hipotenso e com dor torácica.', v: ['PA 74/40', 'FC 150'], o: ['Cardioversão sincronizada (200 J pela AHA 2025)', 'Metoprolol IV', 'Desfibrilação não sincronizada', 'Observação'], a: 0, e: 'Instável → elétrica.' },
+  { r: 'fa', c: 'Mulher, 70 anos, palpitação há 1 dia, dispneia, confusa.', v: ['PA 78/50', 'FC 165'], o: ['Cardioversão sincronizada ≥200 J', 'Amiodarona VO', 'Digoxina e observar', 'Cardioversão 50 J'], a: 0, e: 'AHA 2025: FA instável ≥200 J bifásico.' },
+  { r: 'fa', c: 'Homem, 58 anos, palpitação há 3 dias, estável, sem IC.', v: ['PA 130/84', 'FC 138'], o: ['Controle de FC (metoprolol ou diltiazem) e anticoagulação; não cardioverter sem anticoagulação/ETE (>48 h)', 'Cardioversão elétrica eletiva imediata', 'Adenosina', 'Amiodarona para reverter já'], a: 0, e: '>48 h: risco de trombo atrial.' },
+  { r: 'fa', c: 'FA estável em paciente com FE 25% e congestão leve.', v: ['PA 112/70', 'FC 132'], o: ['Amiodarona ou digoxina (evitar diltiazem/verapamil)', 'Diltiazem 0,25 mg/kg', 'Verapamil', 'Adenosina'], a: 0, e: 'BCC não di-hidropiridínicos deprimem a contratilidade.' },
+  { r: 'taqui', c: 'Mulher, 40 anos, febre 39 °C, foco urinário, desidratada.', v: ['PA 96/60', 'FC 128'], o: ['Tratar a causa: volume, antitérmico, antibiótico', 'Adenosina', 'Cardioversão sincronizada', 'Amiodarona'], a: 0, e: 'Taquicardia sinusal é resposta; nunca cardioverter.' },
+  { r: 'taqui', c: 'Politrauma, abdome distendido, pálido.', v: ['PA 92/60', 'FC 124'], o: ['Controle do sangramento e sangue (choque hemorrágico)', 'Metoprolol para baixar a FC', 'Adenosina', 'Cardioversão'], a: 0, e: 'FC alta é compensação.' },
+  { r: 'tvmono', c: 'Homem, 64 anos, infarto antigo, palpitação, lúcido.', v: ['PA 118/72', 'FC 180'], o: ['Amiodarona 150 mg IV em 10 min (ou procainamida) e especialista; cardioversão eletiva se persistir', 'Verapamil 5 mg', 'Desfibrilar já', 'Atropina'], a: 0, e: 'TV estável. Verapamil em TV pode causar colapso.' },
+  { r: 'tvmono', c: 'Mesmo ritmo, agora com dor torácica e PA baixa, com pulso.', v: ['PA 76/40', 'FC 180'], o: ['Cardioversão sincronizada 100 J', 'Desfibrilação não sincronizada 200 J', 'Adenosina', 'Lidocaína e observar'], a: 0, e: 'TV monomórfica com pulso e instável: sincronizada.' },
+  { r: 'tvsp', c: 'Irresponsivo, sem pulso carotídeo.', v: ['Sem pulso'], o: ['RCP + desfibrilação não sincronizada', 'Cardioversão sincronizada 100 J', 'Amiodarona 150 mg em 10 min', 'Adenosina'], a: 0, e: 'TV sem pulso = FV no algoritmo.' },
+  { r: 'tvpoli', c: 'Dor torácica há 1 h, QT basal normal, agora instável com pulso fraco.', v: ['PA 60/30'], o: ['Desfibrilação (não sincronizada) e tratar isquemia', 'Sincronizada 50 J', 'Magnésio isolado e aguardar', 'Adenosina'], a: 0, e: 'TV polimórfica com QT normal: pensar isquemia.' },
+  { r: 'torsades', c: 'Em uso de haloperidol e azitromicina, salvas com pulso, consciente.', v: ['PA 100/60'], o: ['Sulfato de magnésio 1–2 g IV em 15 min, corrigir K e suspender as drogas', 'Amiodarona 300 mg', 'Mais haloperidol', 'Adenosina'], a: 0, e: 'Torsades com pulso: Mg.' },
+  { r: 'torsades', c: 'Mesmo paciente, agora sem pulso.', v: ['Sem pulso'], o: ['RCP + desfibrilação + magnésio 2 g IV em bolus', 'Sincronizada 100 J', 'Amiodarona 300 mg', 'Atropina'], a: 0, e: 'Chocável + Mg.' },
+  { r: 'fvgrossa', c: 'Colapso súbito, sem pulso, pás no tórax.', v: ['Sem pulso'], o: ['Choque não sincronizado e RCP imediata por 2 min', 'Adrenalina antes do choque', 'Checar pulso por 30 s', 'Cardioversão sincronizada'], a: 0, e: 'Choque o mais cedo possível.' },
+  { r: 'fvgrossa', c: 'Paciente acordado, conversando e escovando os dentes; o monitor mostra este traçado.', v: ['PA 124/80', 'Fala normalmente'], o: ['Artefato: checar eletrodos e o paciente; não chocar', 'Desfibrilar já', 'Amiodarona', 'Adrenalina'], a: 0, e: 'Trate o paciente, não o monitor.' },
+  { r: 'fvgrossa', c: 'PCR: 2ª checagem de ritmo, FV persiste após o 1º choque.', v: ['Sem pulso'], o: ['Choque + adrenalina 1 mg durante os 2 min de RCP', 'Choque + amiodarona 300 mg', 'Só adrenalina', 'Parar a RCP'], a: 0, e: 'Sequência: choque, choque-adrenalina, choque-amiodarona.' },
+  { r: 'fvgrossa', c: 'PCR: 3ª checagem, FV persiste (já recebeu 1 mg de adrenalina).', v: ['Sem pulso'], o: ['Choque + amiodarona 300 mg (ou lidocaína 1–1,5 mg/kg)', 'Choque + adrenalina de novo', 'Amiodarona 150 mg', 'Sem choque, só droga'], a: 0, e: 'Amiodarona após o 3º choque.' },
+  { r: 'fvfina', c: 'Sem pulso, traçado de baixa amplitude.', v: ['Sem pulso'], o: ['Desfibrilar: FV fina é chocável', 'Assistolia: só adrenalina', 'Marca-passo transcutâneo', 'Atropina'], a: 0, e: 'Aumente o ganho e trate como FV.' },
+  { r: 'assist', c: 'Sem pulso, monitor com linha quase reta.', v: ['Sem pulso'], o: ['Confirmar (cabos, ganho, derivação), RCP e adrenalina 1 mg o quanto antes', 'Desfibrilar', 'Marca-passo transcutâneo', 'Atropina 1 mg'], a: 0, e: 'Não chocar assistolia; MP na assistolia não é recomendado.' },
+  { r: 'aesp', c: 'IAM há 4 dias, sem pulso, jugular túrgida.', v: ['Sem pulso'], o: ['RCP + adrenalina + pericardiocentese (tamponamento)', 'Desfibrilar', 'Trombólise', 'Atropina'], a: 0, e: 'AESP: caçar a causa.' },
+  { r: 'aesp', c: 'Trauma torácico, sem pulso, MV abolido e hipertimpanismo à esquerda.', v: ['Sem pulso'], o: ['RCP + descompressão torácica imediata', 'Desfibrilar', 'Pericardiocentese primeiro', 'Amiodarona'], a: 0, e: 'Pneumotórax hipertensivo.' },
+  { r: 'aesp', c: 'Renal crônico que perdeu duas diálises, sem pulso.', v: ['Sem pulso'], o: ['RCP + adrenalina + cálcio (e bicarbonato) empíricos para hiperpotassemia', 'Desfibrilar', 'Atropina', 'Amiodarona'], a: 0, e: 'HiperK é causa clássica.' },
+  { r: 'bradi', c: 'Atleta de 24 anos, assintomático, exame admissional.', v: ['PA 116/70', 'FC 46'], o: ['Observar: bradicardia sinusal fisiológica', 'Atropina', 'Marca-passo', 'Dopamina'], a: 0, e: 'Sem sintomas, sem tratamento.' },
+  { r: 'bradi', c: 'Idoso tonto, hipotenso, confuso.', v: ['PA 72/40', 'FC 38'], o: ['Atropina 1 mg IV, repetir a cada 3–5 min até 3 mg', 'Adenosina', 'Amiodarona', 'Observar'], a: 0, e: 'Bradicardia instável.' },
+  { r: 'bradi', c: 'Bradicardia instável sem resposta a 3 mg de atropina.', v: ['PA 70/40', 'FC 36'], o: ['Marca-passo transcutâneo e/ou dopamina 5–20 mcg/kg/min ou adrenalina 2–10 mcg/min', 'Mais 3 mg de atropina', 'Adenosina', 'Lidocaína'], a: 0, e: 'Atropina tem teto de 3 mg.' },
+  { r: 'bav1', c: 'Exame de rotina, assintomático, usa atenolol.', v: ['PA 130/80', 'FC 64'], o: ['Observar e revisar drogas que lentificam o nó AV', 'Marca-passo', 'Atropina', 'Internar em UTI'], a: 0, e: 'Benigno.' },
+  { r: 'mobitz1', c: 'Jovem assintomático, plantão noturno.', v: ['PA 120/76'], o: ['Observar (bloqueio nodal benigno)', 'Marca-passo definitivo', 'Atropina de rotina', 'Amiodarona'], a: 0, e: 'Wenckebach é geralmente benigno.' },
+  { r: 'mobitz2', c: 'Idosa com síncope, agora assintomática.', v: ['PA 126/70', 'FC 54'], o: ['Internar com monitor e pás; marca-passo (avaliação para definitivo)', 'Alta com Holter', 'Atropina e alta', 'Betabloqueador'], a: 0, e: 'Infra-hisiano: risco de BAVT.' },
+  { r: 'bavt', c: 'Sonolento, hipotenso.', v: ['PA 70/40', 'FC 36'], o: ['Marca-passo transcutâneo (e/ou dopamina/adrenalina) sem atrasar; atropina pode ser tentada', 'Só observar', 'Adenosina', 'Amiodarona'], a: 0, e: 'BAVT instável.' },
+  { r: 'supra', c: 'Dor em aperto há 1 h. Supra em DII, DIII e aVF.', v: ['PA 140/90', 'FC 80'], o: ['AAS 300 mg mastigado, V3R/V4R e angioplastia primária (porta-balão ≤90 min)', 'Esperar troponina', 'Alta com analgésico', 'Só nitrato e observação'], a: 0, e: 'IAM com supra: reperfundir.' },
+  { r: 'supra', c: 'IAM inferior com hipotensão, pulmões limpos, jugular túrgida.', v: ['PA 80/50'], o: ['Volume (SF 250–500 mL) e evitar nitrato/morfina: IAM de VD', 'Nitroglicerina IV', 'Furosemida', 'Morfina'], a: 0, e: 'VD depende de pré-carga.' },
+  { r: 'qtlongo', c: 'Internado com haloperidol, ondansetrona e levofloxacino. K 3,1, Mg 1,4.', v: ['QTc 540 ms'], o: ['Suspender as drogas que prolongam QT e repor K (>4) e Mg (>2)', 'Mais ondansetrona', 'Amiodarona profilática', 'Nada'], a: 0, e: 'QTc >500 = risco de torsades.' },
+  { r: 'sinus', c: 'Após RCE, ritmo organizado com pulso, comatoso.', v: ['PA 96/60', 'SpO2 99% com FiO2 100%'], o: ['Pós-PCR: SpO2 90–98% (reduzir FiO2), PAM ≥65, ECG 12 derivações, temperatura 32–37,5 °C ≥36 h', 'Desfibrilar de novo', 'Manter FiO2 100% indefinidamente', 'Retomar compressões'], a: 0, e: 'Evitar hiperóxia e hipotensão.' },
+  { r: 'sinus', c: 'Ritmo organizado no monitor, mas sem pulso central.', v: ['Sem pulso'], o: ['É AESP: RCP + adrenalina, procurar Hs e Ts', 'Ritmo normal: observar', 'Desfibrilar', 'Cardioversão'], a: 0, e: 'O monitor não substitui o pulso.' }
+];
+
+/* ===== Motores de treino: casos evolutivos e questões de ECG ===== */
+function vitHTML(v) { return (v || []).map(x => x[0] === '!' ? `<span class="bad">${esc(x.slice(1))}</span>` : `<span>${esc(x)}</span>`).join(''); }
+function shuffledOpts(o, a) { const idx = shuffle(o.map((_, i) => i)); return { list: idx.map(i => o[i]), correct: idx.indexOf(a) }; }
+
+/* ---------- Casos evolutivos ---------- */
+MODULE_INIT['casos'] = root => {
+  const list = $('#cs-list', root), view = $('#cs-view', root), bar = $('#cs-score', root), chips = $('#cs-tags', root);
+  let filter = 'Todos', sess = { got: 0, tot: 0 };
+  const best = id => store.get('case:' + id, null);
+  function updBar(extra = '') {
+    const done = CASES.filter(c => best(c.id)).length;
+    const pct = sess.tot ? Math.round(sess.got / sess.tot * 100) : 0;
+    bar.innerHTML = `<span>Sessão: <b>${sess.got}/${sess.tot}</b> · <b>${pct}%</b></span><span>${extra}Casos concluídos: <b>${done}/${CASES.length}</b></span>`;
+  }
+  const tags = ['Todos', ...[...new Set(CASES.flatMap(c => c.tags))].sort()];
+  chips.innerHTML = tags.map(t => `<button type="button" data-t="${t}" aria-pressed="${t === filter}">${t}</button>`).join('');
+  chips.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; filter = b.dataset.t; $$('button', chips).forEach(x => x.setAttribute('aria-pressed', x === b)); drawList(); });
+  function drawList() {
+    view.hidden = true; list.hidden = false; chips.hidden = false;
+    list.innerHTML = CASES.filter(c => filter === 'Todos' || c.tags.includes(filter)).map((c, i) => {
+      const b = best(c.id); const n = CASES.indexOf(c) + 1;
+      return `<button type="button" class="casecard" data-id="${c.id}"><span class="eyebrow">Caso ${n} · ${c.s.length} etapas</span><b>${esc(c.t)}</b><span class="small">${esc(c.sum)}</span><span class="tagrow">${c.tags.map(t => `<i>${t}</i>`).join('')}</span>${b ? `<span class="pill ${b.got / b.tot >= .8 ? 'ok' : b.got / b.tot >= .5 ? 'warn' : 'crit'}">Melhor: ${b.got}/${b.tot}</span>` : '<span class="pill info">Não feito</span>'}</button>`;
+    }).join('');
+    updBar();
+  }
+  list.addEventListener('click', e => { const b = e.target.closest('[data-id]'); b && openCase(b.dataset.id); });
+  function openCase(id) {
+    const c = CASES.find(x => x.id === id); const n = CASES.indexOf(c) + 1;
+    let got = 0, i = 0;
+    list.hidden = true; chips.hidden = true; view.hidden = false;
+    view.innerHTML = `<div class="row" style="margin-bottom:10px"><button class="btn small" type="button" data-back>← Todos os casos</button></div>
+      <div class="case"><div class="vignette"><span class="eyebrow">Caso ${n} de ${CASES.length}</span><h2 style="margin:.2em 0">${esc(c.t)}</h2><div class="tagrow">${c.tags.map(t => `<i>${t}</i>`).join('')}</div></div><div class="steps-host"></div></div>`;
+    $('[data-back]', view).addEventListener('click', drawList);
+    const host = $('.steps-host', view);
+    function step() {
+      const s = c.s[i]; const { list: opts, correct } = shuffledOpts(s.o, s.a);
+      const div = document.createElement('div'); div.className = 'stage';
+      div.innerHTML = `<h4>Etapa ${i + 1} de ${c.s.length}</h4><p>${s.n}</p>${s.v ? `<div class="vitals">${vitHTML(s.v)}</div>` : ''}${s.ecg ? `<div class="ecgwrap" style="margin-top:10px">${ECG.svg(s.ecg, { dur: 6000 })}</div>` : ''}
+        <p style="margin-top:12px"><b>${s.q}</b></p><div class="optlist">${opts.map((o, k) => `<button type="button" data-k="${k}">${o}</button>`).join('')}</div><div class="fb"></div>`;
+      host.appendChild(div);
+      $$('.ecgwrap', div).forEach(w => ECG.attachCaliper(w));
+      $$('[data-k]', div).forEach(b => b.addEventListener('click', () => {
+        if (div.dataset.done) return; div.dataset.done = 1;
+        const ok = +b.dataset.k === correct; if (ok) got++; sess.tot++; if (ok) sess.got++;
+        $$('[data-k]', div).forEach((x, k) => { x.disabled = true; if (k === correct) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+        const last = i === c.s.length - 1;
+        $('.fb', div).innerHTML = `<div class="callout ${ok ? 'ok' : 'crit'}"><b>${ok ? 'Correto.' : 'Não é essa.'}</b> ${s.e}</div>${s.ecg ? `<button class="btn small" type="button" data-ann>Ver traçado com marcações</button> ` : ''}${last ? '' : '<button class="btn primary" type="button" data-next>Continuar o caso →</button>'}`;
+        $('[data-ann]', div)?.addEventListener('click', ev => { $('.ecgwrap', div).innerHTML = ECG.svg(s.ecg, { dur: 6000, ann: true }); ev.target.remove(); });
+        $('[data-next]', div)?.addEventListener('click', ev => { ev.target.remove(); i++; step(); });
+        if (last) finish();
+        updBar(`Neste caso: <b>${got}/${i + 1}</b> · `);
+      }));
+      div.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }
+    function finish() {
+      const tot = c.s.length, prev = best(c.id);
+      if (!prev || got > prev.got) store.set('case:' + c.id, { got, tot });
+      const next = CASES[(CASES.indexOf(c) + 1) % CASES.length];
+      const div = document.createElement('div'); div.className = 'stage';
+      div.innerHTML = `<div class="callout ${got / tot >= .8 ? 'ok' : 'warn'}"><b>Resultado: ${got}/${tot} (${Math.round(got / tot * 100)}%).</b></div><h4>Pontos-chave para a OSCE</h4><ul>${c.k.map(x => `<li>${x}</li>`).join('')}</ul>
+        <div class="row"><button class="btn" type="button" data-redo>Refazer este caso</button><button class="btn primary" type="button" data-nx>Próximo: ${esc(next.t)} →</button><button class="btn" type="button" data-back2>Todos os casos</button></div>`;
+      host.appendChild(div);
+      $('[data-redo]', div).addEventListener('click', () => openCase(c.id));
+      $('[data-nx]', div).addEventListener('click', () => openCase(next.id));
+      $('[data-back2]', div).addEventListener('click', drawList);
+    }
+    step(); window.scrollTo(0, 0);
+  }
+  drawList();
+};
+
+/* ---------- Questões de ECG ---------- */
+MODULE_INIT['ecg-questoes'] = root => {
+  const host = $('#eq-host', root), bar = $('#eq-score', root);
+  let mode = 'id', sc = { got: 0, tot: 0, streak: 0 }, txQueue = [], prova = null;
+  const name = id => ECG.R[id].name;
+  function updBar() {
+    const pct = sc.tot ? Math.round(sc.got / sc.tot * 100) : 0;
+    bar.innerHTML = `<span>Acertos: <b>${sc.got}/${sc.tot}</b> · <b>${pct}%</b></span><span>Sequência: <b>${sc.streak}</b>${prova ? ` · Prova: <b>${Math.min(prova.i + 1, prova.items.length)}/${prova.items.length}</b>` : ''}</span>`;
+  }
+  function mark(ok) { sc.tot++; if (ok) { sc.got++; sc.streak++; } else sc.streak = 0; updBar(); }
+  function nextTx() { if (!txQueue.length) txQueue = shuffle(ECG_TX); return txQueue.pop(); }
+  function idQuestion(r, cont, done) {
+    const opts = shuffle([r, ...ECG_CONF[r]]);
+    cont.insertAdjacentHTML('beforeend', `<p><b>Qual é o ritmo?</b></p><div class="optlist idq">${opts.map(o => `<button type="button" data-o="${o}">${name(o)}</button>`).join('')}</div><div class="fb1"></div>`);
+    const box = $('.idq', cont);
+    $$('[data-o]', box).forEach(b => b.addEventListener('click', () => {
+      if (box.dataset.done) return; box.dataset.done = 1; const ok = b.dataset.o === r; mark(ok);
+      $$('[data-o]', box).forEach(x => { x.disabled = true; if (x.dataset.o === r) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+      $('.fb1', cont).innerHTML = `<div class="callout ${ok ? 'ok' : 'crit'}"><b>${name(r)}.</b> ${ECG.INFO[r].key}</div>`;
+      done(ok);
+    }));
+  }
+  function txQuestion(it, cont, done) {
+    const { list, correct } = shuffledOpts(it.o, it.a);
+    cont.insertAdjacentHTML('beforeend', `<p><b>Conduta?</b></p><div class="optlist txq">${list.map((o, k) => `<button type="button" data-k="${k}">${o}</button>`).join('')}</div><div class="fb2"></div>`);
+    const box = $('.txq', cont);
+    $$('[data-k]', box).forEach(b => b.addEventListener('click', () => {
+      if (box.dataset.done) return; box.dataset.done = 1; const ok = +b.dataset.k === correct; mark(ok);
+      $$('[data-k]', box).forEach((x, k) => { x.disabled = true; if (k === correct) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
+      $('.fb2', cont).innerHTML = `<div class="callout ${ok ? 'ok' : 'crit'}"><b>${ok ? 'Correto.' : 'Resposta: ' + it.o[it.a] + '.'}</b> ${it.e}</div>`;
+      done(ok);
+    }));
+  }
+  function card(kind, payload, after) {
+    const r = kind === 'id' ? payload : payload.r;
+    host.innerHTML = `<div class="card qcard">${kind !== 'id' ? `<p style="margin-top:0">${payload.c}</p><div class="case"><div class="vitals" style="padding:0 0 8px">${vitHTML(payload.v)}</div></div>` : ''}<div class="ecgwrap">${ECG.svg(r, { dur: 6000 })}</div><div class="qbody"></div><div class="row qfoot" style="margin-top:12px"></div></div>`;
+    const body = $('.qbody', host), foot = $('.qfoot', host); ECG.attachCaliper($('.ecgwrap', host));
+    const res = [];
+    const finish = () => {
+      foot.innerHTML = `<button class="btn small" type="button" data-ann>Ver traçado com marcações</button><button class="btn primary" type="button" data-next>${prova && prova.i >= prova.items.length - 1 ? 'Ver resultado' : 'Próxima questão →'}</button>`;
+      $('[data-ann]', foot).addEventListener('click', ev => { $('.ecgwrap', host).innerHTML = ECG.svg(r, { dur: 6000, ann: true }); ev.target.remove(); });
+      if (kind === 'id') body.insertAdjacentHTML('beforeend', `<div class="callout"><b>Conduta:</b> ${ECG.INFO[r].cd}</div>`);
+      $('[data-next]', foot).addEventListener('click', () => after(res.every(Boolean)));
+    };
+    idQuestion(r, body, ok => { res.push(ok); if (kind === 'id') finish(); else txQuestion(payload, body, ok2 => { res.push(ok2); finish(); }); });
+  }
+  function run() {
+    if (mode === 'id') { const r = ECG_ID_POOL[Math.floor(Math.random() * ECG_ID_POOL.length)]; card('id', r, run); }
+    else if (mode === 'tx') card('tx', nextTx(), run);
+    else {
+      if (prova.i >= prova.items.length) return report();
+      const it = prova.items[prova.i];
+      card(it.k, it.p, ok => { if (!ok) prova.miss.push(it); prova.i++; run(); });
+    }
+    window.scrollTo({ top: root.querySelector('.eq-top').offsetTop - 10 });
+  }
+  function report() {
+    const pct = sc.tot ? Math.round(sc.got / sc.tot * 100) : 0;
+    host.innerHTML = `<div class="card"><h3 style="margin-top:0">Resultado da prova</h3><p class="big">${pct}% de acertos (${sc.got}/${sc.tot} respostas)</p><p>${pct >= 85 ? 'Nível de emergencista: pode ir para a OSCE.' : pct >= 70 ? 'Bom. Revise os traçados abaixo.' : 'Volte ao Laboratório de ECG e refaça.'}</p>
+      ${prova.miss.length ? `<h4>Questões com erro</h4><ul>${prova.miss.map(m => `<li><b>${name(m.k === 'id' ? m.p : m.p.r)}</b>${m.k === 'id' ? '' : ' — ' + m.p.c + ' → ' + m.p.o[m.p.a]}</li>`).join('')}</ul>` : '<p>Nenhum erro.</p>'}
+      <button class="btn primary" type="button" data-again>Nova prova</button></div>`;
+    $('[data-again]', host).addEventListener('click', () => setMode('prova'));
+  }
+  function setMode(m) {
+    mode = m; sc = { got: 0, tot: 0, streak: 0 }; prova = null;
+    if (m === 'prova') {
+      const ids = shuffle(ECG_ID_POOL).slice(0, 8).map(p => ({ k: 'id', p }));
+      const tx = shuffle(ECG_TX).slice(0, 12).map(p => ({ k: 'tx', p }));
+      prova = { items: shuffle([...ids, ...tx]), i: 0, miss: [] };
+    }
+    $$('#eq-modes button', root).forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+    updBar(); run();
+  }
+  $('#eq-modes', root).addEventListener('click', e => { const b = e.target.closest('[data-m]'); b && setMode(b.dataset.m); });
+  setMode('id');
+};
 
 </script>
 </body>
