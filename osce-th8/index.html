@@ -316,6 +316,21 @@ details.reveal>div{padding:2px 14px 12px}
 .openans{width:100%;font:inherit;font-size:.96rem;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);resize:vertical;margin-top:4px}
 .openans:focus{outline:2px solid var(--info);outline-offset:1px}
 .selfgrade button[aria-pressed="true"]{background:var(--info);border-color:var(--info);color:#fff}
+/* Anotações da professora */
+.rp{border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--surface);margin:10px 0}
+.rp p{margin:.4em 0;line-height:1.45}
+.rp .who{font-family:var(--font-display);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;display:inline-block;min-width:84px;margin-right:6px}
+.rp .pr .who{color:var(--crit)}
+.rp .al .who{color:var(--info)}
+.rp .nar{font-size:.88rem;color:var(--ink-soft);font-style:italic}
+.board{border:2px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--surface);margin:10px 0;position:relative}
+.board::before{content:"quadro";position:absolute;top:-10px;left:12px;background:var(--surface);padding:0 6px;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft)}
+.board .b{color:var(--info)} .board .r{color:var(--crit)}
+.board ul{margin:.3em 0 .3em 1.1em;padding:0}
+.pgs{font-size:.78rem;color:var(--ink-soft);margin:4px 0 0}
+.drw{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin:8px 0}
+.drw figure{margin:0;text-align:center;font-size:.8rem;max-width:130px}
+.drw svg{display:block;margin:0 auto 4px}
 
 </style>
 </head>
@@ -348,6 +363,7 @@ details.reveal>div{padding:2px 14px 12px}
     <a class="nav" href="#afogamento"><span class="dot"></span>Afogamento</a>
     <a class="nav" href="#dispneia"><span class="dot"></span>Dispneia e pneumotórax</a>
     <div class="navgroup">Treino</div>
+    <a class="nav" href="#anotacoes"><span class="dot"></span>Anotações da professora</a>
     <a class="nav" href="#casos"><span class="dot"></span>Casos evolutivos</a>
     <a class="nav" href="#ecg-questoes"><span class="dot"></span>Questões de ECG</a>
     <a class="nav" href="#procedimentos"><span class="dot"></span>Procedimentos comuns</a>
@@ -365,6 +381,7 @@ details.reveal>div{padding:2px 14px 12px}
 
   <h2>Estações</h2>
   <div class="home-grid">
+    <a href="#anotacoes"><b>Anotações da professora</b><span>As 39 fotos do quadro interpretadas por matéria: dramatização do caso Judite (AVC), trauma da UPA Leste, MOVE-EG, choque, sepse, CAD, convulsão, PCR e ofídicos.</span></a>
     <a href="#casos"><b>Casos evolutivos · 23 casos</b><span>Casos que pioram enquanto você conduz, ligando estações: picada → anafilaxia → via aérea cirúrgica; IAM → BAVT; CAD → TV polimórfica.</span></a>
     <a href="#ecg-questoes"><b>Questões de ECG</b><span>Identificação contínua, ECG + tratamento com contexto clínico e prova mista de 20 questões com placar ao vivo.</span></a>
     <a href="#ecg"><b>Laboratório de ECG</b><span>20 ritmos gerados em papel milimetrado, monitor animado, compasso, leitura guiada e quiz.</span></a>
@@ -2608,6 +2625,584 @@ details.reveal>div{padding:2px 14px 12px}
   <div class="stickybar" id="eq-score"></div>
   <div id="eq-host"></div>
   <p class="small">Dica: o compasso funciona nos traçados (clique em dois pontos para medir). Depois de responder, abra o traçado com marcações para conferir P, PR, QRS e RR.</p>
+</section>
+
+<section class="module" id="anotacoes">
+  <div class="mhead">
+    <div class="eyebrow">Sala de prática · Quadro da professora · 39 fotos</div>
+    <h1>Anotações da professora</h1>
+    <p class="lede">As fotos do quadro interpretadas e reorganizadas por matéria. Em cada aba: como a aula foi conduzida (a professora fazendo o paciente no boneco e a turma verbalizando a conduta), o que ficou escrito no quadro e uma aulinha explicando cada anotação. Onde o quadro diverge da diretriz mais recente há um aviso <span class="chip upd">Atualização</span> — na prova, fale o que ela ensinou e, se couber, cite a atualização.</p>
+    <div class="chips"><span class="chip">Prova OSCE: 03/12/2026 (quinta), 07:00–12:30, turmas A e C</span><span class="chip">Fotos citadas como "p." = página do PDF</span></div>
+  </div>
+  <div class="tabs">
+    <button data-tab="ap-t0">Mapa</button>
+    <button data-tab="ap-t1">Sala de emergência</button>
+    <button data-tab="ap-t2">AVC (caso Judith)</button>
+    <button data-tab="ap-t3">TCE e HIC</button>
+    <button data-tab="ap-t4">Trauma (UPA Leste)</button>
+    <button data-tab="ap-t5">Choque e volume</button>
+    <button data-tab="ap-t6">Sepse</button>
+    <button data-tab="ap-t7">CAD</button>
+    <button data-tab="ap-t8">Crise convulsiva</button>
+    <button data-tab="ap-t9">Taqui e PCR</button>
+    <button data-tab="ap-t10">Ofídicos e IOT</button>
+  </div>
+
+  <!-- ===================== MAPA ===================== -->
+  <div class="tabpanel" id="ap-t0">
+    <div class="grid2">
+      <div class="card"><h3 style="margin-top:0">Como a aula funcionou</h3>
+        <p>A professora assumia o papel do paciente (ou do acompanhante) usando o boneco: <i>"Judite, 80 anos, doutor…"</i>. A cada fala, a turma tinha que verbalizar a conduta em voz alta, na ordem certa. Ela só liberava os dados (sinais vitais, exame físico, exames) quando alguém pedia. Quem não pedia, não recebia — exatamente como no OSCE.</p>
+        <p>A sequência que ela cobrou em todos os casos clínicos foi o <b>MOVE-EG</b>; nos casos de trauma, <b>segurança da cena + xABCDE</b> do ATLS 11. Depois vinham os escores (Glasgow, Cincinnati, NIHSS, ASPECTS, qSOFA/NEWS) e a conduta específica.</p>
+        <div class="callout ok"><b>Regra de ouro da sala:</b> pediu exame, diga para quê. Deu remédio, diga dose, diluição, via e tempo. Mudou o paciente, reavalie em voz alta.</div>
+      </div>
+      <div class="card"><h3 style="margin-top:0">Fotos por matéria</h3>
+        <div class="tbl"><table>
+          <tr><th>Matéria</th><th>Páginas do PDF</th></tr>
+          <tr><td>Sala de emergência (MOVE-EG, O2, Glasgow, RASS, respiração)</td><td>2, 4, 6, 7, 16, 17, 18, 21, 29</td></tr>
+          <tr><td>AVC (caso Judith, caso João)</td><td>3, 5, 13, 16–20, 25, 30, 34, 35, 37, 38</td></tr>
+          <tr><td>TCE e hipertensão intracraniana</td><td>1, 3, 8, 18, 22, 23, 36, 37, 39</td></tr>
+          <tr><td>Trauma ATLS 11 (caso UPA Leste)</td><td>6, 21, 26, 29, 31, 33, 39</td></tr>
+          <tr><td>Choque hemorrágico e ressuscitação volêmica</td><td>2, 6, 9, 15, 28, 29, 31, 33, 35</td></tr>
+          <tr><td>Sepse</td><td>11, 28</td></tr>
+          <tr><td>Cetoacidose diabética</td><td>9, 14, 28</td></tr>
+          <tr><td>Crise convulsiva e estado de mal</td><td>8, 10</td></tr>
+          <tr><td>Taquiarritmias e PCR</td><td>12, 24, 25</td></tr>
+          <tr><td>Acidentes ofídicos e IOT</td><td>27</td></tr>
+          <tr><td>Cronograma de provas</td><td>32</td></tr>
+        </table></div>
+        <p class="pgs">Várias fotos são o mesmo quadro visto de longe e de perto; foram unificadas na matéria correspondente.</p>
+      </div>
+    </div>
+    <div class="callout warn"><b>Atenção à sigla "ECG":</b> no quadro ela usa "ECG" para duas coisas. Dentro do MOVE-EG é o <b>eletrocardiograma</b>. Quando vem com "RO / RV / RM" (ex.: "ECG: RO 4/4, RV 2/5, RM 6/6") é a <b>Escala de Coma de Glasgow</b> (resposta ocular, verbal e motora). Na prova, fale o nome por extenso para não haver dúvida.</div>
+  </div>
+
+  <!-- ===================== SALA DE EMERGÊNCIA ===================== -->
+  <div class="tabpanel" id="ap-t1">
+    <div class="grid2">
+      <div>
+        <div class="board">
+          <b>MOVE-EG</b>
+          <ul>
+            <li><b>M</b> — monitorizar (cardioscópio, oxímetro, PA não invasiva)</li>
+            <li><b>O</b> — oxigênio (se SatO2 abaixo do alvo)</li>
+            <li><b>V</b> — veia: <span class="b">2 acessos curtos e calibrosos</span></li>
+            <li><b>E</b> — exame físico + exames complementares</li>
+            <li><b>E</b> — ECG (eletrocardiograma)</li>
+            <li><b>G</b> — glicemia capilar (GC)</li>
+          </ul>
+          <span class="r">Alvo de SatO2: SCA/IAM 90–92% · AVC 92–94%</span>
+        </div>
+        <p class="pgs">p. 6, 16, 17, 18, 21, 29</p>
+        <h3>Aulinha</h3>
+        <p><b>Por que essa ordem?</b> Os quatro primeiros itens são feitos em paralelo pela equipe enquanto você conversa com o paciente. Monitorizar primeiro mostra a ameaça imediata (arritmia, hipoxemia, hipotensão). O oxigênio é dado pela saturação, não por reflexo: hiperóxia piora desfecho em IAM e AVC, por isso ela colocou alvos.</p>
+        <p><b>"Curtos e calibrosos"</b>: pela lei de Poiseuille o fluxo cai com o comprimento e sobe com a 4ª potência do raio. Um jelco 14–16G curto infunde mais rápido que um cateter central longo. É o acesso do paciente grave.</p>
+        <p><b>Glicemia capilar sempre</b>: hipoglicemia imita AVC, rebaixamento, convulsão e agitação. No caso do João a GC foi 207 mg/dL; no da Judite pediram GC antes de qualquer escore. Em CAD (GC 370) ela abriu o raciocínio a partir da glicemia.</p>
+        <p><b>Exame físico que ela "respondeu"</b>: AR (aparelho respiratório) MVF sem RA; ACV BNF taquicárdico sem sopros; AD sem alterações; pupilas isocóricas; <b>tempo de enchimento capilar</b> (ela escreveu "pé 4 s" / "pc 3 s"). TEC &gt;3 s = má perfusão periférica.</p>
+      </div>
+      <div>
+        <div class="board">
+          <b>Tabela de O2 do quadro</b>
+          <div class="tbl"><table>
+            <tr><th>Dispositivo</th><th>L/min</th><th>FiO2</th></tr>
+            <tr><td>Ar ambiente</td><td>—</td><td>21%</td></tr>
+            <tr><td>Cateter nasal (CN)</td><td>5–6</td><td>50–60%</td></tr>
+            <tr><td>Máscara com reservatório</td><td>7–8 → 12–15</td><td>70–80% (até ~100%)</td></tr>
+            <tr><td>Ambu</td><td>15–20</td><td>100%</td></tr>
+          </table></div>
+        </div>
+        <p class="pgs">p. 2, 7, 18, 21, 29</p>
+        <div class="updbox"><span class="tag">Atualização</span>Na literatura o cateter nasal fica em <b>1–6 L/min com FiO2 de ~24–44%</b> (cerca de +4% por litro); acima de 6 L/min resseca a mucosa e não aumenta a FiO2 de forma útil. A máscara com reservatório (10–15 L/min, bolsa cheia) chega a ~60–90%. O Ambu com reservatório e O2 a 15 L/min fica próximo de 100%. Se ela perguntar, responda com a tabela dela; se houver espaço, comente o valor da literatura. Alvos: AHA 2025 dá O2 na SCA se SpO2 &lt;90%; AHA/ASA trata AVC se SpO2 &lt;94%.</div>
+        <div class="board">
+          <b>Escala de Coma de Glasgow ("ECG" no quadro)</b>
+          <ul><li>RO /4 · RV /5 · RM /6 → total 3–15 → <span class="r">define gravidade e prognóstico</span></li>
+          <li>Judite: RO 4, RV 2, RM 6 = 12/15 (em outra versão RM 5 = 11/15)</li>
+          <li>Trauma UPA Leste: RO 2, RV 2, RM 5 = 9/15</li>
+          <li>Glasgow ≤8 → IOT</li></ul>
+        </div>
+        <div class="updbox"><span class="tag">Atualização</span>Desde 2018 existe a <b>ECG-P</b>: subtraia a reatividade pupilar (0 = ambas reagem; 1 = uma não reage; 2 = nenhuma reage). Escala de 1 a 15. Vale citar no TCE.</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3 style="margin-top:0">RASS (p. 1, 4)</h3>
+        <div class="tbl"><table>
+          <tr><th>Pontos</th><th>Estado</th></tr>
+          <tr><td>+4</td><td>Combativo</td></tr><tr><td>+3</td><td>Muito agitado</td></tr><tr><td>+2</td><td>Agitado</td></tr><tr><td>+1</td><td>Inquieto</td></tr>
+          <tr><td>0</td><td>Alerta e calmo</td></tr>
+          <tr><td>−1</td><td>Sonolento</td></tr><tr><td>−2</td><td>Sedação leve</td></tr><tr><td>−3</td><td>Sedação moderada</td></tr><tr><td>−4</td><td>Sedação profunda</td></tr><tr><td>−5</td><td>Não desperta (coma)</td></tr>
+        </table></div>
+        <p>Ela usou o RASS para dizer até onde sedar: no estado de mal super-refratário, midazolam contínuo até <b>RASS −5</b>; no paciente intubado comum o alvo costuma ser 0 a −2.</p>
+      </div>
+      <div class="card"><h3 style="margin-top:0">Padrões respiratórios (p. 8, 29)</h3>
+        <div class="tbl"><table>
+          <tr><th>Padrão</th><th>Como é</th><th>Pense em</th></tr>
+          <tr><td>Kussmaul</td><td>Profunda e rápida, regular</td><td>Acidose metabólica — <b>CAD</b></td></tr>
+          <tr><td>Cheyne-Stokes</td><td>Crescendo-decrescendo com apneias</td><td>Lesão do SNC, AVC, TCE, IC grave</td></tr>
+          <tr><td>Biot</td><td>Irregular, com apneias sem padrão</td><td>Lesão de tronco, HIC</td></tr>
+          <tr><td>Gasping</td><td>Respirações agônicas</td><td><b>Pré-PCR / PCR</b> — não é respiração efetiva</td></tr>
+        </table></div>
+        <div class="callout crit"><b>Gasping = PCR.</b> Paciente que não responde e só "puxa o ar": inicie compressões.</div>
+      </div>
+    </div>
+    <div class="card"><h3 style="margin-top:0">Checklist do que verbalizar ao receber qualquer paciente grave</h3>
+      <ul class="checklist" data-key="anot-move">
+        <li data-w="1">Apresenta-se, higieniza as mãos, EPI, confirma identificação</li>
+        <li data-w="2">"Vou monitorizar: cardioscópio, oxímetro e PA não invasiva"</li>
+        <li data-w="2">"Oxigênio se SatO2 abaixo do alvo" — diz o dispositivo e o fluxo</li>
+        <li data-w="2">"Dois acessos venosos periféricos curtos e calibrosos" e já colhe exames</li>
+        <li data-w="2">Exame físico dirigido (AR, ACV, AD, pupilas, TEC, déficit focal)</li>
+        <li data-w="2">Pede ECG de 12 derivações</li>
+        <li data-w="2">Pede glicemia capilar</li>
+        <li data-w="2">Calcula o Glasgow por componente (O, V, M)</li>
+        <li data-w="2">Lista os exames complementares e diz o motivo de cada um</li>
+        <li data-w="1">Reavalia após cada intervenção</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== AVC ===================== -->
+  <div class="tabpanel" id="ap-t2">
+    <h3 style="margin-top:0">Como foi a dramatização</h3>
+    <div class="rp">
+      <p class="nar">Reconstrução a partir do quadro: as falas são ilustrativas, os números são os que ela escreveu.</p>
+      <p class="pr"><span class="who">Professora</span>"Judite, 80 anos. A filha trouxe porque ela acordou com a boca torta, não consegue falar direito e o braço direito não obedece."</p>
+      <p class="al"><span class="who">Turma</span>"Monitorizar, oxigênio se precisar, dois acessos calibrosos, exame físico, exames, ECG e glicemia capilar."</p>
+      <p class="pr"><span class="who">Professora</span>"PA 210/120 (na outra turma 242/148), FC 112–148 irregular, FR 16, Sat 90–91%, TEC 4 s. Pupilas isocóricas. Abre os olhos espontaneamente, fala palavras inapropriadas, obedece comandos."</p>
+      <p class="al"><span class="who">Turma</span>"O2 para Sat 92–94%. Glasgow 12 (O4 V2 M6). Cincinnati 3/3: desvio de rima, alteração de fala, déficit motor — é AVC até prova em contrário. TC de crânio sem contraste em até 10 minutos e acionar o protocolo."</p>
+      <p class="pr"><span class="who">Professora</span>"TC sem sangramento. NIHSS 8. Última vez vista bem há 2 horas. E o ECG?"</p>
+      <p class="al"><span class="who">Turma</span>"FA: sem onda P, QRS estreito, RR irregular. Causa provável cardioembólica. Está na janela de 4,5 h, NIHSS entre 5 e 22, ASPECTS alto: trombólise. Antes, baixar a PA para menos de 185/110 com vasodilatador titulável em bomba."</p>
+      <p class="pr"><span class="who">Professora</span>"Durante a infusão o NIHSS sobe, ela vomita. PA 240/120, FC 32, respiração irregular, pupila assimétrica."</p>
+      <p class="al"><span class="who">Turma</span>"Suspender o trombolítico. Tríade de Cushing: hipertensão intracraniana, provável transformação hemorrágica. Rebaixamento: IOT com capnografia, TC de crânio urgente, medidas para HIC e neurocirurgia."</p>
+    </div>
+    <p class="pgs">p. 3, 5, 13, 16–20, 25, 30, 34, 35, 37, 38. Houve também o caso "João, 81 anos" com a mesma sequência (GC 207 mg/dL).</p>
+
+    <div class="grid2">
+      <div>
+        <div class="board">
+          <b>Cincinnati</b> (pré-hospitalar / triagem)
+          <ul><li>≠ rima (desvio de comissura labial)</li><li>≠ fala</li><li>≠ motor (queda do braço)</li></ul>
+          <span class="r">3/3 = 90% de chance de AVC</span> → serviço de referência → <span class="r">TC de crânio em no máximo 10 min</span>
+        </div>
+        <div class="board">
+          <b>AVC isquêmico × hemorrágico</b>
+          <div class="tbl"><table>
+            <tr><th></th><th>Isquêmico (I)</th><th>Hemorrágico (H)</th></tr>
+            <tr><td>Frequência</td><td>~80%</td><td>~20%</td></tr>
+            <tr><td>Mortalidade</td><td>~20%</td><td>~80% (muito maior)</td></tr>
+            <tr><td>PAS tolerada</td><td>até 180–220</td><td>140–160</td></tr>
+            <tr><td>TC na chegada</td><td>Normal nas primeiras 24–48 h</td><td>Sangue já aparece</td></tr>
+          </table></div>
+        </div>
+        <h3>Aulinha · por que TC primeiro</h3>
+        <p>A TC sem contraste não serve para "ver o infarto" — nas primeiras horas ela costuma ser normal. Ela serve para <b>excluir sangue</b>, que é a contraindicação que muda tudo. Por isso ela insistiu em 10 minutos: cada minuto de oclusão custa ~1,9 milhão de neurônios.</p>
+        <p><b>ASPECTS (0–10)</b> mede a extensão da isquemia precoce no território da artéria cerebral média: começa em 10 e perde 1 ponto por região acometida. ASPECTS baixo (ela escreveu "&lt;7!!!") = isquemia extensa = mais risco de sangrar com trombólise e menos tecido a salvar. Calcule na aba <a href="#avc">AVC</a>.</p>
+        <p><b>Hemorrágico</b>: HIP (intraparenquimatosa) no idoso hipertenso; HSA espontânea na mulher jovem por <b>aneurisma</b> (diferente de MAV), com risco de vasoespasmo dias depois → angioTC e depois arteriografia.</p>
+      </div>
+      <div>
+        <div class="board">
+          <b>Trombólise</b>
+          <ul>
+            <li>Janela <span class="r">&lt;4,5 h</span></li>
+            <li>Alteplase <b>0,9 mg/kg</b>, dose máx. <b>90 mg</b>, em 1 h</li>
+            <li>PA antes de trombolisar: <span class="r">PAS &lt;185 e PAD &lt;110</span></li>
+            <li>ASPECTS + NIHSS:
+              <ul><li>NIHSS &lt;5 → não tromboliza (<i>exceto se déficit significativo</i>)</li>
+              <li>NIHSS 5–22 → tromboliza</li>
+              <li>NIHSS &gt;22 → não tromboliza (risco de transformação hemorrágica) → <b>hemodinâmica (trombectomia) até 24 h</b></li></ul></li>
+            <li>Reavaliar NIHSS a cada 10–15 min: ↓ melhora · = não fez diferença · <span class="r">↑ transformação hemorrágica?</span> → suspende</li>
+            <li>CI absolutas × relativas (ela citou idade: ≥80 e ≤16 anos)</li>
+          </ul>
+        </div>
+        <div class="board">
+          <b>PA alta antes da trombólise: vasodilatador titulável em BIC</b>
+          <ul><li>Nitroglicerina = vasodilatador <b>venoso</b> ×</li>
+          <li><b>Nitroprussiato EV em BIC</b> — os "4 P": nitro<b>P</b>russiato, ni<b>P</b>ride (nome comercial), <b>P</b>otente (vasodilatador arterial e venoso), <b>P</b>IA (exige pressão intra-arterial)</li></ul>
+        </div>
+        <div class="updbox"><span class="tag">Atualização</span><b>AHA/ASA 2026</b>: tenecteplase 0,25 mg/kg em bolus único (máx. 25 mg) é alternativa equivalente ao alteplase. NIHSS &lt;5 <b>não incapacitante</b> → dupla antiagregação em vez de trombólise; se incapacitante (afasia, hemianopsia, fraqueza que impede andar), tromboliza — é o "exceto se déficit significativo" dela. <b>Não há limite superior de NIHSS</b> nem idade máxima (&gt;80 anos não é contraindicação); NIHSS alto com oclusão de grande vaso vai para trombectomia, com ou sem trombolítico antes. Para baixar PA, a AHA prefere labetalol, nicardipino ou clevidipino; nitroprussiato fica para PA refratária — no Brasil, sem esses fármacos EV, o nitroprussiato em BIC é a prática usual. Após trombólise: PA &lt;180/105 por 24 h.</div>
+        <div class="board">
+          <b>Causa da Judite: cardioembólica (FA)</b> — três níveis de "remédio contra trombo":
+          <ul>
+            <li><b>Antiagregação plaquetária</b> → atua na hemostasia primária (plaquetas + fator de von Willebrand)</li>
+            <li><b>Anticoagulação</b> → cascata da coagulação (via intrínseca = TTPa; extrínseca = RNI, que também reflete função hepática)</li>
+            <li><b>Trombólise</b> → desfaz o trombo já formado: <span class="r">IAM com supra, AVCi, TEP maciço</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3 style="margin-top:0">Exames que ela listou no AVC</h3>
+        <p>Hemograma (plaquetas &gt;100 mil para trombolisar), gasometria arterial, Ca/Mg/K/Na, ureia/creatinina, <b>RNI, TTPa e fibrinogênio</b> (coagulação antes do trombolítico; fibrinogênio cai se sangrar). PCR foi riscado do quadro: não muda a conduta aguda. <b>Só a glicemia é obrigatória antes da trombólise</b>; o resto não pode atrasar o trombolítico, exceto se houver suspeita de coagulopatia ou uso de anticoagulante.</p>
+      </div>
+      <div class="card"><h3 style="margin-top:0">Checklist · AVC no estilo da sala</h3>
+        <ul class="checklist" data-key="anot-avc">
+          <li data-w="2">MOVE-EG com glicemia capilar antes de tudo</li>
+          <li data-w="2">O2 apenas se Sat abaixo de 92–94%</li>
+          <li data-w="2">Cincinnati e Glasgow por componente</li>
+          <li data-w="2">Pergunta o horário em que foi visto bem pela última vez</li>
+          <li data-w="3">TC de crânio sem contraste em até 10 min</li>
+          <li data-w="2">NIHSS + ASPECTS</li>
+          <li data-w="3">Indica trombólise com dose correta e PA &lt;185/110</li>
+          <li data-w="2">Reavalia NIHSS a cada 10–15 min e reconhece piora</li>
+          <li data-w="2">Reconhece Cushing → suspende trombolítico, IOT com capnografia, TC</li>
+          <li data-w="1">Investiga causa (FA no ECG → cardioembólico)</li>
+        </ul>
+      </div>
+    </div>
+    <details class="reveal"><summary>Pergunta da professora: a TC veio normal. Ela não teve AVC?</summary><div>Teve. No isquêmico a TC costuma ser normal nas primeiras 24–48 h; a TC normal é justamente o que libera a trombólise (exclui sangue). A RM em difusão mostraria a lesão precocemente.</div></details>
+    <details class="reveal"><summary>Pergunta da professora: por que tolerar PA de até 220 no isquêmico que não vai trombolisar?</summary><div>A área de penumbra perdeu a autorregulação e depende da pressão para ser perfundida. Baixar a PA "normaliza o número" e aumenta o infarto. Só se trata acima de 220/120 (ou se houver outra emergência, como dissecção de aorta ou edema agudo de pulmão).</div></details>
+  </div>
+
+  <!-- ===================== TCE / HIC ===================== -->
+  <div class="tabpanel" id="ap-t3">
+    <div class="grid2">
+      <div>
+        <div class="board"><b>Tipos de lesão no TCE (desenhos do quadro)</b>
+          <div class="drw">
+            <figure><svg width="90" height="90" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26,18 A40,40 0 0,0 26,82 Q48,50 26,18Z" fill="var(--crit)" opacity=".75"/></svg><b>HEDA</b><br>arterial, biconvexo (lente)</figure>
+            <figure><svg width="90" height="90" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32,13 A40,40 0 0,0 32,87 Q14,50 32,13Z" fill="var(--crit)" opacity=".75"/></svg><b>HSDA</b><br>venoso, crescente</figure>
+            <figure><svg width="90" height="90" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="2"/><path d="M30,70 q6,-8 12,0 M44,74 q6,-10 12,0 M58,70 q6,-8 12,0 M38,40 q4,-6 8,0 M54,40 q4,-6 8,0" fill="none" stroke="var(--crit)" stroke-width="3"/></svg><b>HSA traumática</b><br>sangue nos sulcos</figure>
+            <figure><svg width="90" height="90" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="40" cy="36" r="8" fill="var(--crit)" opacity=".8"/><circle cx="47" cy="40" r="5" fill="var(--crit)" opacity=".8"/></svg><b>Contusão</b> (HIP)<br>≠ concussão</figure>
+            <figure><svg width="90" height="90" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="2"/><g fill="var(--crit)"><circle cx="48" cy="48" r="2"/><circle cx="54" cy="45" r="2"/><circle cx="51" cy="54" r="2"/><circle cx="44" cy="55" r="1.6"/></g></svg><b>LAD</b><br>lesão axonal difusa</figure>
+          </div>
+        </div>
+        <p class="pgs">p. 18, 22, 36</p>
+        <h3>Aulinha</h3>
+        <p><b>HEDA</b>: geralmente fratura do temporal lesando a artéria meníngea média. Sangue arterial descola a dura, mas para nas suturas → forma de lente biconvexa. Clássico: intervalo lúcido e piora rápida.</p>
+        <p><b>HSDA</b>: ruptura de veias-ponte (idoso, etilista, anticoagulado). Espalha-se sob a dura e cruza suturas → crescente. Pior prognóstico porque costuma vir com lesão do parênquima.</p>
+        <p><b>Contusão ≠ concussão</b>: contusão é lesão estrutural visível na TC (sangue no parênquima). Concussão é disfunção transitória com TC normal — o círculo com "?" que ela desenhou. <b>LAD</b>: cisalhamento por aceleração/desaceleração; paciente em coma com TC quase normal (petéquias na substância branca/corpo caloso).</p>
+        <div class="board"><b>Quando operar</b> (p. 1, 39)
+          <ul><li>Desvio da linha média (DLM) significativo: <span class="r">&gt;5 mm</span></li>
+          <li>Espessura do hematoma: ~<span class="r">10 mm</span> (abaixo, conservador com vigilância; acima, drenar)</li>
+          <li>Cirurgias: <b>craniotomia</b> ou <b>trepanação</b> (trepanodrenagem) para drenar; <b>craniectomia descompressiva</b> para HIC refratária</li>
+          <li>Monitores: <b>PIC intraparenquimatosa</b> (só mede) e <b>DVE</b> — derivação ventricular externa, mede a PIC e drena líquor. DVE ≠ DVP (a DVP é definitiva, para o peritônio)</li></ul>
+        </div>
+      </div>
+      <div>
+        <div class="board"><b>Hipertensão intracraniana (HIC)</b>
+          <ul>
+            <li>HIC = <span class="r">PIC &gt;22 mmHg por &gt;5 min</span></li>
+            <li><b>PPC = PAM − PIC</b>; PAM = (PAS + 2·PAD)/3; alvo PPC <span class="r">60–70 mmHg</span></li>
+            <li>PPC &lt;45–60 → isquemia · PPC &gt;90 → hiperemia</li>
+            <li>Tríade de <b>Cushing</b>: ↑PA, ↓FC, respiração irregular → <span class="r">IOT</span></li>
+            <li>Na alvo 135–145 · Osm = 2·Na + glicose/18 + ureia/6</li>
+          </ul>
+        </div>
+        <div class="board"><b>Ajustando a PPC (exemplo do quadro)</b>
+          <ul><li><b>PPC 45 = PAM 65 − PIC 20</b>. A PIC está aceitável (≤22), o problema é a PAM baixa → isquemia → <b>subir a PAM com noradrenalina</b> (para ~80–90, PPC 60–70).</li>
+          <li><b>PPC 90 = PAM 100 − PIC 10</b>. PIC ótima, PAM alta → hiperemia (mais edema) → <b>baixar a PAM com vasodilatador</b> (nitroprussiato) até PPC 60–70.</li></ul>
+          <span class="b">Raciocínio: se a PIC está "OK", corrija a PPC mexendo na PAM.</span>
+        </div>
+        <div class="board"><b>Medidas para HIC</b> (p. 3, 8, 23, 39)
+          <ol class="steps">
+            <li><b>Posturais</b>: elevar a cabeceira (30°), cabeça alinhada na linha média (não comprimir jugulares).</li>
+            <li><b>Medicamentosas</b>: osmoterapia com <b>manitol</b> ou <b>NaCl 10–20%</b> (hipertônica); analgesia, sedação e, se preciso, curare.</li>
+            <li><b>"Baixar CO2"</b>: hiperventilação breve (PaCO2 30–35) como ponte.</li>
+            <li><b>Craniectomia descompressiva</b> se refratária.</li>
+          </ol>
+        </div>
+        <div class="board"><b>Pupilas</b> (p. 22, 25)
+          <div class="drw">
+            <figure><svg width="70" height="34" viewBox="0 0 70 34"><circle cx="17" cy="17" r="14" fill="none" stroke="currentColor"/><circle cx="17" cy="17" r="4"/><circle cx="53" cy="17" r="14" fill="none" stroke="currentColor"/><circle cx="53" cy="17" r="4"/></svg>isocóricas</figure>
+            <figure><svg width="70" height="34" viewBox="0 0 70 34"><circle cx="17" cy="17" r="14" fill="none" stroke="currentColor"/><circle cx="17" cy="17" r="4"/><circle cx="53" cy="17" r="14" fill="none" stroke="currentColor"/><circle cx="53" cy="17" r="10"/></svg>anisocoria</figure>
+            <figure><svg width="70" height="34" viewBox="0 0 70 34"><circle cx="17" cy="17" r="14" fill="none" stroke="currentColor"/><circle cx="17" cy="17" r="10"/><circle cx="53" cy="17" r="14" fill="none" stroke="currentColor"/><circle cx="53" cy="17" r="10"/></svg>midríase bilateral</figure>
+          </div>
+          A progressão mostra herniação. Ela desenhou que o <b>manitol</b> pode reverter a anisocoria (volta às pupilas iguais) — ganha tempo até a cirurgia.
+        </div>
+        <div class="callout"><b>SF 0,9% = Na 154 mEq/L</b> (e Cl 154): é a solução preferida no TCE porque é levemente hipertônica em relação ao plasma; Ringer lactato (Na 130) é hipotônico e pode piorar o edema. Para osmoterapia sobe-se para NaCl 10% ou 20%. Profilaxia de crise no TCE grave (Glasgow &lt;8): fenitoína 100 mg 8/8 h por 5–7 dias.</div>
+      </div>
+    </div>
+    <details class="reveal"><summary>Pergunta da professora: qual a diferença entre DVE e DVP?</summary><div>DVE (derivação ventricular externa) é temporária, sai para uma bolsa fora do corpo, mede PIC e drena líquor na fase aguda. DVP (ventrículo-peritoneal) é definitiva, implantada sob a pele, para hidrocefalia crônica.</div></details>
+  </div>
+
+  <!-- ===================== TRAUMA ===================== -->
+  <div class="tabpanel" id="ap-t4">
+    <h3 style="margin-top:0">Como foi a dramatização</h3>
+    <div class="rp">
+      <p class="pr"><span class="who">Professora</span>"UPA Leste. Chega um paciente de acidente: colisão frontal, foi ejetado para fora do carro, o outro ocupante morreu na cena."</p>
+      <p class="al"><span class="who">Turma</span>"Cinemática de alta energia: ejeção e óbito no mesmo veículo. Segurança da cena, EPI e avaliação primária do ATLS 11: xABCDE."</p>
+      <p class="pr"><span class="who">Professora</span>"Sangramento ativo em membro. Fala pouco. FR alta, murmúrio abolido à direita, hipertimpanismo. Taquicárdico, TEC 3 s. Abre os olhos à dor, sons incompreensíveis, retirada ao estímulo."</p>
+      <p class="al"><span class="who">Turma</span>"x: compressão direta e torniquete, ácido tranexâmico. A: via aérea pérvia, colar cervical e mobilização em bloco. B: pneumotórax hipertensivo — descompressão no 5º espaço intercostal, linha axilar média, depois drenagem. C: dois acessos curtos e calibrosos, 500 mL de cristaloide, sangue cedo. D: Glasgow 9, pupilas. E: expor, fratura de membro, manta térmica."</p>
+    </div>
+    <p class="pgs">p. 21, 26, 29, 31, 33, 39</p>
+    <div class="grid2">
+      <div>
+        <div class="board"><b>ATLS 11ª edição</b>
+          <ol class="steps">
+            <li><b>Segurança da cena</b> (e EPI). SAMU 192: USB (suporte básico) × USA (suporte avançado, com médico).</li>
+            <li><b>x</b> — conter sangramentos exsanguinantes + <b>torniquete</b> + <b>Transamin</b> (ácido tranexâmico)</li>
+            <li><b>A</b> — VAP (via aérea pérvia) + <b>colar cervical</b> + <b>mobilização em bloco</b></li>
+            <li><b>B</b> — MV abolido em hemitórax D / hipertimpanismo / ↑FR → <span class="r">pneumotórax hipertensivo</span>: descompressão no <b>5º EIC, LAM</b></li>
+            <li><b>C</b> — BNF taquicárdico, TEC 3 s → <b>500 mL</b> e <span class="r">PAM 60–65</span> (hipotensão permissiva)</li>
+            <li><b>D</b> — Glasgow (9 neste caso; em outra versão 13) + pupilas</li>
+            <li><b>E</b> — exposição: fratura de MSD/MID; <b>manta térmica</b> contra hipotermia</li>
+          </ol>
+        </div>
+        <div class="updbox"><span class="tag">Atenção</span>Hipotensão permissiva (PAM 60–65 / PAS 80–90) é para o trauma hemorrágico <b>sem</b> TCE. Este paciente tem Glasgow 9, então tem TCE: o alvo passa a <b>PAS ≥100–110 mmHg</b> (ATLS/BTF), porque hipotensão dobra a mortalidade do TCE. Vale dizer isso na estação.</div>
+        <div class="callout"><b>IOT neste caso?</b> Glasgow 9 ainda não é o gatilho clássico (≤8), mas com tendência de queda, vômito ou incapacidade de proteger a via aérea, intube. Confirme com <b>capnografia</b> (padrão-ouro, p. 27).</div>
+      </div>
+      <div>
+        <div class="board"><b>Exames complementares do trauma</b>
+          <ul><li><b>Tipagem sanguínea</b> e prova cruzada</li>
+          <li>Gasometria arterial + <b>lactato</b>; hemograma; íons Na/K/<b>Ca iônico</b>/Mg; ureia/creatinina</li>
+          <li>Rx <b>AP no leito</b> de tórax e bacia; Rx de MSD/MID</li>
+          <li><b>POCUS/FAST</b> (líquido livre, pneumotórax, tamponamento)</li>
+          <li>TC de crânio, coluna cervical, tórax, abdome e pelve ("panscan") — só no paciente estável</li></ul>
+        </div>
+        <div class="board"><b>Lesão abdominal</b> (p. 31)
+          <ul><li><b>Penetrante</b> (arma branca/fogo, evisceração) → laparotomia</li>
+          <li><b>Contuso</b>: estável → TC · instável → FAST / LPD → positivo → laparotomia</li>
+          <li><b>Controle de danos</b>: laparotomia exploradora xifopúbica, controla sangramento (fígado, baço) e contaminação (alça intestinal), fecha temporariamente e leva à UTI para corrigir o diamante letal</li></ul>
+        </div>
+        <div class="callout"><b>Mortalidade trimodal do trauma</b> (desenho do gráfico): pico imediato (lesões incompatíveis com a vida, só prevenção salva), pico precoce em horas (hemorragia, pneumotórax, hematomas — é onde o ATLS atua: "hora de ouro") e pico tardio em dias a semanas (sepse, falência de múltiplos órgãos).</div>
+      </div>
+    </div>
+    <div class="card"><h3 style="margin-top:0">Checklist · politrauma no estilo da sala</h3>
+      <ul class="checklist" data-key="anot-trauma">
+        <li data-w="2">Segurança da cena, EPI, cinemática de alta energia reconhecida</li>
+        <li data-w="3">x: compressão/torniquete + ácido tranexâmico (até 3 h)</li>
+        <li data-w="2">A: via aérea + colar + mobilização em bloco</li>
+        <li data-w="3">B: reconhece pneumotórax hipertensivo e descomprime antes do Rx</li>
+        <li data-w="2">C: 2 acessos curtos/calibrosos, volume restrito, sangue precoce</li>
+        <li data-w="2">D: Glasgow por componente + pupilas</li>
+        <li data-w="1">E: expõe e previne hipotermia</li>
+        <li data-w="2">Pede tipagem, lactato, Rx AP no leito e FAST</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ===================== CHOQUE E VOLUME ===================== -->
+  <div class="tabpanel" id="ap-t5">
+    <div class="grid2">
+      <div>
+        <div class="board"><b>Tipos de choque</b> (p. 2, 29)
+          <ul><li><b>Hipovolêmico</b> (ex.: hemorrágico) — DC ↓, RVP ↑ (vasoconstrição compensatória)</li>
+          <li><b>Cardiogênico</b> — bomba falha</li>
+          <li><b>Obstrutivo</b> — pneumotórax hipertensivo, tamponamento, TEP</li>
+          <li><b>Distributivo</b> — RVP ↓ (vasodilatação): séptico, anafilático, neurogênico</li></ul>
+        </div>
+        <div class="board"><b>Diamante letal do trauma</b> (antes "tríade letal")
+          <div class="drw"><svg width="320" height="155" viewBox="-35 0 320 155" style="max-width:100%"><polygon points="125,18 205,75 125,132 45,75" fill="none" stroke="currentColor" stroke-width="2"/><text x="125" y="10" text-anchor="middle" font-size="12" fill="currentColor">hipotermia</text><text x="212" y="72" font-size="12" fill="currentColor">acidose</text><text x="212" y="86" font-size="12" fill="currentColor">metabólica</text><text x="125" y="149" text-anchor="middle" font-size="12" fill="var(--crit)">hipocalcemia (Ca²⁺)</text><text x="38" y="72" text-anchor="end" font-size="12" fill="currentColor">coagulo-</text><text x="38" y="86" text-anchor="end" font-size="12" fill="currentColor">patia</text></svg></div>
+          <span class="b">Cálcio entrou porque o citrato do sangue transfundido quela o cálcio. A acidose metabólica é compensada com alcalose respiratória (taquipneia).</span><br>
+          <b>+ Transamin (ácido tranexâmico)</b> se <span class="r">&lt;3 h</span> do trauma (estudo CRASH-2): 1 g EV em 10 min + 1 g em 8 h.
+        </div>
+        <div class="board"><b>Hemocomponentes</b> (p. 31)
+          <ul><li>CH ~300 mL · PFC ~200 mL · plaquetas 1 U/10 kg · crioprecipitado (fibrinogênio)</li>
+          <li>Razão antiga 2:1 foi riscada → <span class="r">4 CH : 4 PFC : 6 U plaquetas : 6 U crio</span> (1:1:1, plaquetas e crio por peso)</li>
+          <li><b>Transfusão maciça</b>: 4 CH em 1 h ou 10–12 CH em 24 h</li></ul>
+        </div>
+      </div>
+      <div>
+        <div class="board"><b>Classes do choque hemorrágico</b> (ATLS 11, p. 6, 9, 15, 33)
+          <div class="tbl"><table>
+            <tr><th></th><th>I</th><th>II</th><th>III</th><th>IV</th></tr>
+            <tr><td>Perda</td><td>&lt;750 mL (&lt;15%)</td><td>750–1500 (15–30%)</td><td>1500–2000 (30–40%)</td><td>&gt;2000 (&gt;40%)</td></tr>
+            <tr><td>FC</td><td>&lt;100</td><td>100–120</td><td>120–140</td><td>&gt;140</td></tr>
+            <tr><td>PA</td><td>normal</td><td>normal</td><td>↓</td><td>↓↓</td></tr>
+            <tr><td>FR</td><td>14–20</td><td>20–30</td><td>30–40</td><td>&gt;35</td></tr>
+            <tr><td>Diurese mL/h</td><td>&gt;30</td><td>20–30</td><td>5–15</td><td>mínima</td></tr>
+            <tr><td>SNC</td><td>pouco ansioso</td><td>ansioso</td><td>confuso</td><td>letárgico</td></tr>
+            <tr><td>Reanimação</td><td colspan="2">cristaloide</td><td>cristaloide + sangue</td><td>sangue + <b>transfusão maciça</b></td></tr>
+          </table></div>
+          <p class="pgs">Os números de FC/FR/diurese são os clássicos usados para memorizar; o ATLS 10/11 passou a usar setas e o déficit de base (0 a −2, −2 a −6, −6 a −10, &lt;−10).</p>
+        </div>
+        <div class="board"><b>Ressuscitação volêmica por cenário</b> (p. 6, 28)
+          <ul><li>CAD → <b>1000–2000 mL</b> na 1ª hora</li>
+          <li>Sepse → <b>20–30 mL/kg</b> (alvo 30 mL/kg nas primeiras 3 h)</li>
+          <li>Choque hemorrágico → <b>&lt;500 mL</b> de cristaloide (ATLS 11) e sangue cedo</li></ul>
+        </div>
+        <div class="board"><b>Cristaloides</b>
+          <div class="tbl"><table>
+            <tr><th>mEq/L</th><th>SF 0,9%</th><th>Ringer lactato</th></tr>
+            <tr><td>Na</td><td>154</td><td>130</td></tr>
+            <tr><td>Cl</td><td>154</td><td>~109</td></tr>
+            <tr><td>K</td><td>—</td><td>4</td></tr>
+            <tr><td>Ca</td><td>—</td><td>~2,7</td></tr>
+            <tr><td>Lactato</td><td>—</td><td>28</td></tr>
+          </table></div>
+          SF → preferido no <b>TCE</b>. RL → mais fisiológico (menos acidose hiperclorêmica) nos demais. Coloides não têm vantagem.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SEPSE ===================== -->
+  <div class="tabpanel" id="ap-t6">
+    <div class="grid2">
+      <div>
+        <div class="board"><b>Sepse = disfunção orgânica</b> (não é mais SIRS)
+          <ul><li><b>qSOFA</b>: FR ≥22, PAS ≤100, alteração do SNC → <span class="r">≥2/3</span> sugere disfunção orgânica</li>
+          <li><b>SOFA</b>: aumento ≥2 pontos = disfunção orgânica = sepse</li>
+          <li><span class="r">NEWS score!</span></li>
+          <li>Foco? Ela deu o caso como <b>pulmonar</b></li></ul>
+        </div>
+        <div class="updbox"><span class="tag">Atualização</span>A Surviving Sepsis Campaign recomenda <b>não usar o qSOFA isolado</b> como triagem (é pouco sensível); prefira NEWS/MEWS ou SIRS para rastrear e SOFA para definir disfunção. É exatamente por isso que ela escreveu "NEWS score!" ao lado.</div>
+        <div class="board"><b>Exames</b> (p. 11, 28)
+          <ul><li>Rx de tórax, hemograma, gasometria arterial + <b>lactato</b>, Na/Ca/K, ureia/creatinina</li>
+          <li>PCR, albumina, <b>bilirrubinas</b> total e frações (SOFA hepático), coagulação (SOFA plaquetas)</li>
+          <li><b>Cultura do sítio da infecção + 2 hemoculturas de sítios diferentes</b> — antes do antibiótico, sem atrasá-lo</li></ul>
+        </div>
+      </div>
+      <div>
+        <div class="board"><b>Conduta</b>
+          <ol class="steps">
+            <li><b>Antibiótico empírico de amplo espectro na 1ª hora</b>.</li>
+            <li>Cristaloide <b>20–30 mL/kg</b> se hipotensão ou lactato ≥4.</li>
+            <li>PAM &lt;65 apesar do volume = <b>choque séptico</b> → <b>noradrenalina</b> (pode iniciar em periférico calibroso) → depois acesso venoso central (AVC) e sonda vesical de demora (SVD) para diurese.</li>
+            <li>Dose alta de noradrenalina → <b>+ vasopressina</b> + corticoide: <b>hidrocortisona 200 mg/dia</b> (50 mg 6/6 h).</li>
+          </ol>
+        </div>
+        <div class="callout"><b>"AVC" no quadro da sepse</b> = acesso venoso central, não acidente vascular. Mais uma sigla dupla para falar por extenso.</div>
+        <details class="reveal"><summary>Pergunta da professora: por que 2 hemoculturas de sítios diferentes?</summary><div>Para diferenciar bacteremia verdadeira de contaminação de pele: o mesmo germe em dois sítios distintos é infecção; um estafilococo coagulase-negativo em só um frasco provavelmente é contaminante.</div></details>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CAD ===================== -->
+  <div class="tabpanel" id="ap-t7">
+    <h3 style="margin-top:0">Como foi a dramatização</h3>
+    <div class="rp">
+      <p class="pr"><span class="who">Professora</span>"Glicemia capilar 370 mg/dL. Respiração rápida e profunda."</p>
+      <p class="al"><span class="who">Turma</span>"Kussmaul: suspeita de CAD. Confirmar com gasometria (pH, bicarbonato), cetonemia, ânion gap e potássio. Primeiro volume, depois potássio, depois insulina."</p>
+    </div>
+    <p class="pgs">p. 9, 14, 28</p>
+    <div class="grid2">
+      <div>
+        <div class="board"><b>O triângulo da CAD</b>
+          <div class="drw"><svg width="240" height="150" viewBox="0 0 240 150"><polygon points="120,20 205,130 35,130" fill="none" stroke="currentColor" stroke-width="2"/><text x="120" y="14" text-anchor="middle" font-size="12" fill="currentColor">1º reposição volêmica</text><text x="210" y="145" text-anchor="middle" font-size="12" fill="currentColor">2º potássio</text><text x="35" y="145" text-anchor="middle" font-size="12" fill="currentColor">3º insulina</text></svg></div>
+          <ul>
+            <li><b>1º Volume</b>: 1000–2000 mL de cristaloide na 1ª hora</li>
+            <li><b>2º K+</b>:
+              <ul><li><span class="r">&lt;3,5</span> → só repõe K, insulina depois</li>
+              <li><b>3,5–5</b> → K + insulina</li>
+              <li><b>&gt;5</b> → só insulina (sem K)</li></ul></li>
+            <li><b>3º Insulina</b>: 0,1–0,15 UI/kg em bolus → <b>0,1 UI/kg/h EV</b> em bomba</li>
+            <li>GC <span class="r">&lt;200–250</span> → <b>SG 5%</b> (para evitar hipoglicemia, mantendo a insulina até fechar o ânion gap)</li>
+            <li>Transição: insulina SC e só suspende a EV <b>2 h depois</b></li>
+            <li><span class="r">Bicarbonato → só se pH &lt;6,9</span></li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Aulinha</h3>
+        <p><b>Por que volume primeiro?</b> O paciente perdeu 6–9 L por diurese osmótica. Só a hidratação já baixa a glicemia (melhora a filtração e reduz hormônios contrarreguladores).</p>
+        <p><b>Por que olhar o potássio antes da insulina?</b> O K sérico costuma vir normal ou alto (a acidose e a falta de insulina tiram K da célula), mas o K corporal total está baixo. A insulina empurra o K para dentro da célula: dar insulina com K &lt;3,5 causa hipocalemia grave, arritmia e PCR.</p>
+        <p><b>Por que manter insulina quando a glicose cai?</b> O alvo é <b>fechar a cetose</b> (ânion gap normal, pH &gt;7,3, HCO3 ≥15–18), não a glicose. Por isso se acrescenta glicose e não se desliga a insulina.</p>
+        <p><b>Transição com sobreposição</b>: a insulina EV tem meia-vida de minutos. Desligar a bomba sem ter dado insulina SC antes faz a cetoacidose voltar.</p>
+        <div class="updbox"><span class="tag">Atualização</span>Consenso <b>ADA 2024</b>: bicarbonato só com <b>pH &lt;7,0</b> (o quadro traz o corte antigo de 6,9); glicose 5–10% quando GC &lt;250 mg/dL, reduzindo a insulina para 0,05 UI/kg/h; insulina 0,1 UI/kg/h após bolus de 0,1 UI/kg ou 0,14 UI/kg/h sem bolus; insulina basal SC 1–2 h antes de desligar a bomba. Diagnóstico: glicose ≥200 (ou DM conhecido), cetonemia ≥3 mmol/L e pH &lt;7,3 ou HCO3 &lt;18. Calculadora na aba <a href="#cad">CAD</a>.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CONVULSÃO ===================== -->
+  <div class="tabpanel" id="ap-t8">
+    <div class="grid2">
+      <div>
+        <div class="board"><b>Estado de mal epiléptico</b>
+          <ul><li>Crise <span class="r">&gt;5 min</span> ou <b>≥2 crises sem recuperar a consciência</b> entre elas</li>
+          <li>Ideal: vídeo-EEG contínuo (estado de mal não convulsivo)</li>
+          <li>1ª escolha no mundo: lorazepam (pouco disponível aqui)</li></ul>
+          <ol class="steps">
+            <li><b>Benzodiazepínico</b>: <b>diazepam</b> 5 mg/mL EV, <b>10 mg = 2 mL</b> · ou <b>midazolam</b> 5 mg/mL <b>IM 10 mg = 2 mL</b> (sem acesso)</li>
+            <li><b>Repetir</b> o benzodiazepínico uma vez</li>
+            <li><b>Hidantalização</b>: <b>fenitoína 20 mg/kg</b> em 100 mL de <b>SF</b>, em 15–20 min</li>
+            <li><b>Fenobarbital 20 mg/kg</b> em 100 mL SF, 15–20 min → estado de mal <b>refratário</b> → considerar IOT</li>
+            <li><b>Midazolam contínuo</b> 0,4–2 mg/kg/h em BIC até <b>RASS −5</b> → <b>super-refratário</b> → IOT obrigatória</li>
+          </ol>
+          Profilaxia no TCE grave (Glasgow &lt;8): fenitoína 100 mg 8/8 h por 5–7 dias.
+        </div>
+        <p class="pgs">p. 8, 10</p>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Aulinha</h3>
+        <p><b>Por que 5 minutos?</b> Depois de 5 min a crise raramente para sozinha, e a partir de ~30 min há lesão neuronal. Os receptores GABA são internalizados com o tempo — o benzodiazepínico funciona cada vez menos. Trate rápido e com dose cheia.</p>
+        <p><b>Fenitoína só em SF</b>: precipita em soro glicosado. Faça com monitor: causa hipotensão, bradicardia e arritmia se infundida rápido. Extravasamento causa a "síndrome da luva roxa".</p>
+        <p><b>Conta prática (70 kg)</b>: fenitoína 20 × 70 = 1400 mg = 28 mL da ampola de 50 mg/mL, diluídos em 100 mL de SF.</p>
+        <div class="updbox"><span class="tag">Atualização</span>Respeite a velocidade máxima da fenitoína: <b>50 mg/min</b> (25 mg/min no idoso ou cardiopata). Para 1400 mg isso dá ~30 min, então "15–20 min" vale para pacientes menores. Diretrizes da American Epilepsy Society e o estudo ESETT colocam <b>levetiracetam 60 mg/kg (máx. 4,5 g)</b>, fosfenitoína e valproato como equivalentes na 2ª etapa; o levetiracetam tem menos efeitos cardiovasculares. Midazolam contínuo nas referências: bolus de 0,2 mg/kg e manutenção de 0,05–2 mg/kg/h. Diazepam EV: 0,15–0,2 mg/kg, máx. 10 mg por dose.</div>
+        <div class="callout"><b>Junto com a droga, sempre</b>: MOVE-EG, proteger a cabeça, lateralizar, O2, <b>glicemia capilar</b> (se &lt;60: tiamina 100 mg EV + glicose 50%) e investigar a causa (TCE, AVC, distúrbio de sódio, abstinência, intoxicação).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TAQUI E PCR ===================== -->
+  <div class="tabpanel" id="ap-t9">
+    <div class="grid2">
+      <div>
+        <div class="board"><b>Taquiarritmia: FC &gt;100</b> (p. 12, 25)
+          <ul><li><b>QRS estreito</b>: sinusal (não se trata a arritmia, trata a causa), TPSV, FA, flutter</li>
+          <li><b>QRS largo</b>: TV monomórfica, TV polimórfica (desfibrilar), torsades de pointes</li>
+          <li><span class="r">Estável → cardioversão química (CVQ) · Instável → cardioversão elétrica (CVE)</span></li></ul>
+          <b>Como ela leu a FA</b>: onda P ausente + QRS estreito + RR irregular = <b>FA</b>.
+        </div>
+        <div class="board"><b>OSASCO</b> — mnemônico para a cardioversão elétrica
+          <ul><li><b>O</b>rientar o paciente (e a equipe)</li>
+          <li><b>S</b>edoanalgesia</li>
+          <li><b>A</b>mbu à mão (via aérea pronta)</li>
+          <li><b>S</b>incronizar ou não</li>
+          <li><b>C</b>ardioversão × desfibrilação (escolher a energia)</li>
+          <li><b>O</b>bservar (reavaliar ritmo e pulso)</li></ul>
+        </div>
+        <div class="updbox"><span class="tag">Atualização</span>Na FA <b>estável</b>, a conduta inicial da AHA 2025 é <b>controle da frequência</b> (betabloqueador ou bloqueador de canal de cálcio; amiodarona/digoxina na IC). Cardioversão química ou elétrica eletiva só se FA &lt;48 h ou anticoagulação adequada / ETE sem trombo. Instável: CVE sincronizada imediata. Detalhes e energias na aba <a href="#arritmias">Arritmias</a>.</div>
+      </div>
+      <div>
+        <div class="board"><b>PCR</b> (Sala de prática 8, p. 24)
+          <ul><li>Ritmo chocável: <span class="r">choque → choque → epinefrina</span> (adrenalina após o 2º choque)</li>
+          <li>Ritmo organizado no monitor? <b>Checar pulso</b>: TV ou atividade elétrica <b>sem pulso</b> = PCR</li>
+          <li><b>Choque → massagem imediata</b>, sem checar pulso: o miocárdio fica "atordoado" logo após o choque e precisa de perfusão coronária</li></ul>
+        </div>
+        <div class="board"><b>5 H e 5 T</b>
+          <div class="tbl"><table>
+            <tr><th>5 H</th><th>5 T</th></tr>
+            <tr><td>Hipovolemia</td><td>Pneumotórax hipertensivo (tensão)</td></tr>
+            <tr><td>Hipotermia</td><td>Tamponamento cardíaco</td></tr>
+            <tr><td>Hipóxia</td><td>TEP (trombose pulmonar)</td></tr>
+            <tr><td>Hipo/hipercalemia (+ Mg, Ca)</td><td>Tóxicos</td></tr>
+            <tr><td>H+ (acidose)</td><td>Trombose coronária (IAM)</td></tr>
+          </table></div>
+        </div>
+        <div class="callout">Treine no <a href="#megacode">Simulador de PCR</a> e nas <a href="#ecg-questoes">Questões de ECG</a>: o mesmo raciocínio do quadro (P? QRS? RR?) está lá com traçados.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== OFÍDICOS E IOT ===================== -->
+  <div class="tabpanel" id="ap-t10">
+    <div class="grid2">
+      <div>
+        <div class="board"><b>Acidentes ofídicos em MG</b> (p. 27)
+          <div class="tbl"><table>
+            <tr><th></th><th>Jararaca</th><th>Cascavel</th></tr>
+            <tr><td>Acidente</td><td><b>Botrópico</b></td><td><b>Crotálico</b></td></tr>
+            <tr><td>Como reconhecer</td><td>Desenho em "telefone (modelo antigo)", cauda lisa</td><td>Desenho geométrico (losangos), <b>chocalho</b></td></tr>
+            <tr><td>Local</td><td><b>Proteólise ↑</b>: dor, edema, equimose, bolhas, necrose</td><td><b>Lesão local mínima</b> (parestesia)</td></tr>
+            <tr><td>Sistêmico</td><td>Coagulopatia, sangramentos</td><td><b>Fácies neuromiastênica</b> (ptose, visão turva), <b>rabdomiólise</b> (urina escura) → IRA</td></tr>
+            <tr><td>Soro</td><td>Antibotrópico</td><td>Anticrotálico</td></tr>
+          </table></div>
+          <span class="r">Soro → risco de choque anafilático</span>: deixar adrenalina preparada e monitorizar.
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-top:0">Aulinha</h3>
+        <p>Ela resumiu o raciocínio em uma pergunta: <b>"a lesão local é grande ou pequena?"</b> Botrópico destrói o tecido no local (ação proteolítica); crotálico quase não mostra nada no local, mas paralisa (neurotoxina) e destrói músculo (miotoxina). Paciente com ptose bilateral e urina cor de coca-cola após picada com pouca marca local = cascavel.</p>
+        <p><b>Dose do soro (MS 2024)</b>: antibotrópico leve 3, moderado 6, grave 12 ampolas; anticrotálico moderado 10, grave 20. Tudo EV, sem diluição obrigatória, com hidratação vigorosa no crotálico (proteger o rim). Pré-medicação não é rotina. Veja a aba <a href="#anafilaxia">Peçonhentos e anafilaxia</a>.</p>
+        <div class="board"><b>IOT → com capnografia (padrão-ouro!)</b>
+          <p style="margin:.3em 0">A curva de capnografia com ondas persistentes confirma tubo na traqueia; ausculta e expansão torácica enganam. Na PCR, ETCO2 &lt;10 mmHg indica RCP ineficaz e um salto súbito sugere retorno da circulação.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card srcs"><b>Fontes usadas para as notas de atualização</b>
+      <ul>
+        <li>American Heart Association. Diretrizes de RCP e ACE 2025 (SCA, arritmias, PCR).</li>
+        <li>American Heart Association/American Stroke Association. Diretriz de manejo precoce do AVC isquêmico, 2026.</li>
+        <li>American College of Surgeons. ATLS — Advanced Trauma Life Support, 11ª ed.</li>
+        <li>Brain Trauma Foundation. Guidelines for the Management of Severe TBI, 4ª ed.</li>
+        <li>Surviving Sepsis Campaign. Diretrizes internacionais de sepse e choque séptico.</li>
+        <li>Umpierrez GE et al. Hyperglycemic crises in adults with diabetes: a consensus report. Diabetes Care, 2024.</li>
+        <li>Glauser T et al. Guideline: treatment of convulsive status epilepticus. Epilepsy Currents, 2016; Kapur J et al. ESETT. N Engl J Med, 2019.</li>
+        <li>Ministério da Saúde. Guia de Animais Peçonhentos do Brasil, 2024.</li>
+        <li>Brennan PM et al. Glasgow Coma Scale Pupils Score. J Neurosurg, 2018.</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
   </main>
