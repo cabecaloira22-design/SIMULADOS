@@ -332,6 +332,26 @@ details.reveal>div{padding:2px 14px 12px}
 .drw figure{margin:0;text-align:center;font-size:.8rem;max-width:130px}
 .drw svg{display:block;margin:0 auto 4px}
 [hidden]{display:none!important}
+/* Correção detalhada de ECG */
+.ecgx h4{margin:16px 0 6px}
+.ecgx .steps5 th{width:24%;text-align:left;white-space:nowrap;vertical-align:top}
+.ecgx .steps5 tr.concl{background:var(--ok-soft)}
+.ecgx table.cmp tr.diff td{background:var(--crit-soft)}
+.ecgx table.cmp tr.diff td:first-child{font-weight:600}
+.zoomwrap svg{width:100%;height:auto;min-width:480px;max-width:680px;display:block;cursor:default}
+.rrq table{table-layout:fixed;min-width:0;width:100%}
+.rrq tr>th:first-child{width:74px}
+@media (max-width:600px){.rrq td,.rrq li{font-size:.8rem}.rrq ul{padding-left:.9em}}
+.rrq th{font-size:.82rem;vertical-align:top}
+.rrq td{vertical-align:top;font-size:.85rem}
+.rrq .rrq-h{font-family:var(--font-display);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);margin-bottom:4px}
+.rrq ul{margin:0;padding-left:1.05em}
+.rrq ul.inline{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 16px}
+.rrq li{margin:2px 0}
+.rrq li.muted{color:var(--ink-soft);font-style:italic}
+.rrq .is-r{background:var(--ok-soft);border-radius:4px;padding:1px 4px;font-weight:600}
+.rrq .is-w{background:var(--crit-soft);border-radius:4px;padding:1px 4px;text-decoration:line-through;text-decoration-thickness:1px}
+.txw li{margin:6px 0}
 
 </style>
 </head>
@@ -2627,7 +2647,7 @@ details.reveal>div{padding:2px 14px 12px}
   </div>
   <div class="stickybar" id="eq-score"></div>
   <div id="eq-host"></div>
-  <p class="small">Dica: o compasso funciona nos traçados (clique em dois pontos para medir). Depois de responder, abra o traçado com marcações para conferir P, PR, QRS e RR.</p>
+  <p class="small">Dica: o compasso funciona nos traçados (clique em dois pontos para medir). Depois de responder, a correção mostra a leitura passo a passo, o traçado marcado, uma lupa com cada medida em quadradinhos e a tabela RR × QRS; se você errar, explica por que a opção marcada não serve.</p>
 </section>
 
 <section class="module" id="anotacoes">
@@ -3504,7 +3524,7 @@ const ECG = (() => {
     ev: [], base: t => (0.42 + 0.28 * Math.sin(2 * Math.PI * t / 2100)) * (Math.sin(2 * Math.PI * t / 195) + 0.55 * Math.sin(2 * Math.PI * t / 141 + 0.7) + 0.35 * Math.sin(2 * Math.PI * t / 251 + 2))
   }));
   def('fvfina', { name: 'Fibrilação ventricular fina', grp: 'PCR · chocável', hr: null }, dur => ({
-    ev: [], base: t => (0.07 + 0.03 * Math.sin(2 * Math.PI * t / 1700)) * (Math.sin(2 * Math.PI * t / 160) + 0.6 * Math.sin(2 * Math.PI * t / 113 + 1) + 0.4 * Math.sin(2 * Math.PI * t / 207 + 2))
+    ev: [], base: t => (0.052 + 0.022 * Math.sin(2 * Math.PI * t / 1700)) * (Math.sin(2 * Math.PI * t / 160) + 0.6 * Math.sin(2 * Math.PI * t / 113 + 1) + 0.4 * Math.sin(2 * Math.PI * t / 207 + 2))
   }));
   def('tvsp', { name: 'TV sem pulso', grp: 'PCR · chocável', hr: 190 }, dur => {
     const ev = []; for (let tr = 200; tr < dur + 400; tr += 315) ev.push({ k: 'Q', t: tr, wide: true, rr: 315, amp: 1.1 });
@@ -3619,6 +3639,47 @@ const ECG = (() => {
     return `<g class="ann">${a.join('')}</g>`;
   }
 
+  /* ---------- lupa didática: janela ampliada com marcações em quadradinhos ---------- */
+  function zoom(id, t0, t1, marks = [], o = {}) {
+    const dur = Math.max(6000, t1 + 800); const S = signal(id, dur);
+    t0 = Math.max(0, Math.floor(t0 / 200) * 200); if (t1 - t0 < 1800) t1 = t0 + 1800;
+    const W0 = (t1 - t0) * PX_MS; const k = o.k || Math.max(2, Math.min(3.4, 520 / W0));
+    const yTop = 12, yBot = 156; const w = W0 * k; let h = (yBot - yTop) * k;
+    const zx = t => (t - t0) * PX_MS * k, zy = v => (BASE - v * PX_MV - yTop) * k, zyp = y => (y - yTop) * k;
+    let mi = '', ma = '';
+    for (let i = 0; i * PXMM * k <= w + 0.1; i++) { const x = (i * PXMM * k).toFixed(1); (i % 5 === 0 ? (ma += `M${x} 0V${h}`) : (mi += `M${x} 0V${h}`)); }
+    for (let y = Math.ceil(yTop / PXMM) * PXMM; y <= yBot; y += PXMM) { const yy = zyp(y).toFixed(1); ((y / PXMM) % 5 === 0 ? (ma += `M0 ${yy}H${w}`) : (mi += `M0 ${yy}H${w}`)); }
+    let d = ''; const i0 = Math.floor(t0 / S.step), i1 = Math.min(S.y.length - 1, Math.ceil(t1 / S.step));
+    for (let i = i0; i <= i1; i++) d += (i === i0 ? 'M' : 'L') + zx(i * S.step).toFixed(1) + ' ' + zy(S.y[i]).toFixed(1);
+    const a = []; const fs = 13;
+    const txt = (x, y, t, c, anc = 'middle') => {
+      const half = String(t).replace(/<[^>]+>/g, '').length * fs * 0.29;
+      if (anc === 'middle') x = Math.max(half + 2, Math.min(w - half - 2, x)); else if (anc === 'start') x = Math.min(x, w - 2 * half - 2);
+      a.push(`<text class="${c}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" style="font-size:${fs}px">${t}</text>`); };
+    for (const m of marks) {
+      if (m.k === 'br') { const x1 = zx(m.a), x2 = zx(m.b), y = zy(m.y), dn = m.below ? -1 : 1;
+        a.push(`<path class="${m.c}" d="M${x1} ${y + 6 * dn}V${y}H${x2}V${y + 6 * dn}" stroke-width="2"/>`);
+        txt((x1 + x2) / 2, m.below ? y + 17 : y - 5, m.txt, m.c); }
+      if (m.k === 'lab') txt(zx(m.t), zy(m.y), m.txt, m.c, m.anc || 'middle');
+      if (m.k === 'vb') { const x = zx(m.t), y1 = zy(m.y1), y2 = zy(m.y2);
+        a.push(`<path class="${m.c}" d="M${x - 5} ${y1}H${x + 5}M${x} ${y1}V${y2}M${x - 5} ${y2}H${x + 5}" stroke-width="2"/>`);
+        txt(x + 9, (y1 + y2) / 2 + 4, m.txt, m.c, 'start'); }
+      if (m.k === 'circ') a.push(`<circle class="${m.c}" cx="${zx(m.t)}" cy="${zy(m.y)}" r="${14}" style="fill:none" stroke-width="2"/>`);
+      if (m.k === 'vline') a.push(`<path class="${m.c}" d="M${zx(m.t)} 0V${h}" stroke-dasharray="5 4" stroke-width="1.5"/>`);
+    }
+    /* legenda do papel: 1 quadrado grande e 1 quadradinho destacados */
+    const big = 20 * k, sm = 4 * k, by = h + 8, bx = 6, H2 = h + big + 16;
+    let lg = ''; for (let i = 1; i < 5; i++) lg += `M${bx + i * sm} ${by}V${by + big}M${bx} ${by + i * sm}H${bx + big}`;
+    const leg = `<rect x="0" y="${h}" width="${w}" height="${big + 16}" fill="var(--surface)"/><rect x="${bx}" y="${by}" width="${big}" height="${big}" fill="var(--ecg-bg)" stroke="var(--ecg-major)" stroke-width="1.5"/><path d="${lg}" stroke="var(--ecg-minor)" stroke-width="1"/>
+      <rect x="${bx}" y="${by + big - sm}" width="${sm}" height="${sm}" fill="#b02a3e" opacity=".55"/>
+      <g class="ann"><text class="x" x="${bx + big + 10}" y="${by + big / 2 - 4}" style="font-size:13px">quadrado grande = 0,20 s · 5 mm</text>
+      <text class="q" x="${bx + big + 10}" y="${by + big / 2 + 14}" style="font-size:13px">quadradinho (vermelho) = 0,04 s · 1 mm</text></g>`;
+    h = H2;
+    return `<svg viewBox="0 0 ${w.toFixed(0)} ${h.toFixed(0)}" preserveAspectRatio="xMinYMin meet" role="img" aria-label="Traçado ampliado com medidas: ${R[id].name}" style="background:var(--ecg-bg)">
+      <path class="ecg-minor" d="${mi}"/><path class="ecg-major" d="${ma}"/>
+      <path class="ecg-trace" d="${d}" style="stroke-width:2.2"/><g class="ann">${a.join('')}</g>${leg}</svg>`;
+  }
+
   function svg(id, opts = {}) {
     const dur = opts.dur || 8000; const S = signal(id, dur);
     const MX = opts.noCal ? 0 : 40; const w = Math.round(X(dur)) + MX;
@@ -3685,7 +3746,7 @@ const ECG = (() => {
     return { load, toggle() { playing = !playing; return playing; }, beep(v) { beep = v; }, stop() { cancelAnimationFrame(raf); } };
   }
 
-  return { R, INFO, svg, signal, attachCaliper, monitor, PX_MS };
+  return { R, INFO, svg, zoom, signal, attachCaliper, monitor, PX_MS };
 })();
 
 /* ===== Laboratório de ECG (interface) ===== */
@@ -4470,6 +4531,316 @@ const ECG_TX = [
   { r: 'sinus', c: 'Ritmo organizado no monitor, mas sem pulso central.', v: ['Sem pulso'], o: ['É AESP: RCP + adrenalina, procurar Hs e Ts', 'Ritmo normal: observar', 'Desfibrilar', 'Cardioversão'], a: 0, e: 'O monitor não substitui o pulso.' }
 ];
 
+/* ===== Correção detalhada das questões de ECG ===== */
+const ECGX = (() => {
+  const f1 = n => (Math.round(n * 10) / 10).toString().replace('.', ',');
+  const qd = ms => f1(ms / 40), gq = ms => f1(ms / 200), bpm = ms => Math.round(60000 / ms);
+
+  /* ---------- leitura passo a passo (números batem com o traçado gerado) ---------- */
+  const CAL = 'Papel padrão: 25 mm/s e 10 mm/mV. <b>1 quadradinho = 1 mm = 0,04 s (40 ms)</b>; <b>1 quadrado grande = 5 quadradinhos = 0,20 s</b>; 5 quadrados grandes = 1 s; 10 quadradinhos de altura = 1 mV. FC em ritmo regular: <b>1500 ÷ nº de quadradinhos</b> entre dois R (ou 300 ÷ nº de quadrados grandes). Ritmo irregular: conte os QRS em 6 s (30 quadrados grandes) e multiplique por 10.';
+  const R = (fc, rr, p, pr, qrs, extra, concl) => ({ fc, rr, p, pr, qrs, extra, concl });
+  const READ = {
+    sinus: R('RR = 800 ms = 20 quadradinhos = 4 quadrados grandes → 1500 ÷ 20 = <b>75 bpm</b> (300 ÷ 4).', '<b>Regular</b>: todos os RR medem 20 quadradinhos.', 'Presente, igual, positiva, <b>uma P antes de cada QRS</b>.', '160 ms = 4 quadradinhos (normal: 3 a 5 quadradinhos = 120–200 ms).', '80 ms = 2 quadradinhos → <b>estreito</b> (<3 quadradinhos).', 'QT ≈ 360 ms, termina antes da metade do RR.', 'Regular, QRS estreito, P 1:1, FC 60–100 = ritmo sinusal normal.'),
+    bradi: R('RR = 1360 ms = 34 quadradinhos (6,8 quadrados grandes) → 1500 ÷ 34 = <b>44 bpm</b>.', '<b>Regular</b>.', 'Presente, <b>uma P antes de cada QRS</b>.', '170 ms ≈ 4 quadradinhos (normal).', '80 ms = 2 quadradinhos → estreito.', '', 'Tudo de sinusal, mas FC <60 = bradicardia sinusal.'),
+    taqui: R('RR = 500 ms = 12,5 quadradinhos (2,5 quadrados grandes) → 1500 ÷ 12,5 = <b>120 bpm</b>.', '<b>Regular</b>.', 'Presente <b>antes de cada QRS</b> (pode encostar na T anterior).', '140 ms = 3,5 quadradinhos.', '80 ms → estreito.', '', 'Sinusal com FC >100 = taquicardia sinusal (resposta a uma causa).'),
+    bav1: R('RR = 880 ms = 22 quadradinhos → 1500 ÷ 22 = <b>68 bpm</b>.', '<b>Regular</b>.', 'Presente e <b>toda P conduz</b> (1:1).', '<b>320 ms = 8 quadradinhos</b> — passa de 1 quadrado grande (>200 ms) e é sempre igual.', '80 ms → estreito.', '', 'Sinusal com PR fixo >200 ms = BAV de 1º grau.'),
+    mobitz1: R('Irregular: conte em 6 s. As P vêm a cada 720 ms (18 quadradinhos → 83/min); conduzem 3 de cada 4 → FC ventricular ≈ <b>62 bpm</b>.', '<b>Irregular em grupos</b>: 3 QRS, pausa, 3 QRS.', 'Regulares entre si; <b>uma P a cada 4 não é seguida de QRS</b>.', '<b>Alonga</b>: 170 → 270 → 330 ms (4 → 7 → 8 quadradinhos) e então a P bloqueia. Depois da pausa o PR volta a ser curto.', '80 ms → estreito (bloqueio no nó AV).', '', 'PR que cresce até uma P cair = BAV 2º grau Mobitz I (Wenckebach).'),
+    mobitz2: R('P a cada 700 ms (17,5 quadradinhos → 86/min); conduz 2 de cada 3 → FC ventricular ≈ <b>57 bpm</b>.', '<b>Irregular</b> por pausas súbitas.', 'Regulares; <b>de repente uma P não conduz</b>.', '<b>Fixo</b> em 210 ms (≈5 quadradinhos) antes e depois da P bloqueada.', '≈120 ms = 3 quadradinhos → limítrofe/largo (bloqueio abaixo do His).', '', 'PR constante com P que cai sem aviso = BAV 2º grau Mobitz II.'),
+    bavt: R('Duas frequências: P a cada 680 ms (17 quadradinhos → <b>88/min</b>); QRS a cada 1650 ms (41 quadradinhos → <b>36 bpm</b>).', 'P regulares entre si e QRS regulares entre si, <b>sem relação</b> entre eles.', 'Presentes, mais numerosas que os QRS, caindo em qualquer lugar (até dentro do QRS ou da T).', '<b>Não existe PR</b>: a distância P–QRS muda a cada batimento.', '≈160 ms = 4 quadradinhos → largo (escape ventricular).', '', 'Dissociação AV completa = BAV total (3º grau).'),
+    tsv: R('RR = 330 ms ≈ 8 quadradinhos → 1500 ÷ 8,25 = <b>182 bpm</b>.', '<b>Regular</b>, "metronômico".', '<b>Não visível</b> (escondida dentro do QRS).', '— (sem P não há PR).', '80 ms → estreito.', '', 'Taqui regular de QRS estreito, ~180, sem P = TSV (reentrada nodal).'),
+    flutter: R('RR = 400 ms = 10 quadradinhos = 2 quadrados grandes → 300 ÷ 2 = <b>150 bpm</b>.', '<b>Regular</b> (condução fixa 2:1).', '<b>Ondas F em dente de serra</b> a cada 200 ms = 1 quadrado grande → 300/min. Duas F para cada QRS.', '— (não há P sinusal).', '80 ms → estreito.', 'FC "cravada" em 150 deve sempre lembrar flutter 2:1.', 'Serrilhado a 300/min com condução 2:1 = flutter atrial.'),
+    fa: R('Irregular: conte os QRS em 6 s (30 quadrados grandes) × 10 → ~<b>120–125 bpm</b>.', '<b>Irregularmente irregular</b>: RR de 380 a 720 ms (de 9,5 a 18 quadradinhos), nenhum igual ao outro.', '<b>Ausente</b>. A linha de base treme (ondas f, finas e caóticas).', '— (sem P).', '80 ms → estreito.', '', 'RR totalmente irregular + sem P = fibrilação atrial.'),
+    tvmono: R('RR = 333 ms ≈ 8 quadradinhos → <b>180 bpm</b>.', '<b>Regular</b>.', 'Ausente/dissociada.', '—', '<b>160 ms = 4 quadradinhos → largo</b> (≥3 quadradinhos), todos com a mesma forma.', '', 'Taqui regular de QRS largo e monomórfico = TV monomórfica até prova em contrário.'),
+    tvsp: R('RR = 315 ms ≈ 8 quadradinhos → ~<b>190 bpm</b> no monitor.', '<b>Regular</b>.', 'Ausente.', '—', '160 ms = 4 quadradinhos → largo e monomórfico.', '<b>Sem pulso central</b>: só a palpação diferencia de TV com pulso.', 'TV no monitor + sem pulso = TV sem pulso (ritmo chocável).'),
+    tvpoli: R('RR de 230 a 280 ms (6–7 quadradinhos) → ~<b>230 bpm</b>.', '<b>Irregular</b>.', 'Ausente.', '—', '≈160 ms → largo, com <b>forma e amplitude mudando a cada batimento</b>.', 'Ver o QT antes da crise: normal → isquemia; longo → torsades.', 'QRS largos polimórficos e rápidos = TV polimórfica.'),
+    torsades: R('Durante a crise ~<b>250/min</b> (ciclos de ~240 ms = 6 quadradinhos).', '<b>Irregular</b>.', 'Ausente na crise; presente nos batimentos sinusais antes.', '—', 'Largo, com amplitude que cresce e diminui e <b>troca de polaridade</b> (torce em volta da linha de base).', '<b>QT ≈ 560 ms = 14 quadradinhos</b> nos batimentos antes da crise: QT longo.', 'TV polimórfica em fusos precedida de QT longo = torsades de pointes.'),
+    fvgrossa: R('<b>Não mensurável</b>: não existe QRS para medir.', 'Caótico.', 'Ausente.', '—', '<b>Inexistente</b>: ondas desorganizadas de amplitude <b>>3 mm</b> (3 quadradinhos de altura).', 'Paciente sem pulso.', 'Atividade caótica ampla, sem QRS = FV grossa.'),
+    fvfina: R('<b>Não mensurável</b>.', 'Caótico.', 'Ausente.', '—', 'Inexistente: ondulações de amplitude <b><3 mm</b>.', 'Aumente o ganho e olhe outra derivação antes de chamar de assistolia.', 'Atividade caótica de baixa amplitude = FV fina (chocável).'),
+    assist: R('<b>0</b>.', '—', 'Ausente.', '—', '<b>Ausente</b>: linha quase reta (variação <1 mm).', 'Protocolo da linha reta: cabos, ganho, troca de derivação.', 'Linha reta confirmada = assistolia.'),
+    aesp: R('RR = 1030 ms ≈ 26 quadradinhos → ~<b>58 bpm</b> no monitor.', '<b>Regular</b> (organizado).', 'Presente.', '180 ms = 4,5 quadradinhos.', 'Estreito, amplitude baixa.', '<b>Sem pulso central.</b> O traçado sozinho não fecha o diagnóstico.', 'Ritmo organizado sem pulso = AESP.'),
+    qtlongo: R('RR = 920 ms = 23 quadradinhos → <b>65 bpm</b>.', '<b>Regular</b>.', 'Presente, 1:1.', '160 ms = 4 quadradinhos.', '80 ms → estreito.', '<b>QT = 560 ms = 14 quadradinhos</b>; a T termina depois da metade do RR (11,5 quadradinhos). QTc (Bazett) = 0,56 ÷ √0,92 ≈ <b>584 ms</b> (>500 = alto risco).', 'Sinusal com QT muito longo = QT longo, risco de torsades.'),
+    supra: R('RR = 750 ms ≈ 19 quadradinhos → <b>80 bpm</b>.', '<b>Regular</b>.', 'Presente, 1:1.', '160 ms = 4 quadradinhos.', '80 ms → estreito.', '<b>ST elevado ≈ 3 mm</b> (3 quadradinhos acima da linha de base, medido no ponto J). Em DII, DIII e aVF = parede inferior.', 'Sinusal com supra de ST = IAM com supra (aqui inferior).')
+  };
+
+  /* ---------- marcações da lupa ---------- */
+  function marks(id) {
+    const S = ECG.signal(id, 8000), qs = S.qs, ps = S.ps, m = [];
+    const br = (a, b, y, txt, c, below) => m.push({ k: 'br', a, b, y, txt, c, below });
+    const lab = (t, y, txt, c, anc) => m.push({ k: 'lab', t, y, txt, c, anc });
+    const after = t => qs.findIndex(q => q.t > t);
+    if (['sinus', 'bradi', 'taqui', 'bav1', 'qtlongo', 'supra', 'aesp'].includes(id)) {
+      const i = after(900), q1 = qs[i], q2 = qs[i + 1], rr = q2.t - q1.t, pr = q1.pr, qt = Math.round(S.g0.qt || 380);
+      const pT = q1.t - pr + 10;
+      lab(pT, 0.36, 'P', 'p');
+      br(q1.t - pr - 40, q1.t - 40, -0.32, `PR ${pr} ms = ${qd(pr)} quadradinhos`, 'p', true);
+      br(q1.t - 40, q1.t + 40, 1.5, `QRS 80 ms = 2 quadradinhos`, 'q');
+      lab(q1.t + qt - 130, 0.62, 'T', 't');
+      if (id !== 'taqui') br(q1.t - 40, q1.t - 40 + qt, -0.82, `QT ${qt} ms = ${qd(qt)} quadradinhos`, 't', true);
+      br(q1.t, q2.t, 1.9, `RR ${rr} ms = ${qd(rr)} quadradinhos → 1500 ÷ ${qd(rr)} = ${bpm(rr)} bpm`, 'x');
+      if (id === 'qtlongo') { m.push({ k: 'vline', t: q1.t + rr / 2, c: 'x' }); lab(q1.t + rr / 2 + 8, -0.55, 'metade do RR', 'x', 'start'); }
+      if (id === 'supra') m.push({ k: 'vb', t: q1.t + 70, y1: 0, y2: 0.32, txt: 'ST +3 mm', c: 'q' });
+      if (id === 'aesp') lab(q1.t + rr / 2, 1.3, 'SEM PULSO', 'q');
+      return { t0: pT - 220, t1: q2.t + 160, m };
+    }
+    if (id === 'tsv') {
+      const i = after(900), [a, b, c] = [qs[i], qs[i + 1], qs[i + 2]];
+      br(a.t - 40, a.t + 40, 1.5, 'QRS 80 ms = 2 qd', 'q');
+      br(a.t, b.t, 1.9, `RR ${b.t - a.t} ms ≈ ${qd(b.t - a.t)} quadradinhos → ${bpm(b.t - a.t)} bpm`, 'x');
+      lab((b.t + c.t) / 2, -0.55, 'sem onda P visível', 'p');
+      return { t0: a.t - 240, t1: c.t + 160, m };
+    }
+    if (id === 'flutter') {
+      const i = after(900), a = qs[i], b = qs[i + 1];
+      const tr = []; for (let t = a.t - 300; t < b.t + 300; t++) if (((t - 116) % 200 + 200) % 200 === 0) tr.push(t);
+      tr.forEach(t => lab(t, -0.5, 'F', 'p'));
+      if (tr[1] && tr[2]) br(tr[1], tr[2], -0.72, '200 ms = 1 quadrado grande → 300/min', 'p', true);
+      br(a.t - 40, a.t + 40, 1.5, 'QRS 2 qd', 'q');
+      br(a.t, b.t, 1.9, '400 ms = 2 quadrados grandes → 150 bpm', 'x');
+      return { t0: a.t - 320, t1: b.t + 320, m };
+    }
+    if (id === 'fa') {
+      const i = after(900);
+      for (let k = 0; k < 4; k++) { const a = qs[i + k], b = qs[i + k + 1]; br(a.t, b.t, k % 2 ? 1.62 : 1.92, `${qd(b.t - a.t)} qd`, 'x'); }
+      br(qs[i].t - 40, qs[i].t + 40, 1.32, 'QRS 2 qd', 'q');
+      lab((qs[i + 1].t + qs[i + 2].t) / 2, -0.55, 'sem P · linha de base tremida (ondas f)', 'p');
+      return { t0: qs[i].t - 160, t1: qs[i + 4].t + 160, m };
+    }
+    if (['tvmono', 'tvsp', 'tvpoli'].includes(id)) {
+      const i = after(900), a = qs[i], b = qs[i + 1], c = qs[i + 2];
+      br(a.t - 70, a.t + 90, 1.45, 'QRS 160 ms = 4 qd', 'q');
+      br(a.t - 10, b.t - 10, 1.92, `RR ${qd(b.t - a.t)} qd → ${bpm(b.t - a.t)} bpm`, 'x');
+      if (id === 'tvpoli') br(b.t - 10, c.t - 10, 1.66, `RR ${qd(c.t - b.t)} qd`, 'x');
+      lab((b.t + c.t) / 2, -0.95, id === 'tvpoli' ? 'forma muda a cada batimento' : 'todos iguais · sem P', 'p');
+      if (id === 'tvsp') lab((a.t + b.t) / 2, -1.15, 'SEM PULSO', 'q');
+      return { t0: a.t - 220, t1: c.t + 200, m };
+    }
+    if (id === 'torsades') {
+      br(1180, 1180 + 560, -0.82, 'QT 560 ms = 14 quadradinhos (longo)', 't', true);
+      br(1180, 1260, 1.5, 'QRS', 'q');
+      lab(2900, 1.55, 'fusos que torcem em torno da linha de base', 'x');
+      return { t0: 1000, t1: 3700, m };
+    }
+    if (id === 'bavt') {
+      const P = ps.filter(p => p.t > 700 && p.t < 4300), Q = qs.filter(q => q.t > 700 && q.t < 4300);
+      P.forEach(p => lab(p.t, 0.4, 'P', 'p')); Q.forEach(q => lab(q.t, 1.45, 'QRS', 'q'));
+      if (P[1] && P[2]) br(P[1].t, P[2].t, -0.62, 'PP 680 ms → 88/min', 'p', true);
+      if (Q[0] && Q[1]) br(Q[0].t, Q[1].t, 1.85, 'RR 1650 ms = 41 qd → 36 bpm', 'x');
+      return { t0: 700, t1: 4300, m };
+    }
+    if (id === 'mobitz1' || id === 'mobitz2') {
+      const per = id === 'mobitz1' ? 4 : 3;
+      let j = ps.findIndex((p, k) => k > 0 && ps[k - 1].blocked && p.t > 400);
+      const P = ps.slice(j, j + per + 1);
+      P.forEach(p => {
+        if (p.blocked) { m.push({ k: 'circ', t: p.t, y: 0.08, c: 'q' }); lab(p.t, 0.6, 'P bloqueada', 'q'); }
+        else { lab(p.t, 0.36, 'P', 'p'); const q = qs.find(q => q.t > p.t && q.t < p.t + 400); if (q) br(p.t - 50, q.t - 40, -0.4, `PR ${q.pr}`, 'p', true); }
+      });
+      lab(P[0].t, -0.95, id === 'mobitz1' ? 'PR em ms: cresce até a P cair' : 'PR em ms: fixo, e a P cai sem aviso', 'p', 'start');
+      return { t0: P[0].t - 160, t1: P[P.length - 1].t + 260, m };
+    }
+    if (id === 'fvgrossa' || id === 'fvfina') {
+      let mx = -9, mn = 9; for (let t = 1500; t < 3500; t += S.step) { const v = S.y[Math.round(t / S.step)]; mx = Math.max(mx, v); mn = Math.min(mn, v); }
+      m.push({ k: 'vb', t: 1560, y1: mn, y2: mx, txt: `${f1((mx - mn) * 10)} mm`, c: 'q' });
+      lab(2500, id === 'fvgrossa' ? 1.75 : 0.75, `sem P, sem QRS · amplitude ${id === 'fvgrossa' ? '>' : '<'}3 mm`, 'x');
+      return { t0: 1500, t1: 3600, m };
+    }
+    if (id === 'assist') { m.push({ k: 'vb', t: 1560, y1: -0.05, y2: 0.05, txt: '<1 mm', c: 'q' }); lab(2500, 0.6, 'linha quase reta · sem QRS', 'x'); return { t0: 1500, t1: 3600, m }; }
+    return { t0: 1000, t1: 3000, m };
+  }
+
+  /* ---------- por que a opção marcada está errada ---------- */
+  const D = {
+    'sinus>taqui': 'Taquicardia sinusal exige FC >100 (RR <15 quadradinhos). Aqui o RR tem 20 quadradinhos → 75 bpm.',
+    'sinus>bradi': 'Bradicardia exige FC <60 (RR >25 quadradinhos). Aqui são 20 quadradinhos → 75 bpm.',
+    'sinus>bav1': 'BAV de 1º grau exige PR >200 ms (mais de 5 quadradinhos). Aqui o PR tem 4 quadradinhos.',
+    'bradi>sinus': 'O traçado é sinusal, mas a FC está abaixo de 60: RR de 34 quadradinhos → 44 bpm.',
+    'bradi>bav1': 'O PR mede ~4 quadradinhos (normal). No BAV 1º grau ele passaria de 5.',
+    'bradi>bavt': 'No BAVT as P não têm relação com os QRS e são mais numerosas. Aqui cada QRS tem a sua P antes, com PR fixo.',
+    'taqui>tsv': 'Na TSV não se vê P e a FC costuma passar de 150. Aqui há P antes de cada QRS e a FC é 120.',
+    'taqui>flutter': 'O flutter tem serrilhado na linha de base e FC "cravada" em 150. Aqui a linha de base entre os batimentos é reta e há P.',
+    'taqui>fa': 'A FA tem RR irregular e não tem P. Aqui o RR é regular (12,5 quadradinhos) e há P.',
+    'bav1>sinus': 'A P conduz sempre, mas o PR tem 8 quadradinhos (320 ms): mais de 1 quadrado grande já é BAV de 1º grau.',
+    'bav1>mobitz1': 'No Mobitz I o PR vai aumentando e uma P bloqueia. Aqui o PR é sempre igual e toda P conduz.',
+    'bav1>bradi': 'A FC é 68 (não é bradicardia). O achado é o PR longo e fixo.',
+    'mobitz1>mobitz2': 'No Mobitz II o PR é fixo antes da P bloqueada. Aqui o PR cresce (4 → 7 → 8 quadradinhos) antes de cair: Wenckebach.',
+    'mobitz1>bav1': 'No BAV 1º grau nenhuma P bloqueia. Aqui uma P a cada 4 fica sem QRS.',
+    'mobitz1>bavt': 'No BAVT não há relação P–QRS. Aqui as P conduzem com PR que cresce de forma previsível.',
+    'mobitz2>mobitz1': 'No Mobitz I o PR cresce antes da falha. Aqui o PR é fixo em ~5 quadradinhos antes e depois da P bloqueada.',
+    'mobitz2>bavt': 'No BAVT nenhuma P conduz. Aqui a maioria conduz, sempre com o mesmo PR.',
+    'mobitz2>bav1': 'No BAV 1º grau todas as P conduzem. Aqui há P sem QRS.',
+    'bavt>mobitz2': 'No Mobitz II existe PR fixo nos batimentos conduzidos. Aqui a distância P–QRS muda o tempo todo: não há condução.',
+    'bavt>mobitz1': 'No Mobitz I o PR cresce de forma previsível e depois cai. Aqui não existe PR: P e QRS são independentes.',
+    'bavt>bradi': 'Na bradicardia sinusal cada QRS tem a sua P com PR fixo. Aqui há mais P que QRS, sem relação, e o QRS é largo.',
+    'tsv>taqui': 'A taquicardia sinusal tem P antes de cada QRS e raramente passa de 150. Aqui não há P e a FC é 182.',
+    'tsv>flutter': 'O flutter mostra serrilhado e FC em ~150. Aqui a linha de base é limpa e a FC é 182.',
+    'tsv>fa': 'A FA é irregular. Aqui o RR é idêntico em todos os batimentos (~8 quadradinhos).',
+    'flutter>tsv': 'Olhe a linha de base entre os QRS: há ondas F em dente de serra a cada 1 quadrado grande. A FC exatamente 150 também denuncia flutter 2:1.',
+    'flutter>fa': 'A FA é irregular e tem linha de base caótica. Aqui o RR é regular (2 quadrados grandes) e as ondas F são organizadas e iguais.',
+    'flutter>taqui': 'Não há onda P sinusal: o que parece P são ondas F, duas para cada QRS.',
+    'fa>flutter': 'O flutter tem ondas F regulares e RR geralmente regular. Aqui os RR variam de 9,5 a 18 quadradinhos e a linha de base é caótica.',
+    'fa>tsv': 'A TSV é regular. Aqui nenhum RR é igual ao outro.',
+    'fa>taqui': 'A taquicardia sinusal tem P e RR regular. Aqui não há P e o RR é irregular.',
+    'tvmono>tsv': 'A TSV tem QRS estreito (<3 quadradinhos). Aqui o QRS tem 4 quadradinhos: taqui de QRS largo é TV até prova em contrário.',
+    'tvmono>tvpoli': 'Na TV polimórfica a forma do QRS muda a cada batimento. Aqui todos os QRS são iguais.',
+    'tvmono>torsades': 'Torsades tem fusos que crescem, diminuem e trocam de polaridade. Aqui os QRS são idênticos.',
+    'tvpoli>torsades': 'Torsades é uma TV polimórfica com QT longo e padrão em fusos que torcem. Sem QT longo prévio e sem o padrão de fuso, o nome é TV polimórfica (pense em isquemia).',
+    'tvpoli>tvmono': 'Na monomórfica todos os QRS são iguais. Aqui forma e amplitude mudam a cada batimento.',
+    'tvpoli>fvgrossa': 'Na FV não se reconhece QRS nenhum. Aqui ainda há complexos QRS identificáveis, largos e rápidos.',
+    'torsades>tvpoli': 'É uma TV polimórfica, mas com dois detalhes que mudam o nome e o tratamento: QT longo (14 quadradinhos) nos batimentos antes e fusos que torcem em volta da linha de base. O tratamento chave é magnésio.',
+    'torsades>fvgrossa': 'Na FV não há organização. Aqui há um padrão regular de fusos e batimentos sinusais com QT longo antes.',
+    'torsades>tvmono': 'Na monomórfica todos os QRS são iguais. Aqui a amplitude e a polaridade variam em fusos.',
+    'fvgrossa>fvfina': 'A diferença é a amplitude: aqui as ondas passam de 3 mm (3 quadradinhos de altura). Ambas são chocáveis.',
+    'fvgrossa>tvpoli': 'Na TV polimórfica ainda há QRS reconhecíveis. Aqui não há nenhum complexo identificável.',
+    'fvgrossa>torsades': 'Torsades tem padrão em fusos e QRS reconhecíveis. Aqui a atividade é totalmente caótica.',
+    'fvfina>assist': 'Há ondulação caótica (não é linha reta). Aumente o ganho: FV fina é chocável; assistolia não.',
+    'fvfina>fvgrossa': 'Aqui a amplitude é menor que 3 mm: FV fina. A conduta é a mesma (choque).',
+    'fvfina>tvpoli': 'Não há QRS identificáveis, só ondulação de baixa amplitude.',
+    'assist>fvfina': 'A FV fina tem ondulação caótica visível. Aqui a linha é praticamente reta (<1 mm). Confirme com ganho alto e outra derivação.',
+    'assist>aesp': 'AESP é ritmo organizado (com QRS) sem pulso. Aqui não há QRS nenhum.',
+    'assist>bradi': 'Bradicardia tem P e QRS. Aqui não há atividade elétrica organizada.',
+    'qtlongo>sinus': 'Ritmo de base sinusal, mas a T termina tarde: QT de 14 quadradinhos, além da metade do RR. Esse é o achado.',
+    'qtlongo>supra': 'Não há elevação do segmento ST: ele está na linha de base. O que chama atenção é a T tardia (QT longo).',
+    'qtlongo>bav1': 'O PR é normal (4 quadradinhos). O intervalo alterado é o QT, não o PR.',
+    'supra>sinus': 'Ritmo sinusal, mas o ST está 3 mm acima da linha de base: não é um traçado normal.',
+    'supra>qtlongo': 'O QT é normal. O achado é a elevação do segmento ST logo depois do QRS.',
+    'supra>bav1': 'PR normal (4 quadradinhos). O achado é o supra de ST.',
+    'tvsp>tvmono': 'O traçado é igual ao da TV monomórfica; o que muda é a clínica: sem pulso central = TV sem pulso, tratada com desfibrilação.',
+    'tvsp>tsv': 'QRS largo (4 quadradinhos), não estreito.',
+    'tvsp>fvgrossa': 'Na FV não há QRS organizado. Aqui há QRS largos, regulares e iguais.',
+    'aesp>sinus': 'O traçado parece sinusal, mas o paciente não tem pulso: ritmo organizado sem pulso é AESP.',
+    'aesp>bradi': 'A FC até é baixa, mas o ponto é a ausência de pulso: AESP.',
+    'aesp>assist': 'Na assistolia não há QRS. Aqui há ritmo organizado no monitor.'
+  };
+
+  /* ---------- tabela-resumo RR × QRS ---------- */
+  const CELLS = {
+    re: { t: 'RR regular · QRS estreito', it: [['sinus', 'Ritmo sinusal (60–100)'], ['bradi', 'Bradicardia sinusal (<60)'], ['taqui', 'Taquicardia sinusal (>100, com P)'], ['bav1', 'BAV 1º grau (PR >5 quadradinhos)'], ['tsv', 'TSV (150–250, sem P)'], ['flutter', 'Flutter 2:1 (150, ondas F)'], ['qtlongo', 'QT longo (T tardia)'], ['supra', 'Supra de ST']] },
+    rl: { t: 'RR regular · QRS largo', it: [['tvmono', 'TV monomórfica'], ['tvsp', 'TV sem pulso'], ['bavt', 'BAVT com escape ventricular (P dissociadas)'], [null, 'TSV com bloqueio de ramo (na dúvida, trate como TV)']] },
+    ie: { t: 'RR irregular · QRS estreito', it: [['fa', 'Fibrilação atrial (sem P)'], ['mobitz1', 'BAV 2º Mobitz I (PR cresce)'], ['mobitz2', 'BAV 2º Mobitz II (PR fixo; QRS pode ser largo)'], [null, 'Flutter com condução variável; extrassístoles']] },
+    il: { t: 'RR irregular · QRS largo', it: [['tvpoli', 'TV polimórfica'], ['torsades', 'Torsades de pointes (QT longo)'], [null, 'FA com bloqueio de ramo ou pré-excitação (FA + WPW)']] },
+    sq: { t: 'Sem QRS organizado', it: [['fvgrossa', 'FV grossa (>3 mm)'], ['fvfina', 'FV fina (<3 mm)'], ['assist', 'Assistolia']] }
+  };
+  function table(r, w) {
+    const cell = k => { const c = CELLS[k]; return `<td class="rrq-${k}"><div class="rrq-h">${c.t}</div><ul>${c.it.map(([id, txt]) => `<li class="${id === r ? 'is-r' : id && id === w ? 'is-w' : ''}${id ? '' : ' muted'}">${txt}${id === r ? ' <b>← este traçado</b>' : id && id === w ? ' ← sua marcação' : ''}</li>`).join('')}</ul></td>`; };
+    return `<div class="tbl rrq"><table><thead><tr><th></th><th>QRS estreito (&lt;3 quadradinhos · &lt;0,12 s)</th><th>QRS largo (≥3 quadradinhos · ≥0,12 s)</th></tr></thead><tbody>
+      <tr><th>RR regular</th>${cell('re')}${cell('rl')}</tr>
+      <tr><th>RR irregular</th>${cell('ie')}${cell('il')}</tr>
+      <tr><th>Sem QRS</th><td colspan="2" class="rrq-sq"><ul class="inline">${CELLS.sq.it.map(([id, txt]) => `<li class="${id === r ? 'is-r' : id === w ? 'is-w' : ''}">${txt}${id === r ? ' <b>← este traçado</b>' : id === w ? ' ← sua marcação' : ''}</li>`).join('')}</ul></td></tr>
+      <tr><th>Sem pulso</th><td colspan="2" class="${r === 'aesp' ? 'is-r' : ''}">Qualquer ritmo organizado da tabela sem pulso central = <b>AESP</b>${r === 'aesp' ? ' <b>← este traçado</b>' : ''}. TV sem pulso e FV = chocáveis; AESP e assistolia = não chocáveis.</td></tr>
+      </tbody></table></div>
+      <p class="small" style="margin:4px 0 0">Depois da célula, refine pela FC (&lt;60, 60–100, &gt;100), pela onda P e pelo PR.</p>`;
+  }
+
+  /* ---------- painel completo ---------- */
+  function cmp(r, w) {
+    const A = ECG.INFO[w].f, B = ECG.INFO[r].f;
+    const rows = Object.keys(B).map(k => `<tr class="${(A[k] || '') !== B[k] ? 'diff' : ''}"><td>${k}</td><td>${A[k] || '—'}</td><td>${B[k]}</td></tr>`).join('');
+    return `<div class="tbl"><table class="cmp"><tr><th>Critério</th><th>${ECG.R[w].name} (sua marcação)</th><th>${ECG.R[r].name} (este traçado)</th></tr>${rows}</table></div>`;
+  }
+  function panel(r, w) {
+    const rd = READ[r], z = marks(r), I = ECG.INFO[r];
+    const wrong = w && w !== r;
+    const steps = [['1. Frequência', rd.fc], ['2. Ritmo (RR)', rd.rr], ['3. Onda P', rd.p], ['4. Intervalo PR', rd.pr], ['5. QRS', rd.qrs]];
+    if (rd.extra) steps.push(['6. ST · T · QT · clínica', rd.extra]);
+    return `<div class="ecgx">
+      ${wrong ? `<div class="callout crit"><b>Por que não é ${ECG.R[w].name}:</b> ${D[r + '>' + w] || ECG.INFO[w].key}</div>${cmp(r, w)}` : ''}
+      <h4>Leitura passo a passo deste traçado</h4>
+      <div class="tbl"><table class="steps5">${steps.map(s => `<tr><th>${s[0]}</th><td>${s[1]}</td></tr>`).join('')}<tr class="concl"><th>Conclusão</th><td><b>${rd.concl}</b></td></tr></table></div>
+      <h4>O traçado marcado</h4>
+      <div class="ecgwrap">${ECG.svg(r, { dur: 6000, ann: true })}</div>
+      <p class="small" style="margin:6px 0 4px"><b>Lupa:</b> um trecho ampliado com cada medida contada em quadradinhos.</p>
+      <div class="ecgwrap zoomwrap">${ECG.zoom(r, z.t0, z.t1, z.m)}</div>
+      <p class="small">${CAL}</p>
+      <h4>Onde este ritmo entra na tabela RR × QRS</h4>
+      ${table(r, wrong ? w : null)}
+      <div class="callout"><b>Pegadinha:</b> ${I.trap}</div>
+    </div>`;
+  }
+  return { panel, table, READ, D };
+})();
+
+/* ===== Explicação detalhada das questões de ECG + tratamento (mesma ordem de ECG_TX) ===== */
+/* e = por que a correta é correta; w[i] = por que a opção i está errada (a correta é sempre a 0 no banco) */
+const ECG_TXW = [
+ { e: 'Paciente estável (lúcida, PA normal) com TSV: a 1ª medida é a manobra vagal. A Valsalva modificada (soprar contra resistência por 15 s e, em seguida, deitar e elevar as pernas) reverte cerca de 4 em cada 10 TSV, sem droga. Se falhar, adenosina 6 mg → 12 mg.',
+   w: [null, 'Adenosina vem depois da manobra vagal, e a primeira dose é 6 mg, não 12 mg.', 'Cardioversão elétrica é para o paciente instável (hipotensão, rebaixamento, dor torácica isquêmica, IC aguda). Ela está estável.', 'Amiodarona não é droga de 1ª linha para TSV por reentrada; usa-se vagal e adenosina.'] },
+ { e: 'Vagal falhou e a paciente segue estável: adenosina 6 mg em bolus rápido em veia calibrosa e proximal (antecubital), seguida de flush de 20 mL de SF e elevação do braço. A meia-vida é de segundos; se demorar a chegar ao coração, não funciona. Sem resposta em 1–2 min: 12 mg.',
+   w: [null, 'Adenosina diluída e lenta é metabolizada antes de chegar ao nó AV: não tem efeito.', 'Digoxina tem início lento e não é droga de reversão de TSV na emergência.', 'Metoprolol é opção depois da adenosina (ou se ela for contraindicada), em doses de 5 mg a cada 5 min — não 15 mg em bolus único.'] },
+ { e: 'TSV com sinais de instabilidade (confusão, sudorese, PA 70/40): cardioversão elétrica sincronizada, 50–100 J bifásico, com sedação breve se der tempo. Sincronizar evita que o choque caia na onda T e induza FV.',
+   w: [null, 'Manobra vagal é para o estável; no instável atrasa o tratamento.', 'Desfibrilação não sincronizada é para FV e TV sem pulso (ou TV polimórfica). Em ritmo organizado com pulso pode cair na T e gerar FV.', 'Diltiazem baixa a PA: piora um paciente já hipotenso.'] },
+ { e: 'No asmático em crise, adenosina e betabloqueador podem desencadear broncoespasmo grave. A alternativa é o bloqueador de canal de cálcio não di-hidropiridínico: verapamil 2,5–5 mg IV ou diltiazem 0,25 mg/kg IV em 2 min.',
+   w: [null, 'Adenosina pode precipitar broncoespasmo grave na asma em crise.', 'Propranolol (betabloqueador não seletivo) causa broncoespasmo.', 'Cardioversão elétrica não é indicada no paciente estável.'] },
+ { e: 'Flutter estável é conduzido como a FA: controlar a frequência (metoprolol 5 mg IV a cada 5 min até 15 mg, ou diltiazem 0,25 mg/kg) e decidir anticoagulação pelo CHA2DS2-VA, porque o átrio também forma trombo.',
+   w: [null, 'Cardioverter um flutter com mais de 48 h de sintomas sem anticoagular por 3 semanas (ou sem ETE) arrisca embolia.', 'Adenosina não reverte o flutter: só aumenta o bloqueio por segundos e "desmascara" as ondas F (ajuda no diagnóstico, não trata).', 'Atropina acelera a condução AV: pode levar o flutter a 1:1 (FC 300).'] },
+ { e: 'Mesmo ritmo, agora instável (hipotensão e dor torácica): cardioversão elétrica sincronizada. A AHA 2025 considera razoável começar com 200 J bifásico no flutter, escalonando se necessário.',
+   w: [null, 'Betabloqueador IV derruba ainda mais a PA de quem já está chocado.', 'Desfibrilação não sincronizada é para ritmos sem pulso; aqui há ritmo organizado com pulso.', 'Instabilidade exige ação imediata; observar não é opção.'] },
+ { e: 'FA com instabilidade (PA 78/50, confusão, dispneia): cardioversão elétrica sincronizada imediata, ≥200 J bifásico pela AHA 2025. No paciente instável não se espera anticoagulação.',
+   w: [null, 'Amiodarona VO demora horas a dias para agir: não serve para o instável.', 'Digoxina tem início lento e não resolve instabilidade.', '50 J é energia baixa para FA (usada em TSV/flutter em alguns protocolos); a AHA 2025 recomenda ≥200 J na FA.'] },
+ { e: 'FA estável, >48 h, sem IC: controle da frequência (metoprolol ou diltiazem) e anticoagulação. Cardioversão eletiva só após 3 semanas de anticoagulação ou com ecocardiograma transesofágico sem trombo, pelo risco de AVC.',
+   w: [null, 'Cardioverter FA com >48 h sem anticoagulação ou ETE pode soltar um trombo do átrio esquerdo.', 'Adenosina não reverte FA (não é reentrada nodal).', 'Reverter já com amiodarona tem o mesmo risco embólico da cardioversão elétrica se >48 h sem anticoagulação.'] },
+ { e: 'FA com FE reduzida (25%) e congestão: controlar a frequência com amiodarona ou digoxina, que não deprimem a contratilidade. Betabloqueador só com cuidado, se o paciente estiver compensado.',
+   w: [null, 'Diltiazem (BCC não di-hidropiridínico) é inotrópico negativo: pode descompensar a IC com FE reduzida.', 'Verapamil também deprime a contratilidade: contraindicado na IC com FE reduzida.', 'Adenosina não trata FA.'] },
+ { e: 'Taquicardia sinusal (P antes de cada QRS, FC 128) é resposta fisiológica à febre e à desidratação da sepse urinária. O tratamento é o da causa: volume, antitérmico, culturas e antibiótico. A FC cai sozinha.',
+   w: [null, 'Adenosina não tem indicação: não é reentrada.', 'Nunca se cardioverte taquicardia sinusal: não é arritmia.', 'Amiodarona não tem papel e ainda pode baixar a PA.'] },
+ { e: 'No politrauma a taquicardia sinusal é compensação do choque hemorrágico. O tratamento é controlar o sangramento e repor sangue (ácido tranexâmico, protocolo de transfusão maciça, cirurgia).',
+   w: [null, 'Baixar a FC tira a única compensação do paciente hipovolêmico: pode levar a PCR.', 'Adenosina não trata taquicardia sinusal.', 'Cardioversão não tem indicação em ritmo sinusal.'] },
+ { e: 'TV monomórfica com pulso e estável: amiodarona 150 mg IV em 10 min (pode repetir; depois 1 mg/min por 6 h), ou procainamida, e chamar especialista. Se persistir, cardioversão sincronizada eletiva sob sedação.',
+   w: [null, 'Verapamil em TV pode causar colapso hemodinâmico: nunca use BCC em taqui de QRS largo sem certeza de que é supraventricular.', 'Desfibrilar é para TV sem pulso; com pulso e estável faz-se droga ou cardioversão sincronizada eletiva.', 'Atropina não tem papel em taquiarritmia.'] },
+ { e: 'TV monomórfica com pulso e instável (dor torácica, PA 76/40): cardioversão elétrica sincronizada imediata, 100 J bifásico inicial, escalonando. O QRS monomórfico permite ao aparelho sincronizar.',
+   w: [null, 'Com pulso e QRS monomórfico, a escolha é a sincronizada; a não sincronizada fica para TV polimórfica ou sem pulso.', 'Adenosina não trata TV e atrasa a terapia elétrica.', 'Lidocaína é alternativa no estável; no instável a conduta é elétrica.'] },
+ { e: 'TV sem pulso é tratada como FV: RCP de alta qualidade e desfibrilação não sincronizada imediata (bifásico 120–200 J ou o máximo do aparelho), seguida de 2 min de RCP.',
+   w: [null, 'Sem pulso não se sincroniza: o choque precisa ser imediato e não sincronizado.', 'Amiodarona 150 mg em 10 min é dose de TV com pulso; na PCR a dose é 300 mg em bolus e só após o 3º choque.', 'Adenosina não tem papel em PCR.'] },
+ { e: 'TV polimórfica instável: desfibrilação não sincronizada (o aparelho não consegue sincronizar QRS que mudam de forma). Com QT basal normal, a causa típica é isquemia: tratar a síndrome coronariana.',
+   w: [null, 'Sincronizar uma TV polimórfica pode atrasar o choque indefinidamente.', 'Magnésio é a droga da torsades (QT longo); aqui o QT era normal e o paciente está instável: choque.', 'Adenosina não trata TV.'] },
+ { e: 'Torsades com pulso e consciente: sulfato de magnésio 1–2 g IV em 15 min, corrigir K (>4) e Mg, e suspender as drogas que alongam o QT (haloperidol, azitromicina).',
+   w: [null, 'Amiodarona alonga o QT: piora a torsades.', 'Haloperidol é uma das drogas que causou o QT longo.', 'Adenosina não tem papel.'] },
+ { e: 'Torsades sem pulso: PCR em ritmo chocável. RCP, desfibrilação não sincronizada e sulfato de magnésio 2 g IV em bolus.',
+   w: [null, 'Sem pulso não se sincroniza.', 'Amiodarona alonga o QT e não é a droga da torsades.', 'Atropina não tem papel em ritmo chocável.'] },
+ { e: 'FV com pás já no tórax: choque não sincronizado imediato e RCP por 2 min logo em seguida, sem checar pulso. Cada minuto sem choque reduz a sobrevida.',
+   w: [null, 'Na FV o choque vem antes da adrenalina (adrenalina só após o 2º choque).', 'Checar pulso por 30 s atrasa o choque; a checagem dura no máximo 10 s e só a cada 2 min.', 'Sincronizar em FV não funciona: não há QRS para o aparelho reconhecer.'] },
+ { e: 'Paciente acordado e conversando não está em FV: é artefato (movimento, eletrodo solto). Trate o paciente, não o monitor: checar eletrodos e reposicionar.',
+   w: [null, 'Chocar um paciente consciente com pulso pode induzir FV de verdade.', 'Não há arritmia para tratar.', 'Adrenalina em paciente com circulação normal causa crise hipertensiva e arritmia.'] },
+ { e: 'Sequência da FV (AHA 2025): 1º choque → RCP 2 min → 2º choque → RCP com adrenalina 1 mg (repetir a cada 3–5 min) → 3º choque → amiodarona 300 mg.',
+   w: [null, 'Amiodarona vem após o 3º choque, não no 2º.', 'Na FV o choque nunca é dispensado quando o ritmo segue chocável.', 'FV persistente não é motivo para parar a RCP.'] },
+ { e: 'Na 3ª checagem com FV: choque + amiodarona 300 mg IV/IO em bolus (ou lidocaína 1–1,5 mg/kg). A 2ª dose de amiodarona é 150 mg.',
+   w: [null, 'A adrenalina já foi dada e só se repete a cada 3–5 min; neste ciclo entra o antiarrítmico.', '150 mg é a 2ª dose de amiodarona na PCR; a 1ª é 300 mg.', 'Ritmo chocável sempre recebe choque.'] },
+ { e: 'FV fina continua sendo FV: ritmo chocável. Aumente o ganho e confira outra derivação para não confundir com assistolia, e desfibrile.',
+   w: [null, 'Tratar como assistolia deixa de chocar um ritmo chocável.', 'Marca-passo não tem papel em FV.', 'Atropina não está no algoritmo de PCR.'] },
+ { e: 'Linha reta: primeiro o protocolo da linha reta (checar cabos, aumentar o ganho, trocar a derivação) para não perder uma FV fina. Confirmada a assistolia: RCP e adrenalina 1 mg o quanto antes, a cada 3–5 min; caçar Hs e Ts.',
+   w: [null, 'Assistolia não é chocável: o choque não ajuda e interrompe compressões.', 'Marca-passo transcutâneo na assistolia não melhora a sobrevida.', 'Atropina saiu do algoritmo de PCR.'] },
+ { e: 'AESP 4 dias após IAM com jugular túrgida: pense em tamponamento por rotura de parede livre. RCP + adrenalina e pericardiocentese guiada por POCUS sem interromper compressões.',
+   w: [null, 'AESP não é ritmo chocável.', 'Trombólise trata TEP ou IAM recente, não tamponamento (pode até piorar o sangramento pericárdico).', 'Atropina não está no algoritmo.'] },
+ { e: 'Trauma torácico com MV abolido e hipertimpanismo: pneumotórax hipertensivo como causa da AESP. RCP e descompressão imediata (agulha no 4º/5º EIC na linha axilar média, depois dreno).',
+   w: [null, 'AESP não é chocável.', 'O exame aponta pneumotórax, não tamponamento: descomprime-se o tórax primeiro.', 'Amiodarona não trata AESP.'] },
+ { e: 'Renal crônico que perdeu diálises: hiperpotassemia é a causa mais provável. RCP + adrenalina + gluconato de cálcio 10% 30 mL (ou cloreto de cálcio 10 mL) e bicarbonato empíricos; depois insulina com glicose e diálise.',
+   w: [null, 'AESP não é chocável.', 'Atropina não está no algoritmo e não trata a causa.', 'Amiodarona não trata AESP nem hiperpotassemia.'] },
+ { e: 'Atleta jovem e assintomático com FC 46: bradicardia sinusal fisiológica (tônus vagal aumentado). Sem sintomas, não se trata.',
+   w: [null, 'Atropina é para bradicardia com instabilidade.', 'Marca-passo não tem indicação sem sintoma nem bloqueio.', 'Dopamina é para bradicardia instável sem resposta à atropina.'] },
+ { e: 'Bradicardia com instabilidade (tontura, hipotensão, confusão): atropina 1 mg IV a cada 3–5 min, até 3 mg. Enquanto isso, preparar marca-passo transcutâneo.',
+   w: [null, 'Adenosina causa bloqueio AV: piora a bradicardia.', 'Amiodarona lentifica ainda mais a condução.', 'Instabilidade exige tratamento.'] },
+ { e: 'Atropina chegou ao teto de 3 mg sem resposta: marca-passo transcutâneo e/ou infusão de dopamina 5–20 mcg/kg/min ou adrenalina 2–10 mcg/min, preparando marca-passo transvenoso.',
+   w: [null, 'A dose máxima de atropina é 3 mg; acima disso não há benefício.', 'Adenosina piora a bradicardia.', 'Lidocaína é antiarrítmico e pode deprimir ainda mais o ritmo.'] },
+ { e: 'BAV de 1º grau assintomático: benigno. Observar e revisar drogas que lentificam o nó AV (aqui o atenolol).',
+   w: [null, 'Marca-passo não é indicado no BAV de 1º grau isolado.', 'Não há instabilidade para usar atropina.', 'Não há gravidade que justifique UTI.'] },
+ { e: 'Mobitz I (Wenckebach) em jovem assintomático, à noite: bloqueio no nó AV, geralmente benigno (tônus vagal). Observar.',
+   w: [null, 'Marca-passo definitivo não é indicado no Wenckebach assintomático.', 'Não há instabilidade para atropina.', 'Amiodarona pioraria o bloqueio.'] },
+ { e: 'Mobitz II com síncope: bloqueio abaixo do His, com alto risco de evoluir para BAVT. Internar com monitor e pás de marca-passo transcutâneo, e avaliar marca-passo definitivo.',
+   w: [null, 'Alta com Holter expõe a paciente a BAVT súbito fora do hospital.', 'Atropina pode piorar o Mobitz II (acelera o átrio e aumenta o bloqueio) e alta é insegura.', 'Betabloqueador piora o bloqueio.'] },
+ { e: 'BAVT com sonolência e hipotensão: marca-passo transcutâneo imediato (e/ou dopamina ou adrenalina), preparando o transvenoso. Atropina pode ser tentada sem atrasar o marca-passo, mas costuma falhar no escape ventricular.',
+   w: [null, 'BAVT instável exige tratamento imediato.', 'Adenosina causa mais bloqueio.', 'Amiodarona pode suprimir o escape ventricular e levar a assistolia.'] },
+ { e: 'IAM com supra inferior: AAS 300 mg mastigado, derivações direitas (V3R/V4R) para ver o VD, anticoagulação e reperfusão — angioplastia primária com porta-balão ≤90 min (ou fibrinólise em ≤30 min se a angioplastia demorar >120 min).',
+   w: [null, 'No IAM com supra o ECG basta: esperar troponina atrasa a reperfusão.', 'Dar alta é perder um infarto em curso.', 'Nitrato alivia a dor mas não reperfunde; e no IAM inferior pode haver VD.'] },
+ { e: 'IAM inferior com hipotensão, pulmões limpos e jugular túrgida = IAM de VD. O VD depende de pré-carga: volume (SF 250–500 mL) e evitar nitrato, morfina e diurético.',
+   w: [null, 'Nitroglicerina reduz pré-carga e pode causar colapso no IAM de VD.', 'Furosemida reduz pré-carga: piora a hipotensão.', 'Morfina causa venodilatação e hipotensão no IAM de VD.'] },
+ { e: 'QTc 540 ms com drogas que alongam QT e K e Mg baixos: suspender haloperidol, ondansetrona e levofloxacino, e repor K (>4) e Mg (>2). QTc >500 ms é alto risco de torsades.',
+   w: [null, 'Ondansetrona é uma das drogas que alongam o QT.', 'Amiodarona também alonga o QT.', 'QTc >500 com distúrbio eletrolítico precisa de correção imediata.'] },
+ { e: 'Pós-PCR com RCE: evitar hiperóxia e hipotensão. SpO2 90–98% (reduzir a FiO2), PAM ≥65, ECG de 12 derivações (cateterismo se supra), controle de temperatura entre 32 e 37,5 °C por ≥36 h, glicemia e neuroproteção.',
+   w: [null, 'Há ritmo organizado com pulso: não se desfibrila.', 'Hiperóxia prolongada piora o desfecho neurológico.', 'Paciente com pulso não recebe compressões.'] },
+ { e: 'Ritmo organizado no monitor sem pulso central é AESP: RCP e adrenalina o quanto antes, e caçar Hs e Ts (hipovolemia, hipóxia, H+, hipo/hipercalemia, hipotermia; tamponamento, tensão no tórax, trombose coronária e pulmonar, tóxicos).',
+   w: [null, 'Sem pulso é PCR, mesmo com ritmo bonito no monitor.', 'AESP não é chocável.', 'Cardioversão não tem papel em PCR.'] }
+];
+if (typeof ECG_TX !== 'undefined' && ECG_TX.length !== ECG_TXW.length) console.warn('ECG_TXW desalinhado', ECG_TX.length, ECG_TXW.length);
+
 /* ===== Motores de treino: casos evolutivos e questões de ECG ===== */
 function vitHTML(v) { return (v || []).map(x => x[0] === '!' ? `<span class="bad">${esc(x.slice(1))}</span>` : `<span>${esc(x)}</span>`).join(''); }
 function fmtPts(x) { return String(Math.round(x * 10) / 10).replace('.', ','); }
@@ -4577,18 +4948,27 @@ MODULE_INIT['ecg-questoes'] = root => {
     $$('[data-o]', box).forEach(b => b.addEventListener('click', () => {
       if (box.dataset.done) return; box.dataset.done = 1; const ok = b.dataset.o === r; mark(ok);
       $$('[data-o]', box).forEach(x => { x.disabled = true; if (x.dataset.o === r) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
-      $('.fb1', cont).innerHTML = `<div class="callout ${ok ? 'ok' : 'crit'}"><b>${name(r)}.</b> ${ECG.INFO[r].key}</div>`;
+      $('.fb1', cont).innerHTML = `<div class="callout ${ok ? 'ok' : 'crit'}"><b>${ok ? 'Correto' : 'Errado'}: é ${name(r)}.</b> ${ECG.INFO[r].key}</div>
+        <details class="reveal" open><summary>Correção detalhada do traçado</summary><div>${ECGX.panel(r, b.dataset.o)}</div></details>`;
       done(ok);
     }));
   }
   function txQuestion(it, cont, done) {
-    const { list, correct } = shuffledOpts(it.o, it.a);
+    const idx = shuffle(it.o.map((_, i) => i)), list = idx.map(i => it.o[i]), correct = idx.indexOf(it.a);
+    const X = (typeof ECG_TXW !== 'undefined' && ECG_TXW[ECG_TX.indexOf(it)]) || { e: it.e, w: [] };
     cont.insertAdjacentHTML('beforeend', `<p><b>Conduta?</b></p><div class="optlist txq">${list.map((o, k) => `<button type="button" data-k="${k}">${o}</button>`).join('')}</div><div class="fb2"></div>`);
     const box = $('.txq', cont);
     $$('[data-k]', box).forEach(b => b.addEventListener('click', () => {
       if (box.dataset.done) return; box.dataset.done = 1; const ok = +b.dataset.k === correct; mark(ok);
       $$('[data-k]', box).forEach((x, k) => { x.disabled = true; if (k === correct) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
-      $('.fb2', cont).innerHTML = `<div class="callout ${ok ? 'ok' : 'crit'}"><b>${ok ? 'Correto.' : 'Resposta: ' + it.o[it.a] + '.'}</b> ${it.e}</div>`;
+      const mine = idx[+b.dataset.k];
+      const others = idx.filter(i => i !== it.a && i !== mine);
+      $('.fb2', cont).innerHTML = `<div class="callout ${ok ? 'ok' : 'crit'}"><b>${ok ? 'Correto.' : 'Errado.'}</b> Resposta: <b>${it.o[it.a]}</b>.</div>
+        ${ok ? '' : `<div class="callout crit"><b>Por que "${it.o[mine]}" está errada:</b> ${X.w[mine] || ''}</div>`}
+        <div class="callout ok"><b>Por que a resposta certa é essa:</b> ${X.e}</div>
+        <h4 style="margin:12px 0 4px">Por que as outras alternativas estão erradas</h4>
+        <ul class="txw">${(ok ? idx.filter(i => i !== it.a) : others).map(i => `<li><b>${it.o[i]}</b> — ${X.w[i] || ''}</li>`).join('')}</ul>
+        <div class="callout"><b>Conduta completa para ${name(it.r)}:</b> ${ECG.INFO[it.r].cd}</div>`;
       done(ok);
     }));
   }
@@ -4598,8 +4978,7 @@ MODULE_INIT['ecg-questoes'] = root => {
     const body = $('.qbody', host), foot = $('.qfoot', host); ECG.attachCaliper($('.ecgwrap', host));
     const res = [];
     const finish = () => {
-      foot.innerHTML = `<button class="btn small" type="button" data-ann>Ver traçado com marcações</button><button class="btn primary" type="button" data-next>${prova && prova.i >= prova.items.length - 1 ? 'Ver resultado' : 'Próxima questão →'}</button>`;
-      $('[data-ann]', foot).addEventListener('click', ev => { $('.ecgwrap', host).innerHTML = ECG.svg(r, { dur: 6000, ann: true }); ev.target.remove(); });
+      foot.innerHTML = `<button class="btn primary" type="button" data-next>${prova && prova.i >= prova.items.length - 1 ? 'Ver resultado' : 'Próxima questão →'}</button>`;
       if (kind === 'id') body.insertAdjacentHTML('beforeend', `<div class="callout"><b>Conduta:</b> ${ECG.INFO[r].cd}</div>`);
       $('[data-next]', foot).addEventListener('click', () => after(res.every(Boolean)));
     };
