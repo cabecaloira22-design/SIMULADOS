@@ -352,6 +352,12 @@ details.reveal>div{padding:2px 14px 12px}
 .rrq .is-r{background:var(--ok-soft);border-radius:4px;padding:1px 4px;font-weight:600}
 .rrq .is-w{background:var(--crit-soft);border-radius:4px;padding:1px 4px;text-decoration:line-through;text-decoration-thickness:1px}
 .txw li{margin:6px 0}
+/* Roteiros OSCE */
+.fl-q{font-weight:600}
+.fl-n{display:inline-block;min-width:1.6em;color:var(--ink-soft);font-size:.8rem}
+.fl-a{color:var(--ink-soft)}
+.fl-r{display:inline-block;margin-top:3px;font-size:.82rem;background:var(--info-soft,#e8f1fb);border-radius:4px;padding:1px 6px}
+.fl-stage .vignette p{line-height:1.45}
 
 </style>
 </head>
@@ -385,6 +391,7 @@ details.reveal>div{padding:2px 14px 12px}
     <a class="nav" href="#dispneia"><span class="dot"></span>Dispneia e pneumotórax</a>
     <div class="navgroup">Treino</div>
     <a class="nav" href="#anotacoes"><span class="dot"></span>Anotações da professora</a>
+    <a class="nav" href="#falas"><span class="dot"></span>Roteiros OSCE (falas)</a>
     <a class="nav" href="#checklists"><span class="dot"></span>Checklists de procedimentos</a>
     <a class="nav" href="#casos"><span class="dot"></span>Casos evolutivos</a>
     <a class="nav" href="#ecg-questoes"><span class="dot"></span>Questões de ECG</a>
@@ -404,6 +411,7 @@ details.reveal>div{padding:2px 14px 12px}
   <h2>Estações</h2>
   <div class="home-grid">
     <a href="#anotacoes"><b>Anotações da professora</b><span>As 39 fotos do quadro interpretadas por matéria: dramatização do caso Judite (AVC), trauma da UPA Leste, MOVE-EG, choque, sepse, CAD, convulsão, PCR e ofídicos.</span></a>
+    <a href="#falas"><b>Roteiros OSCE: o que falar</b><span>16 estações no formato da prova com as falas exatas para tirar nota máxima, incluindo casos que evoluem (ofídico → anafilaxia → hipercalemia; TV → PCR → pós-PCR).</span></a>
     <a href="#checklists"><b>Checklists de procedimentos</b><span>12 manejos do resumo da OSCE (SRI, gasometria, pneumotórax, CAD, sepse, TCE, AVC, choque hemorrágico, afogamento, anafilaxia, ofídico) em modo estudo e modo prova.</span></a>
     <a href="#casos"><b>Casos evolutivos · 23 casos</b><span>Casos que pioram enquanto você conduz, ligando estações: picada → anafilaxia → via aérea cirúrgica; IAM → BAVT; CAD → TV polimórfica.</span></a>
     <a href="#ecg-questoes"><b>Questões de ECG</b><span>Identificação contínua, ECG + tratamento com contexto clínico e prova mista de 20 questões com placar ao vivo.</span></a>
@@ -3240,6 +3248,19 @@ details.reveal>div{padding:2px 14px 12px}
   <div id="pk-view" hidden></div>
 </section>
 
+<section class="module" id="falas">
+  <div class="mhead">
+    <div class="eyebrow">Treino de estação · falas exatas</div>
+    <h1>Roteiros OSCE: o que falar</h1>
+    <p class="lede">Estações completas no formato da prova — local, paciente, história, queixas, exame físico, sinais vitais e tarefa — com <b>as frases exatas</b> que dão a pontuação, na ordem certa, e o que o avaliador responde. Vários casos evoluem: o ofídico vira anafilaxia ao soro e depois hipercalemia; a TV estável vira instável, depois PCR e retorno da circulação. No <b>roteiro completo</b> você lê e marca o que já fala de cor; em <b>treinar falando</b> você escreve cada fala, confere com o roteiro e se autoavalia, etapa por etapa.</p>
+    <div class="chips"><span class="chip">16 estações</span><span class="chip">Falas pela AHA 2025, AHA/ASA 2026, ATLS 11, ADA 2024, MS 2024 e o quadro da professora</span></div>
+  </div>
+  <div class="rhythm-picker" id="fl-mode"><button type="button" data-m="roteiro">Roteiro completo</button><button type="button" data-m="treino">Treinar falando</button></div>
+  <div class="stickybar" id="fl-score"></div>
+  <div class="caselist" id="fl-list"></div>
+  <div id="fl-view" hidden></div>
+</section>
+
   </main>
 </div>
 <script>
@@ -5362,6 +5383,606 @@ MODULE_INIT['checklists'] = root => {
     updBar(); step(); window.scrollTo(0, 0);
   }
   setMode(mode);
+};
+
+/* ===== Roteiros OSCE com falas exatas — parte 1 =====
+   Linha: [fala (o que dizer em voz alta), ação (o que fazer), peso, resposta do avaliador]
+   Fase: {p:'Nome'} */
+const FALAS = [];
+const ABRE = (nome, quem = 'você') => [
+  {p:'Abertura'},
+  [`Bom dia, ${nome}. Eu sou o doutor [seu nome], médico da emergência, e vou cuidar de ${quem} agora. Antes de tudo vou higienizar as mãos e colocar luvas, máscara e óculos.`, 'Higienizar as mãos e calçar EPI na frente do avaliador.', 1],
+  [`Confirma para mim seu nome completo e sua data de nascimento?`, 'Identificação do paciente.', 1]
+];
+const MOV = (o2 = 'Por enquanto sem oxigênio, porque a saturação está acima de 94%; reavalio a cada mudança.', r = '') => [
+  {p:'MOVE-EG'},
+  ['Vou monitorizar o paciente: cardioscópio, oxímetro de pulso e pressão não invasiva, com medida a cada 5 minutos.', 'Pedir à enfermagem.', 2],
+  [o2, '', 2],
+  ['Peço dois acessos venosos periféricos, curtos e calibrosos, 16 ou 18G, e já colho os exames.', '', 2],
+  ['Quero também um ECG de 12 derivações e a glicemia capilar.', '', 2, r]
+];
+
+FALAS.push({ id:'ofidico', t:'Acidente ofídico crotálico → anafilaxia ao soro → hipercalemia', area:'Ambientais', mod:'anafilaxia',
+ st:[
+  { tit:'Etapa 1 · Picada de cobra', c:{ local:'Sala de emergência — UPA / pronto-socorro hospitalar (Minas Gerais).', pac:'Marcos, 34 anos, trabalhador rural.',
+     hist:'Deu entrada há 15 minutos trazido por colegas após ser picado no tornozelo direito enquanto limpava um pasto seco há cerca de 2 horas. Não viu a serpente, apenas ouviu um ruído seco na vegetação antes da picada. Os colegas amarraram um cadarço apertado logo acima do joelho direito para "impedir o veneno de subir".',
+     quei:'Formigamento discreto no tornozelo, visão embaçada ("enxergando tudo duplo"), dificuldade para manter os olhos abertos e dores musculares difusas. Nega dor intensa no local.',
+     ef:[['Geral','Consciente, orientado, hipocorado +/4+, afebril. Ptose palpebral bilateral evidente e dificuldade para movimentar os globos oculares.'],['Membro inferior direito','Duas marcas puntiformes na face lateral do tornozelo, sem edema, equimose ou bolhas. Cadarço amarrado firmemente no terço distal da coxa.'],['Diurese','Urinou há 10 minutos: urina "muito escura, parecendo chá-mate".']],
+     sv:'PA 118×76 mmHg · FC 88 bpm · FR 18 irpm · SatO2 97% em ar ambiente' },
+    tarefa:'Conduza o atendimento inicial, identifique o tipo de acidente, classifique a gravidade e prescreva o tratamento.',
+    s:[ ...ABRE('Marcos'), ...MOV(),
+      {p:'Primeiras medidas'},
+      ['Vou retirar esse cadarço agora. Garrote não impede o veneno de subir e piora a lesão do membro. Também não vamos cortar, sugar, colocar gelo nem nada no local.', 'Retirar o garrote.', 3],
+      ['Vou manter você deitado, em repouso, com a perna elevada. O acesso venoso vai ser no braço, nunca no membro picado.', '', 2],
+      ['Marcos, você trouxe a cobra ou tirou foto? Alguém tomou algum remédio ou passou alguma coisa no local? Tem alergia a algum remédio, a soro de cavalo ou já tomou soro antes?', 'Anamnese dirigida.', 1, 'Não trouxe a cobra. Nunca tomou soro. Sem alergias.'],
+      {p:'Diagnóstico'},
+      ['O ruído seco é o chocalho. A lesão local quase não existe, só parestesia, e ele tem fácies miastênica — ptose bilateral e visão dupla —, mialgia difusa e urina escura de mioglobina. Isso é um acidente crotálico, por cascavel.', 'Nomear o gênero e justificar.', 3],
+      ['Pela classificação do Ministério da Saúde é um acidente crotálico GRAVE: fácies miastênica evidente, mialgia e urina escura.', '', 3],
+      {p:'Exames'},
+      ['Peço: tempo de coagulação de Lee-White, coagulograma, hemograma, CPK, ureia, creatinina, sódio, potássio, cálcio, gasometria venosa e urina tipo 1 para mioglobinúria.', '', 2, 'TC incoagulável; CPK 8.500; creatinina 1,1; K 4,6.'],
+      {p:'Tratamento'},
+      ['Prescrevo soro anticrotálico, 20 ampolas, endovenoso, diluído em soro fisiológico, correndo em 20 a 60 minutos. O soro é a prioridade e não depende do resultado dos exames.', '', 3],
+      ['Não faço pré-medicação de rotina, mas quero a adrenalina 1 mg/mL e o material de via aérea ao lado do leito durante toda a infusão.', '', 2],
+      ['Hidratação vigorosa com soro fisiológico para manter diurese de 1 a 2 mL/kg/h, para proteger o rim da mioglobina. Passo sonda vesical de demora para medir a diurese de hora em hora.', '', 3],
+      ['Analgesia com dipirona 1 g endovenosa. Lavo o local com água e sabão, sem curativo oclusivo. Verifico a vacina antitetânica.', '', 1],
+      ['Vou internar, notificar o caso no SINAN e repetir o tempo de coagulação 24 horas após o soro.', '', 1]
+    ], fim:'Dez minutos após iniciar o soro anticrotálico, a enfermeira chama você.' },
+  { tit:'Etapa 2 · Reação ao soro', c:{ txt:'Marcos refere coceira no corpo todo, "garganta fechando" e falta de ar. Placas urticariformes no tronco, edema de lábios, rouquidão e sibilos difusos.', sv:'PA 78×44 mmHg · FC 128 bpm · FR 28 irpm · SatO2 89%' },
+    tarefa:'Reconheça e trate a complicação.',
+    s:[
+      ['Isso é anafilaxia ao soro heterólogo: pele, via aérea e hipotensão depois da exposição. Para a infusão do soro agora.', 'Fechar o soro.', 3],
+      ['Adrenalina intramuscular, 0,5 mg — meio mililitro da ampola de 1 mg/mL — no vasto lateral da coxa. Repito a cada 5 a 15 minutos se não melhorar.', 'Aplicar na coxa (não no deltoide).', 3],
+      ['Deito o paciente com as pernas elevadas; oxigênio em máscara não reinalante a 15 litros por minuto.', '', 2],
+      ['Soro fisiológico 1 a 2 litros endovenoso aberto, rápido, pela hipotensão.', '', 2],
+      ['Atenção à via aérea: tem rouquidão e edema de lábios. Chamo ajuda e deixo pronto o material de via aérea difícil e de cricotireoidostomia.', '', 2],
+      ['Como adjuvantes, depois da adrenalina: difenidramina 50 mg endovenosa, hidrocortisona 200 mg endovenosa e salbutamol inalatório pelo broncoespasmo.', '', 1, 'Após 5 min: PA 112×70, sibilos menores, sem estridor.'],
+      ['Ele melhorou. O soro anticrotálico continua indicado: vou reiniciar a infusão mais diluída e mais lenta, com monitorização e adrenalina à mão.', '', 3],
+      ['Vou deixar em observação por pelo menos 12 horas pelo risco de reação bifásica.', '', 1]
+    ], fim:'Doze horas depois o paciente está oligúrico.' },
+  { tit:'Etapa 3 · Rabdomiólise e hipercalemia', c:{ txt:'Diurese de 15 mL nas últimas 3 horas. Urina cor de coca-cola. CPK 42.000; creatinina 3,4; potássio 6,8; HCO3 15. ECG com ondas T apiculadas e QRS levemente alargado.', sv:'PA 136×84 · FC 62 · SatO2 96%' },
+    tarefa:'Conduza a complicação.',
+    s:[
+      ['É lesão renal aguda por rabdomiólise, uma complicação do veneno crotálico, com hipercalemia grave e alteração no ECG.', '', 3],
+      ['Primeiro protejo o coração: gluconato de cálcio 10%, 10 a 30 mL endovenoso em 5 a 10 minutos, com monitor. Repito se o ECG não melhorar.', '', 3],
+      ['Depois desloco o potássio para dentro da célula: insulina regular 10 unidades endovenosa com 50 mL de glicose a 50%, e salbutamol inalatório. Faço glicemia capilar de hora em hora.', '', 3],
+      ['Pela acidose, bicarbonato de sódio. Furosemida só se ele estiver hidratado e responder.', '', 1],
+      ['Chamo a nefrologia: hipercalemia refratária, oligúria e acidose são indicação de hemodiálise.', '', 2],
+      ['Repito potássio e ECG em 1 a 2 horas.', '', 1]
+    ] }
+ ],
+ erros:['Manter o garrote ou mandar sugar/cortar', 'Atrasar o soro esperando exame', 'Puncionar o membro picado', 'Esquecer a hidratação e a diurese (rim)', 'Na anafilaxia: dar anti-histamínico antes da adrenalina ou abandonar o soro']
+});
+
+FALAS.push({ id:'avc', t:'AVC isquêmico → trombólise → transformação hemorrágica', area:'Neuro', mod:'avc',
+ st:[
+  { tit:'Etapa 1 · Déficit súbito', c:{ local:'Pronto-socorro de hospital com tomografia e trombólise.', pac:'Judite, 80 anos, 60 kg, hipertensa.',
+     hist:'A filha conta que às 8h ela estava bem tomando café. Às 9h20 apresentou boca torta, fala enrolada e fraqueza no braço direito. Chegou às 9h40.', quei:'Não consegue explicar; responde com palavras trocadas.',
+     ef:[['Neuro','Abre os olhos espontaneamente, palavras inapropriadas, obedece comandos. Desvio de rima para a esquerda, queda do braço direito, disartria.'],['ACV','Ritmo irregular, sem sopros.']],
+     sv:'PA 210×120 mmHg · FC 112 bpm irregular · FR 16 · SatO2 91% · TEC 4 s' },
+    tarefa:'Atenda a paciente e defina a conduta.',
+    s:[ ...ABRE('dona Judite', 'a senhora'),
+      ...MOV('Saturação de 91%: coloco cateter nasal para manter entre 92 e 94% — no AVC não se dá oxigênio para quem satura bem.'),
+      {p:'Reconhecimento'},
+      ['Glicemia capilar, por favor, antes de qualquer coisa: hipoglicemia imita AVC.', '', 3, 'Glicemia 132 mg/dL.'],
+      ['Que horas ela foi vista bem pela última vez?', '', 3, 'Às 8h.'],
+      ['Cincinnati 3 de 3: desvio de rima, queda do braço e alteração da fala. Glasgow 12: ocular 4, verbal 2, motor 6. A suspeita é AVC agudo.', '', 2],
+      ['Aciono o protocolo de AVC e a neurologia, e peço tomografia de crânio sem contraste imediata, em até 10 minutos.', '', 3, 'TC sem sangramento; ASPECTS 9.'],
+      ['Exames sem atrasar a trombólise: hemograma com plaquetas, coagulograma, ureia, creatinina, eletrólitos e troponina.', '', 1],
+      ['O ECG mostra fibrilação atrial: sem onda P, QRS estreito e RR irregular. Provável AVC cardioembólico.', '', 1],
+      {p:'Decisão'},
+      ['NIHSS 8. TC sem sangue, ASPECTS 9, dentro de 4,5 horas do último momento bem — 1h40. Ela tem indicação de trombólise.', '', 3],
+      ['Confirmo as exclusões em voz alta: não usa anticoagulante, sem AVC, TCE ou cirurgia recentes, sem sangramento, plaquetas e coagulação normais.', '', 2],
+      ['A PA está 210 por 120: antes do trombolítico preciso de menos de 185 por 110. Inicio nitroprussiato de sódio em bomba de infusão, titulando.', '', 3, 'PA 178×104.'],
+      ['Alteplase 0,9 mg/kg: 54 mg no total. 5,4 mg em bolus em 1 minuto e 48,6 mg em bomba em 60 minutos. Como alternativa, tenecteplase 0,25 mg/kg em bolus único.', 'Fazer a conta em voz alta.', 3],
+      ['Depois da trombólise: PA abaixo de 180 por 105, NIHSS e sinais vitais a cada 15 minutos por 2 horas, sem antiagregante ou anticoagulante por 24 horas, e angiotomografia para avaliar trombectomia.', '', 2]
+    ], fim:'Quarenta minutos após o início da alteplase, a paciente vomita e fica mais sonolenta.' },
+  { tit:'Etapa 2 · Piora durante a trombólise', c:{ txt:'NIHSS subiu de 8 para 16. Abre os olhos apenas à dor. Pupila esquerda maior que a direita.', sv:'PA 240×120 · FC 48 · respiração irregular' },
+    tarefa:'O que está acontecendo e o que fazer?',
+    s:[
+      ['O NIHSS piorou 8 pontos: suspeita de transformação hemorrágica. Suspendo a alteplase imediatamente.', 'Fechar a infusão.', 3],
+      ['Hipertensão, bradicardia e respiração irregular são a tríade de Cushing: hipertensão intracraniana com risco de herniação.', '', 3],
+      ['Glasgow em queda e não protege a via aérea: intubação em sequência rápida, com confirmação por capnografia.', '', 3],
+      ['Tomografia de crânio urgente e neurocirurgia.', '', 2],
+      ['Medidas para HIC: cabeceira a 30 graus, cabeça alinhada, sedação, manitol 0,5 a 1 g/kg ou salina hipertônica.', '', 2],
+      ['Coleto coagulograma e fibrinogênio; se houver sangramento, crioprecipitado 10 unidades e ácido tranexâmico.', '', 2]
+    ] }
+ ],
+ erros:['Não perguntar o horário do início', 'Não fazer glicemia', 'Trombolisar com PA >185/110', 'Errar a dose do alteplase', 'Não suspender a infusão quando o NIHSS piora']
+});
+
+FALAS.push({ id:'tce', t:'TCE grave → herniação → convulsão', area:'Neuro', mod:'tce',
+ st:[
+  { tit:'Etapa 1 · Motociclista', c:{ local:'Sala vermelha, trazido pelo SAMU com colar e prancha.', pac:'Lucas, 24 anos.', hist:'Colisão de moto contra carro em alta velocidade, sem capacete. Socorrista relata Glasgow 10 na cena.', quei:'Não responde a perguntas.',
+     ef:[['Neuro','Abre os olhos à dor, sons incompreensíveis, flexão anormal ao estímulo. Pupila direita 5 mm pouco reativa, esquerda 3 mm reativa.'],['Cabeça','Hematoma retroauricular direito, otorragia direita.']],
+     sv:'PA 150×90 · FC 58 · FR 10 irregular · SatO2 90%' },
+    tarefa:'Conduza o atendimento.',
+    s:[
+      {p:'Cena e xABCDE'},
+      ['Cena segura, estou de EPI. Sou o doutor [seu nome]. Vou fazer o atendimento primário do ATLS.', '', 1],
+      ['X: sem hemorragia externa exsanguinante.', 'Inspecionar.', 1],
+      ['A: a via aérea não está protegida; mantenho o colar cervical e a restrição de movimento da coluna.', '', 2],
+      ['Glasgow 7 — ocular 2, verbal 2, motor 4 — e sinais de herniação: intubação em sequência rápida, com estabilização manual da coluna.', '', 3],
+      ['Pré-oxigenação, etomidato 0,3 mg/kg e rocurônio 1,2 mg/kg (ou succinilcolina 1,5 mg/kg). Confirmo o tubo com capnografia.', '', 2],
+      ['B: ventilação para saturação acima de 94% e PaCO2 entre 35 e 45. Ausculta e expansibilidade.', '', 2],
+      ['C: dois acessos calibrosos, soro fisiológico; no TCE não aceito hipotensão — PAS de pelo menos 110 mmHg.', '', 3],
+      ['D: anisocoria com midríase à direita e bradicardia com hipertensão: herniação uncal. E: exponho e previno hipotermia; hematoma retroauricular — sinal de Battle — e otorragia sugerem fratura de base de crânio.', '', 3],
+      {p:'Conduta'},
+      ['Tomografia de crânio sem contraste e de coluna cervical assim que estabilizar. Chamo a neurocirurgia agora.', '', 3, 'Hematoma epidural temporal direito biconvexo, desvio de linha média de 8 mm.'],
+      ['Hematoma extradural com desvio maior que 5 mm: indicação de craniotomia de urgência.', '', 2],
+      ['Enquanto isso: cabeceira a 30 graus, cabeça alinhada, sedação e manitol 20% 1 g/kg ou salina hipertônica; hiperventilação breve, PaCO2 30 a 35, só como ponte.', '', 3]
+    ], fim:'Ainda na sala, o paciente apresenta crise tônico-clônica generalizada.' },
+  { tit:'Etapa 2 · Crise convulsiva', c:{ txt:'Crise tônico-clônica há 2 minutos, paciente intubado e sedado.', sv:'PA 160×92 · FC 110 · SatO2 95%' },
+    tarefa:'Trate a crise.',
+    s:[
+      ['Benzodiazepínico: diazepam 10 mg endovenoso (ou midazolam).', '', 3],
+      ['Em seguida anticonvulsivante de ataque: fenitoína 20 mg/kg em soro fisiológico, no máximo 50 mg por minuto, com monitor — ou levetiracetam 60 mg/kg.', '', 3],
+      ['Mantenho a profilaxia por 7 dias. Glicemia capilar e sódio.', '', 1]
+    ] }
+ ],
+ erros:['Tirar o colar antes da imagem', 'Aceitar hipotensão no TCE', 'Hiperventilar de rotina', 'Não chamar a neurocirurgia']
+});
+
+FALAS.push({ id:'trauma', t:'Politrauma: choque hemorrágico → pneumotórax hipertensivo', area:'Trauma', mod:'choque',
+ st:[
+  { tit:'Etapa 1 · Choque hemorrágico', c:{ local:'Sala vermelha.', pac:'Paulo, 30 anos, 80 kg.', hist:'Motociclista, colisão frontal há 40 minutos. Sangramento ativo de ferida na coxa direita com osso exposto.', quei:'"Estou com muita sede e frio."',
+     ef:[['Geral','Pálido, sudoreico, confuso, extremidades frias.'],['Pelve','Dor à palpação suave.'],['Coxa D','Fratura exposta de fêmur com sangramento em jato.']],
+     sv:'PA 80×50 · FC 132 · FR 28 · SatO2 94% · TEC 4 s' },
+    tarefa:'Conduza o atendimento primário.',
+    s:[
+      ['Cena segura, EPI. Sou o doutor [seu nome]. Começo pelo xABCDE do ATLS 11.', '', 1],
+      ['X: sangramento exsanguinante na coxa. Compressão direta forte; se não parar, torniquete 5 a 7 cm acima da ferida e anoto o horário.', 'Comprimir / aplicar torniquete.', 3],
+      ['A: fala, via aérea pérvia; mantenho colar cervical e mobilização em bloco.', '', 2],
+      ['B: oxigênio em máscara não reinalante a 15 litros; ausculto e percuto o tórax procurando pneumotórax e hemotórax.', '', 2, 'MV presente bilateral.'],
+      ['C: choque hemorrágico classe III: FC 132, PA 80, confusão. Dois acessos 14 ou 16G ou intraósseo, e colho tipagem, prova cruzada, hemograma, coagulograma, gasometria com lactato e cálcio iônico.', '', 3],
+      ['Ácido tranexâmico 1 grama em 10 minutos, porque estamos dentro de 3 horas do trauma, e mais 1 grama em 8 horas.', '', 3],
+      ['Cristaloide aquecido restrito, menos de 500 mL, e sangue precoce: ativo o protocolo de transfusão maciça, hemácias, plasma e plaquetas 1:1:1, com reposição de cálcio.', '', 3],
+      ['Hipotensão permissiva até controlar o sangramento: PAM entre 60 e 65 — desde que não haja TCE.', '', 2],
+      ['Dor na pelve: amarro cinta pélvica no nível dos trocânteres. FAST e raio-x de tórax e pelve na sala.', '', 2],
+      ['D: Glasgow e pupilas. E: exponho e aqueço com manta térmica e fluidos aquecidos para evitar o diamante letal: hipotermia, acidose, coagulopatia e hipocalcemia.', '', 2],
+      ['Sondagem vesical para diurese e acionamento da cirurgia para controle definitivo do sangramento.', '', 2]
+    ], fim:'Após 10 minutos, o paciente piora subitamente da respiração.' },
+  { tit:'Etapa 2 · Piora respiratória', c:{ txt:'Muito dispneico e agitado. Traqueia desviada para a esquerda, turgência jugular, hemitórax direito com MV abolido e hipertimpanismo.', sv:'PA 70×40 · FC 140 · SatO2 82%' },
+    tarefa:'Conduza.',
+    s:[
+      ['Pneumotórax hipertensivo à direita: diagnóstico clínico, não espero raio-x.', '', 3],
+      ['Descompressão imediata com jelco 14G no 4º ou 5º espaço intercostal, anterior à linha axilar média, na borda superior da costela de baixo, após antissepsia.', 'Indicar o local no boneco.', 3, 'Saída de ar sob pressão; PA 98×60, SatO2 91%.'],
+      ['Em seguida drenagem torácica em selo d\'água no 5º espaço intercostal, entre as linhas axilares anterior e média.', '', 3],
+      ['Confirmo oscilação no frasco, reavalio e peço raio-x de controle.', '', 1]
+    ] }
+ ],
+ erros:['Começar pelo A com sangramento ativo', 'Grande volume de cristaloide', 'Esquecer o ácido tranexâmico', 'Esperar raio-x no pneumotórax hipertensivo']
+});
+
+FALAS.push({ id:'ptxa', t:'Ferimento torácico: pneumotórax aberto', area:'Trauma', mod:'dispneia',
+ st:[
+  { tit:'Etapa única', c:{ local:'Pronto-socorro.', pac:'Rafael, 29 anos.', hist:'Ferido por faca no tórax há 30 minutos.', quei:'Falta de ar e dor.',
+     ef:[['Tórax','Ferida de 3 cm no 5º EIC direito, linha axilar anterior, com som de ar entrando e saindo ("ferida soprante"). MV reduzido à direita.']],
+     sv:'PA 110×70 · FC 112 · FR 30 · SatO2 88%' },
+    tarefa:'Conduza o atendimento.',
+    s:[
+      ['Cena segura, EPI, sou o doutor [seu nome]. xABCDE.', '', 1],
+      ['A: fala, via aérea pérvia. Oxigênio em máscara não reinalante a 15 litros.', '', 2],
+      ['B: ferida torácica aspirativa: pneumotórax aberto.', '', 3],
+      ['Faço curativo de três pontas: limpo a pele, coloco plástico estéril que ultrapasse 2 a 3 cm das bordas e fixo três lados, deixando um livre para o ar sair.', 'Demonstrar no boneco.', 3],
+      ['Não fecho os quatro lados: viraria pneumotórax hipertensivo. Se piorar, levanto uma ponta do curativo.', '', 2],
+      ['C: dois acessos, monitor, coleta de exames. Analgesia com morfina titulada.', '', 2],
+      ['Drenagem torácica em selo d\'água em local diferente da ferida, no 5º espaço intercostal entre as axilares anterior e média; depois fechamento cirúrgico da ferida.', '', 3],
+      ['Antibiótico, cefazolina, e profilaxia antitetânica. D e E completos.', '', 1]
+    ] }
+ ],
+ erros:['Fechar os 4 lados', 'Drenar pela ferida']
+});
+
+FALAS.push({ id:'sepse', t:'Sepse pulmonar → choque séptico → refratário', area:'Infecção', mod:'sepse',
+ st:[
+  { tit:'Etapa 1 · Febre e dispneia', c:{ local:'Pronto-socorro.', pac:'José, 68 anos, 70 kg, diabético.', hist:'Tosse produtiva, febre e falta de ar há 3 dias. Hoje confuso.', quei:'"Estou muito cansado."',
+     ef:[['Tórax','Estertores crepitantes em base direita.'],['Perfusão','Extremidades frias, livedo em joelhos.']],
+     sv:'PA 84×46 (PAM 59) · FC 124 · FR 30 · SatO2 89% · T 39,1 °C · TEC 5 s' },
+    tarefa:'Atenda e prescreva.',
+    s:[ ...ABRE('seu José', 'o senhor'),
+      ...MOV('Saturação de 89%: oxigênio em cateter nasal, depois máscara se não atingir 92 a 96%.'),
+      ['Suspeita de sepse de foco pulmonar com disfunção orgânica: confusão, hipotensão, hipoxemia, taquipneia.', '', 3],
+      ['Exames: lactato, duas hemoculturas de sítios diferentes, cultura de escarro, hemograma, PCR, ureia, creatinina, bilirrubinas, coagulograma, gasometria arterial e raio-x de tórax.', '', 3, 'Lactato 5,2.'],
+      ['Antibiótico na primeira hora, sem esperar exames: ceftriaxona 2 g endovenosa mais azitromicina 500 mg.', '', 3],
+      ['Hipotensão e lactato acima de 4: cristaloide 30 mL/kg — 2.100 mL — nas primeiras 3 horas, em bolus de 500 mL, reavaliando a cada bolus.', '', 3],
+      ['Sonda vesical de demora para medir diurese, meta acima de 0,5 mL/kg/h.', '', 2]
+    ], fim:'Após 2 litros de cristaloide, PA 78×42 (PAM 54).' },
+  { tit:'Etapa 2 · Choque séptico', c:{ txt:'Sem resposta ao volume.', sv:'PAM 54 · FC 130 · lactato 5,8' },
+    tarefa:'Conduza.',
+    s:[
+      ['Hipotensão após volume: choque séptico. Inicio noradrenalina, em veia periférica calibrosa enquanto passam o acesso central, para PAM de 65 ou mais.', '', 3],
+      ['Peço vaga de UTI, acesso venoso central guiado por ultrassom e pressão arterial invasiva.', '', 2],
+      ['Controle do foco e reavaliação: lactato a cada 2 horas, tempo de enchimento capilar e diurese.', '', 2]
+    ], fim:'Noradrenalina já em 0,4 mcg/kg/min há 4 horas, PAM 60.' },
+  { tit:'Etapa 3 · Choque refratário', c:{ txt:'Noradrenalina em dose alta.', sv:'PAM 60' },
+    tarefa:'Próximos passos.',
+    s:[
+      ['Noradrenalina acima de 0,25 mcg/kg/min: associo vasopressina 0,03 U/min.', '', 3],
+      ['E hidrocortisona 50 mg endovenosa de 6 em 6 horas.', '', 3],
+      ['Se houver disfunção cardíaca no ecocardiograma, dobutamina. Glicemia entre 140 e 180, profilaxia de TVP e de úlcera de estresse.', '', 1]
+    ] }
+ ],
+ erros:['Atrasar o antibiótico', 'Não colher lactato e hemoculturas', 'Esperar acesso central para iniciar noradrenalina']
+});
+
+FALAS.push({ id:'cad', t:'Cetoacidose diabética → hipocalemia → transição', area:'Metabólicas', mod:'cad',
+ st:[
+  { tit:'Etapa 1 · Vômitos e dor abdominal', c:{ local:'Pronto-socorro.', pac:'Ana, 19 anos, 60 kg, diabética tipo 1.', hist:'Parou a insulina há 3 dias. Poliúria, polidipsia, vômitos e dor abdominal.', quei:'"Estou com muita sede e enjoo."',
+     ef:[['Geral','Desidratada 3+/4+, hálito cetônico, respiração rápida e profunda (Kussmaul).']],
+     sv:'PA 100×60 · FC 118 · FR 28 · SatO2 98% · glicemia capilar 418' },
+    tarefa:'Diagnostique e trate.',
+    s:[ ...ABRE('Ana'), ...MOV(),
+      ['Glicemia 418, Kussmaul e hálito cetônico: suspeita de cetoacidose diabética. Jejum.', '', 2],
+      ['Exames: gasometria venosa, cetonemia, sódio, potássio, cloro, ureia, creatinina, fósforo, hemograma, urina 1 e urocultura. Calculo ânion gap.', '', 2, 'pH 7,10; HCO3 10; K 4,2; Na 132; Cl 96; cetonemia 5,1.'],
+      ['Ânion gap = 132 − (96 + 10) = 26. Glicemia acima de 250, pH abaixo de 7,3, bicarbonato baixo e cetonemia: cetoacidose diabética.', '', 3],
+      ['Primeiro volume: soro fisiológico 1 a 1,5 litro na primeira hora.', '', 3],
+      ['Antes da insulina olho o potássio: 4,2 — entre 3,5 e 5 — então reponho potássio 20 a 30 mEq em cada litro de soro e posso iniciar a insulina.', '', 3],
+      ['Insulina regular endovenosa 0,1 UI/kg/h — 6 unidades por hora em bomba —, podendo fazer bolus de 0,1 UI/kg.', '', 3],
+      ['Glicemia capilar de hora em hora; eletrólitos e gasometria a cada 2 a 4 horas. Bicarbonato só se pH abaixo de 7.', '', 2]
+    ], fim:'Seis horas depois: glicemia 230, K 3,1, pH 7,24.' },
+  { tit:'Etapa 2 · Potássio baixo e glicemia caindo', c:{ txt:'Glicemia 230 · K 3,1 · pH 7,24 · HCO3 14.', sv:'Estável' },
+    tarefa:'Ajuste a prescrição.',
+    s:[
+      ['Potássio abaixo de 3,5: suspendo a insulina e reponho potássio, 20 a 30 mEq por hora, até passar de 3,5.', '', 3],
+      ['Glicemia abaixo de 250: acrescento soro glicosado 5% e reduzo a insulina para 0,05 UI/kg/h, sem desligar, porque a insulina trata a cetose.', '', 3]
+    ], fim:'No dia seguinte: glicemia 180, pH 7,34, HCO3 19, cetonemia 0,4, aceitando dieta.' },
+  { tit:'Etapa 3 · Resolução', c:{ txt:'Critérios de resolução presentes.', sv:'Estável' },
+    tarefa:'Faça a transição.',
+    s:[
+      ['A cetoacidose resolveu: cetonemia abaixo de 0,6 e pH acima de 7,3.', '', 2],
+      ['Insulina basal subcutânea e mantenho a endovenosa por mais 1 a 2 horas antes de desligar.', '', 3],
+      ['Educação sobre não suspender a insulina e retorno ambulatorial.', '', 1]
+    ] }
+ ],
+ erros:['Insulina antes do volume', 'Insulina com K < 3,5', 'Desligar a insulina quando a glicemia cai', 'Bicarbonato com pH > 7']
+});
+
+FALAS.push({ id:'anafilaxia', t:'Anafilaxia → edema de glote → cricotireoidostomia', area:'Ambientais', mod:'anafilaxia',
+ st:[
+  { tit:'Etapa 1 · Após medicação', c:{ local:'Sala de medicação da UPA.', pac:'Cláudia, 40 anos, 70 kg.', hist:'Recebeu dipirona endovenosa por cefaleia há 5 minutos.', quei:'"Estou com coceira, falta de ar e a garganta apertando."',
+     ef:[['Pele','Urticária generalizada, edema de lábios.'],['Tórax','Sibilos difusos.']],
+     sv:'PA 70×40 · FC 130 · FR 30 · SatO2 88%' },
+    tarefa:'Atenda.',
+    s:[
+      ['Sou o doutor [seu nome]. Paro a dipirona agora.', 'Fechar a infusão.', 3],
+      ['Isso é anafilaxia: pele, respiração e hipotensão após exposição.', '', 3],
+      ['Adrenalina intramuscular 0,5 mg — meio mililitro da ampola de 1 mg/mL — no vasto lateral da coxa. Repito a cada 5 a 15 minutos se precisar.', '', 3],
+      ['Peço ajuda, monitor, oxigênio a 15 litros em máscara não reinalante e deito a paciente com as pernas elevadas.', '', 2],
+      ['Acesso calibroso e soro fisiológico 1 a 2 litros rápido.', '', 2],
+      ['Depois da adrenalina, adjuvantes: anti-histamínico, corticoide e broncodilatador.', '', 1]
+    ], fim:'Mesmo com duas doses de adrenalina, surge estridor e a paciente não consegue falar.' },
+  { tit:'Etapa 2 · Via aérea', c:{ txt:'Estridor, edema de língua e úvula. Duas tentativas de intubação falharam; não se consegue ventilar com bolsa-válvula-máscara.', sv:'SatO2 72% · FC 140' },
+    tarefa:'Conduza.',
+    s:[
+      ['Não intubo e não oxigeno: indicação de cricotireoidostomia cirúrgica agora.', '', 3],
+      ['Paciente com o pescoço em extensão. Palpo a cartilagem tireoide e logo abaixo a membrana cricotireóidea, acima da cricoide.', 'Palpar os reparos no boneco.', 3],
+      ['Antissepsia rápida. Estabilizo a laringe com a mão não dominante e faço incisão transversal na pele e na membrana.', '', 2],
+      ['Dilato com o cabo do bisturi ou pinça, passo bougie e tubo 6.0 com cuff, insuflo o cuff.', '', 2],
+      ['Confirmo com capnografia e ausculta, fixo o tubo e ventilo com oxigênio a 100%.', '', 3],
+      ['Adrenalina endovenosa em infusão contínua se a hipotensão persistir, e UTI.', '', 2]
+    ] }
+ ],
+ erros:['Anti-histamínico antes da adrenalina', 'Adrenalina no deltoide ou endovenosa em bolus', 'Insistir na intubação sem oxigenar']
+});
+
+/* ===== Roteiros OSCE com falas exatas — parte 2 ===== */
+FALAS.push({ id:'afogamento', t:'Afogamento grau 6 → RCE → grau 4 no hospital', area:'Ambientais', mod:'afogamento',
+ st:[
+  { tit:'Etapa 1 · Na praia', c:{ local:'Praia; você é o médico que estava no local.', pac:'Homem, ~25 anos.', hist:'Retirado do mar por guarda-vidas há 1 minuto.', quei:'Não responde.', ef:[['Geral','Inconsciente, cianótico, espuma na boca.']], sv:'—' },
+    tarefa:'Atenda.',
+    s:[
+      ['A cena é segura? Estou fora da água. Posiciono a vítima paralela à água, com cabeça e tronco no mesmo nível.', '', 2],
+      ['Senhor, está me ouvindo? Não responde. Alguém liga 193 e traz o DEA!', 'Tocar os ombros.', 2],
+      ['Não vou tentar tirar a água dos pulmões. Abro a via aérea com inclinação da cabeça e elevação do queixo e limpo a espuma.', '', 2],
+      ['Vejo, ouço e sinto a respiração por até 10 segundos.', '', 1, 'Não respira.'],
+      ['Não respira: faço 5 ventilações de resgate antes de checar pulso.', '', 3],
+      ['Checo pulso carotídeo.', '', 2, 'Sem pulso.'],
+      ['Sem pulso: grau 6. Inicio RCP 30 compressões para 2 ventilações, 100 a 120 por minuto, 5 a 6 cm de profundidade; instalo o DEA quando chegar.', '', 3, 'DEA: choque não recomendado.'],
+      ['Ritmo não chocável, provavelmente assistolia: continuo a RCP sem parar.', '', 1]
+    ], fim:'Após 4 ciclos, a vítima tosse e volta a respirar, com pulso.' },
+  { tit:'Etapa 2 · Pós-resgate no hospital', c:{ txt:'Respira, Glasgow 13, espuma abundante na boca, estertores difusos.', sv:'PA 82×50 · FC 120 · FR 34 · SatO2 84% com O2' },
+    tarefa:'Classifique e trate.',
+    s:[
+      ['Voltou a respirar: coloco em decúbito lateral direito enquanto preparo o transporte.', '', 2],
+      ['Edema pulmonar com hipotensão: grau 4.', '', 3],
+      ['Oxigênio a 15 litros e intubação orotraqueal com ventilação mecânica e PEEP.', '', 3],
+      ['Cristaloide para corrigir a hipotensão, com meta de diurese de 0,5 a 1 mL/kg/h; aquecimento e UTI.', '', 2],
+      ['Restrição de coluna só se houver história de mergulho em água rasa ou trauma.', '', 1]
+    ] }
+ ],
+ erros:['Tentar tirar água dos pulmões', 'Começar com compressões em vez de 5 ventilações', 'Parar a RCP cedo no hipotérmico']
+});
+
+FALAS.push({ id:'tsv', t:'TSV estável → instável → cardioversão', area:'Cardio', mod:'arritmias',
+ st:[
+  { tit:'Etapa 1 · Palpitação', c:{ local:'Pronto-socorro.', pac:'Mariana, 28 anos.', hist:'Palpitação de início súbito há 40 minutos.', quei:'"Meu coração está disparado."', ef:[['Geral','Lúcida, corada, sem dor torácica ou dispneia.']], sv:'PA 118×74 · FC 186 regular · SatO2 98%' },
+    tarefa:'Atenda e interprete o ECG.',
+    s:[ ...ABRE('Mariana'), ...MOV(),
+      ['O ECG mostra taquicardia regular de QRS estreito, FC 186, sem onda P visível: taquicardia supraventricular por reentrada.', '', 3],
+      ['Procuro sinais de instabilidade: está lúcida, PA normal, sem dor torácica, sem dispneia, sem síncope. Está estável.', '', 3],
+      ['Primeiro manobra vagal: Valsalva modificada — você vai soprar nesta seringa por 15 segundos e, em seguida, vamos deitá-la e elevar suas pernas.', '', 3, 'Sem reversão.'],
+      ['Adenosina 6 mg endovenosa em bolus rápido, na veia antecubital, seguida de 20 mL de soro em flush e braço elevado. Mariana, você pode sentir uma sensação ruim por alguns segundos.', '', 3, 'Sem reversão.'],
+      ['Adenosina 12 mg, mesma técnica, com o ECG registrando.', '', 2]
+    ], fim:'Antes da 2ª dose, a paciente fica pálida, sudoreica e confusa.' },
+  { tit:'Etapa 2 · Instabilidade', c:{ txt:'Pálida, sudoreica, confusa.', sv:'PA 72×40 · FC 190' },
+    tarefa:'Conduza.',
+    s:[
+      ['Agora está instável: hipotensão e rebaixamento. Indicação de cardioversão elétrica sincronizada.', '', 3],
+      ['OSASCO: Oriento a paciente e a equipe, faço sedoanalgesia — midazolam e fentanil —, deixo o Ambu pronto.', '', 2],
+      ['Ligo o modo SINCRONIZADO e confiro as marcas em cima de cada QRS. Energia 50 a 100 J bifásico.', '', 3],
+      ['Afastem-se! Oxigênio longe do tórax. Ninguém encostando no paciente. Choque.', '', 2],
+      ['Observo: reavalio ritmo, pulso e PA; se não reverter, aumento a energia e sincronizo de novo.', '', 2]
+    ] }
+ ],
+ erros:['Adenosina lenta ou diluída', 'Cardioverter sem sincronizar', 'Esquecer de sedar']
+});
+
+FALAS.push({ id:'fa', t:'FA com alta resposta → instável', area:'Cardio', mod:'arritmias',
+ st:[
+  { tit:'Etapa 1 · Palpitação há 2 dias', c:{ local:'Pronto-socorro.', pac:'Sr. Antônio, 72 anos, hipertenso.', hist:'Palpitação e cansaço há 2 dias.', quei:'"Coração batendo descompassado."', ef:[['ACV','Ritmo irregular, pulso deficitário.']], sv:'PA 128×80 · FC 142 irregular · SatO2 95%' },
+    tarefa:'Atenda.',
+    s:[ ...ABRE('seu Antônio', 'o senhor'), ...MOV(),
+      ['ECG: sem onda P, QRS estreito e RR irregularmente irregular: fibrilação atrial com alta resposta.', '', 3],
+      ['Está estável: sem hipotensão, dor torácica, dispneia ou confusão.', '', 2],
+      ['Começou há mais de 48 horas: não vou cardioverter agora pelo risco de AVC. Faço controle da frequência com metoprolol 5 mg endovenoso a cada 5 minutos até 15 mg, ou diltiazem.', '', 3],
+      ['Calculo o CHA2DS2-VA para anticoagular e investigo causa: tireoide, eletrólitos, ecocardiograma.', '', 2],
+      ['Cardioversão eletiva só após 3 semanas de anticoagulação ou com ecocardiograma transesofágico sem trombo.', '', 2]
+    ], fim:'O paciente evolui com dor torácica e PA 76×48.' },
+  { tit:'Etapa 2 · Instável', c:{ txt:'Dor torácica, sudorese.', sv:'PA 76×48 · FC 168' },
+    tarefa:'Conduza.',
+    s:[
+      ['Agora está instável: cardioversão elétrica sincronizada imediata, mesmo sem anticoagulação.', '', 3],
+      ['Sedoanalgesia, modo SINCRONIZADO ligado, energia de 200 J bifásico.', '', 3],
+      ['Afastem-se, oxigênio fora, choque. Reavalio ritmo e PA e inicio heparina.', '', 2]
+    ] }
+ ],
+ erros:['Cardioverter FA estável com mais de 48 h', 'Esquecer a anticoagulação']
+});
+
+FALAS.push({ id:'tv', t:'TV com pulso → TV sem pulso → FV → retorno da circulação', area:'Cardio', mod:'pcr-chocavel',
+ st:[
+  { tit:'Etapa 1 · TV estável', c:{ local:'Sala de emergência.', pac:'Carlos, 58 anos, infarto prévio.', hist:'Palpitação há 1 hora.', quei:'"Coração acelerado."', ef:[['Geral','Lúcido, sem dor.']], sv:'PA 124×76 · FC 180 regular · SatO2 96%' },
+    tarefa:'Atenda.',
+    s:[ ...ABRE('seu Carlos', 'o senhor'), ...MOV(),
+      ['ECG: taquicardia regular de QRS largo, 4 quadradinhos, monomórfica: TV monomórfica até prova em contrário.', '', 3],
+      ['Sem sinais de instabilidade: está estável.', '', 2],
+      ['Amiodarona 150 mg endovenosa em 10 minutos, repetindo se preciso, e chamo o cardiologista. Deixo as pás do desfibrilador já no tórax.', '', 3],
+      ['Não uso verapamil nem diltiazem em taquicardia de QRS largo.', '', 1]
+    ], fim:'Durante a amiodarona, o paciente fica pálido e confuso: PA 70×40.' },
+  { tit:'Etapa 2 · TV instável', c:{ txt:'Pálido, confuso, com pulso.', sv:'PA 70×40 · FC 190' },
+    tarefa:'Conduza.',
+    s:[
+      ['TV com pulso e instável: cardioversão sincronizada 100 J, escalonando.', '', 3],
+      ['Sedação se der tempo, modo SINCRONIZADO, afastem-se, oxigênio fora, choque.', '', 2]
+    ], fim:'O paciente perde a consciência. O monitor segue com TV.' },
+  { tit:'Etapa 3 · Parada cardíaca', c:{ txt:'Não responde, não respira, sem pulso carotídeo. Monitor: TV; depois FV.', sv:'Sem pulso' },
+    tarefa:'Conduza a reanimação.',
+    s:[
+      ['Não responde, não respira, sem pulso em 10 segundos: parada cardiorrespiratória! Chamo ajuda e o carrinho; você começa as compressões agora.', '', 3],
+      ['Compressões no centro do tórax, 100 a 120 por minuto, 5 a 6 cm, retorno completo, 30 para 2 com Ambu e oxigênio a 100%.', '', 2],
+      ['Ritmo: TV sem pulso, ritmo chocável. Desliga o modo sincronizado. Carregando 200 J bifásico. Afastem-se, oxigênio fora. Choque!', '', 3],
+      ['Volta para as compressões imediatamente por 2 minutos, sem checar pulso.', '', 3],
+      ['Checagem de ritmo: FV. Choque de novo e reinicia RCP. Agora adrenalina 1 mg endovenosa e repete a cada 3 a 5 minutos.', '', 3],
+      ['Persistindo FV: terceiro choque e amiodarona 300 mg em bolus; a próxima dose é 150 mg.', '', 3],
+      ['Troca o compressor a cada 2 minutos. Via aérea avançada com capnografia e uma ventilação a cada 6 segundos. Penso nos 5 Hs e 5 Ts — aqui a principal hipótese é isquemia.', '', 2]
+    ], fim:'Na checagem seguinte: ritmo organizado, pulso carotídeo presente, capnografia subiu para 42.' },
+  { tit:'Etapa 4 · Retorno da circulação', c:{ txt:'Pulso presente, não acorda.', sv:'PA 88×52 · SatO2 99% · ETCO2 42' },
+    tarefa:'Cuidados pós-PCR.',
+    s:[
+      ['Retorno da circulação espontânea.', '', 1],
+      ['Saturação entre 92 e 98%: reduzo a FiO2. PaCO2 normal.', '', 2],
+      ['PAM de pelo menos 65: volume e noradrenalina se precisar.', '', 2],
+      ['ECG de 12 derivações: se houver supra, cateterismo de urgência.', '', 3],
+      ['Controle de temperatura e UTI.', '', 2]
+    ] }
+ ],
+ erros:['Sincronizar na TV sem pulso', 'Checar pulso logo após o choque', 'Adrenalina antes do 2º choque', 'Amiodarona na dose errada']
+});
+
+FALAS.push({ id:'bavt', t:'Bradicardia instável: BAVT → atropina falha → marca-passo', area:'Cardio', mod:'arritmias',
+ st:[
+  { tit:'Etapa única', c:{ local:'Pronto-socorro.', pac:'Dona Lúcia, 76 anos.', hist:'Dois episódios de desmaio hoje.', quei:'Tontura.', ef:[['Geral','Sonolenta, pálida, sudoreica.']], sv:'PA 72×40 · FC 34 · SatO2 94%' },
+    tarefa:'Atenda e interprete o ECG.',
+    s:[ ...ABRE('dona Lúcia', 'a senhora'), ...MOV(),
+      ['ECG: ondas P regulares a 80 por minuto e QRS largos regulares a 34, sem relação entre eles: bloqueio atrioventricular total.', '', 3],
+      ['Bradicardia com instabilidade: hipotensão, rebaixamento e síncope causados pela bradicardia.', '', 3],
+      ['Atropina 1 mg endovenosa em bolus, repetindo a cada 3 a 5 minutos até 3 mg — sem atrasar o marca-passo, porque no BAVT de QRS largo ela costuma falhar.', '', 2, 'Sem resposta.'],
+      ['Marca-passo transcutâneo: pás em posição anteroposterior, modo demanda, frequência de 70, subo a corrente até ver captura no monitor.', '', 3],
+      ['Confirmo captura mecânica pelo pulso femoral, e faço analgesia e sedação.', '', 2],
+      ['Como ponte, dopamina 5 a 20 mcg/kg/min ou adrenalina 2 a 10 mcg/min. Chamo o cardiologista para marca-passo transvenoso.', '', 2],
+      ['Investigo causas: drogas, potássio, IAM inferior.', '', 1]
+    ] }
+ ],
+ erros:['Esperar a atropina falhar repetidamente no BAVT', 'Não confirmar captura com pulso', 'Usar amiodarona']
+});
+
+FALAS.push({ id:'aesp', t:'AESP por hipercalemia → assistolia', area:'Cardio', mod:'pcr-nao-chocavel',
+ st:[
+  { tit:'Etapa 1 · Parada no renal crônico', c:{ local:'Sala de emergência.', pac:'Sr. Joaquim, 64 anos, renal crônico em hemodiálise.', hist:'Faltou às duas últimas sessões de diálise. Desmaiou na recepção.', quei:'—', ef:[['Geral','Não responde, não respira, sem pulso. Monitor: ritmo organizado de QRS largo a 40.']], sv:'Sem pulso' },
+    tarefa:'Conduza.',
+    s:[
+      ['Não responde, não respira, sem pulso: parada! Chamo ajuda e inicio compressões de alta qualidade.', '', 3],
+      ['Ritmo organizado sem pulso: AESP, ritmo não chocável. Não choco.', '', 3],
+      ['Acesso venoso ou intraósseo e adrenalina 1 mg o quanto antes, repetindo a cada 3 a 5 minutos.', '', 3],
+      ['Busco a causa pelos 5 Hs e 5 Ts. Paciente dialítico que perdeu sessões: hipercalemia é a principal hipótese.', '', 3],
+      ['Gluconato de cálcio 10% 30 mL — ou cloreto de cálcio 10 mL — e bicarbonato de sódio, sem parar a RCP. Depois insulina com glicose e diálise.', '', 3],
+      ['Checagem de ritmo a cada 2 minutos, pausa menor que 10 segundos; troca de compressor; via aérea com capnografia.', '', 2]
+    ], fim:'Na checagem seguinte, o monitor mostra linha reta.' },
+  { tit:'Etapa 2 · Linha reta', c:{ txt:'Linha reta no monitor.', sv:'Sem pulso' },
+    tarefa:'Conduza.',
+    s:[
+      ['Protocolo da linha reta: confiro se os cabos estão conectados, aumento o ganho e troco a derivação.', '', 3, 'Assistolia confirmada.'],
+      ['Assistolia: não chocável. Continuo RCP e adrenalina a cada 3 a 5 minutos.', '', 3],
+      ['Atropina e marca-passo não têm papel. Continuo tratando a causa.', '', 1]
+    ] }
+ ],
+ erros:['Chocar AESP ou assistolia', 'Não procurar a causa', 'Não fazer o protocolo da linha reta']
+});
+
+FALAS.push({ id:'convulsao', t:'Estado de mal epiléptico → refratário', area:'Neuro', mod:'anotacoes',
+ st:[
+  { tit:'Etapa 1 · Crise prolongada', c:{ local:'Pronto-socorro.', pac:'Pedro, 32 anos, 70 kg, epiléptico.', hist:'Crise tônico-clônica que começou há 8 minutos em casa e não parou.', quei:'—', ef:[['Geral','Crise tônico-clônica generalizada, salivação.']], sv:'FC 124 · SatO2 88%' },
+    tarefa:'Conduza.',
+    s:[
+      ['Crise por mais de 5 minutos: estado de mal epiléptico.', '', 3],
+      ['Protejo a cabeça, lateralizo, aspiro secreções, oxigênio a 15 litros, monitor e acesso.', '', 2],
+      ['Glicemia capilar agora.', '', 3, 'Glicemia 96.'],
+      ['Benzodiazepínico: diazepam 10 mg endovenoso, que são 2 mL da ampola de 5 mg/mL. Sem acesso, midazolam 10 mg intramuscular.', '', 3, 'Crise persiste após 5 min.'],
+      ['Repito o diazepam 10 mg.', '', 2, 'Crise persiste.'],
+      ['Hidantalização: fenitoína 20 mg/kg — 1.400 mg — diluída em soro fisiológico, nunca em glicosado, no máximo 50 mg por minuto, com monitor. Alternativa: levetiracetam 60 mg/kg.', '', 3]
+    ], fim:'A crise continua após a fenitoína.' },
+  { tit:'Etapa 2 · Refratário', c:{ txt:'Crise persiste.', sv:'SatO2 86%' },
+    tarefa:'Conduza.',
+    s:[
+      ['Estado de mal refratário: fenobarbital 20 mg/kg endovenoso, e preparo intubação.', '', 3],
+      ['Persistindo, é super-refratário: intubação e midazolam em infusão contínua, com EEG contínuo e UTI.', '', 3],
+      ['Investigo a causa: sódio, cálcio, magnésio, nível sérico de anticonvulsivante, imagem e infecção.', '', 1]
+    ] }
+ ],
+ erros:['Esquecer a glicemia', 'Diluir fenitoína em soro glicosado', 'Infundir a fenitoína rápido demais']
+});
+
+FALAS.push({ id:'ira', t:'Insuficiência respiratória → intubação (SRI) → gasometria', area:'Via aérea', mod:'dispneia',
+ st:[
+  { tit:'Etapa 1 · Dispneia grave', c:{ local:'Sala de emergência.', pac:'Sr. Roberto, 64 anos, 80 kg.', hist:'Piora progressiva da falta de ar há 2 dias.', quei:'Fala entrecortada.', ef:[['Geral','Agitado, tiragem intercostal, musculatura acessória, cianose de extremidades.']], sv:'PA 150×90 · FC 124 · FR 36 · SatO2 84% em ar ambiente' },
+    tarefa:'Atenda e conduza a via aérea.',
+    s:[ ...ABRE('seu Roberto', 'o senhor'),
+      ['Monitorizo. Oxigênio em máscara não reinalante a 15 litros, cabeceira elevada, acesso venoso.', '', 2],
+      ['Peço gasometria arterial, raio-x de tórax, ECG e ultrassom pulmonar.', '', 2],
+      ['Critérios de intubação: fala entrecortada, tiragem, musculatura acessória, agitação e hipoxemia mesmo com oxigênio. Vou intubar em sequência rápida.', '', 3],
+      ['Preparo: aspirador ligado, laringoscópio testado, tubo 8 com cuff testado, fio-guia, bougie, Ambu, capnógrafo e plano B com dispositivo supraglótico e kit de cricotireoidostomia.', '', 2],
+      ['Pré-oxigenação por 3 minutos com oxigênio a 100%.', '', 2],
+      ['Indução com etomidato 0,3 mg/kg — 24 mg — e logo depois succinilcolina 1,5 mg/kg — 120 mg — ou rocurônio 1,2 mg/kg.', '', 3],
+      ['Laringoscopia com a mão esquerda, visualizo as cordas vocais, passo o tubo, cuff entre 20 e 30 cmH2O.', '', 2],
+      ['Confirmo com capnografia em onda e ausculta: epigástrio, bases e ápices. Fixo o tubo em 23 cm na rima labial e peço raio-x.', '', 3],
+      ['Ventilação inicial com volume corrente de 6 a 8 mL/kg de peso predito, PEEP 5 e FiO2 para saturação entre 92 e 96%; sedação e analgesia contínuas.', '', 2]
+    ], fim:'Gasometria colhida antes da intubação: pH 7,22 · pCO2 22 · HCO3 15 · Na 134 · Cl 96.' },
+  { tit:'Etapa 2 · Gasometria', c:{ txt:'pH 7,22 · pCO2 22 · HCO3 15 · pO2 106 · Na 134 · Cl 96.', sv:'—' },
+    tarefa:'Interprete em voz alta.',
+    s:[
+      ['pH 7,22: acidemia.', '', 2],
+      ['HCO3 15 baixo explica a acidose: acidose metabólica.', '', 2],
+      ['Compensação esperada pela fórmula de Winter: 1,5 × 15 + 8 = 30,5, mais ou menos 2. A pCO2 está em 22, abaixo do esperado: alcalose respiratória associada. É um distúrbio misto.', '', 3],
+      ['Ânion gap: 134 − (96 + 15) = 23, elevado. Penso em lactato, cetoacidose, insuficiência renal ou intoxicação.', '', 3]
+    ] }
+ ],
+ erros:['Não pré-oxigenar', 'Não confirmar com capnografia', 'Esquecer o plano B']
+});
+
+/* ===== Motor da aba "Roteiros OSCE (falas)" ===== */
+MODULE_INIT['falas'] = root => {
+  const list = $('#fl-list', root), view = $('#fl-view', root), bar = $('#fl-score', root), modeBox = $('#fl-mode', root);
+  let mode = store.get('fl:mode', 'roteiro');
+  const lines = st => st.s.filter(Array.isArray);
+  const allLines = f => f.st.flatMap(lines);
+  const total = f => allLines(f).reduce((a, x) => a + x[2], 0);
+  const best = id => store.get('flp:' + id, null);
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const STOP = new Set('para pela pelo como com sem antes depois quando entre sobre mais menos agora vou peco faco ainda isso esta esse essa porque nunca sempre aqui voce senhor senhora tambem minutos'.split(' '));
+  const kw = t => [...new Set(norm(t).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length >= 4 && !STOP.has(w)))];
+
+  modeBox.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; mode = b.dataset.m; store.set('fl:mode', mode); syncMode(); drawList(); });
+  const syncMode = () => $$('button', modeBox).forEach(b => b.setAttribute('aria-pressed', b.dataset.m === mode));
+  const updBar = (x = '') => { bar.innerHTML = `<span><b>${mode === 'treino' ? 'Treinar falando' : 'Roteiro completo'}</b></span><span>${x}Estações treinadas: <b>${FALAS.filter(f => best(f.id)).length}/${FALAS.length}</b></span>`; };
+
+  function drawList() {
+    view.hidden = true; list.hidden = false;
+    list.innerHTML = FALAS.map(f => {
+      const b = best(f.id);
+      const pill = b ? `<span class="pill ${b.got / b.tot >= .8 ? 'ok' : b.got / b.tot >= .5 ? 'warn' : 'crit'}">Treino: ${Math.round(b.got / b.tot * 100)}%</span>` : '<span class="pill info">Não treinado</span>';
+      return `<button type="button" class="casecard" data-id="${f.id}"><span class="eyebrow">${esc(f.area)} · ${f.st.length} etapa${f.st.length > 1 ? 's' : ''} · ${allLines(f).length} falas · ${total(f)} pts</span><b>${esc(f.t)}</b><span class="small">${esc((f.st[0].c.pac || '') + ' ' + (f.st[0].c.hist || f.st[0].c.txt || '')).slice(0, 120)}…</span>${pill}</button>`;
+    }).join('');
+    updBar();
+  }
+  list.addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b) (mode === 'treino' ? openTrain : openScript)(b.dataset.id); });
+
+  const cen = (st, i) => {
+    const c = st.c; const row = (k, v) => v ? `<p style="margin:.25em 0"><b>${k}:</b> ${v}</p>` : '';
+    return `<div class="vignette"><span class="eyebrow">${esc(st.tit)}</span>
+      ${row('Local', c.local)}${row('Paciente', c.pac)}${row('História', c.hist)}${row('Queixas atuais', c.quei)}${row(i ? 'Agora' : '', c.txt)}
+      ${(c.ef || []).map(([k, v]) => row(k, v)).join('')}${row('Sinais vitais', c.sv)}
+      <div class="callout" style="margin:.6em 0 0"><b>Tarefa do candidato:</b> ${st.tarefa}</div></div>`;
+  };
+  const head = (f, extra) => `<div class="row" style="margin-bottom:10px"><button class="btn small" type="button" data-back>← Todas as estações</button>${extra}</div>
+    <h2 style="margin:.2em 0 .1em">${esc(f.t)}</h2><p class="small" style="margin:0 0 10px">Teoria completa na aba <a href="#${f.mod}">${esc(document.querySelector('#' + f.mod + ' h1')?.textContent || f.mod)}</a>. "[seu nome]" = diga seu nome.</p>`;
+  const lineHTML = (x, n) => `<li data-w="${x[2]}"><span><span class="fl-n">${n}</span><span class="fl-q">“${x[0]}”</span>${x[1] ? `<br><span class="small fl-a">Ação: ${x[1]}</span>` : ''}${x[3] ? `<br><span class="fl-r">Avaliador: ${x[3]}</span>` : ''}</span></li>`;
+  const errHTML = f => `<div class="callout crit"><b>Erros que derrubam a nota nesta estação:</b><ul style="margin:.3em 0 0">${f.erros.map(e => `<li>${e}</li>`).join('')}</ul></div>`;
+
+  function openScript(id) {
+    const f = FALAS.find(x => x.id === id); list.hidden = true; view.hidden = false;
+    let n = 0;
+    view.innerHTML = head(f, '<button class="btn small primary" type="button" data-train>Treinar esta estação →</button>') +
+      f.st.map((st, i) => `<div class="stage fl-stage">${cen(st, i)}
+        <ul class="checklist fl-lines" data-key="fl-${f.id}-${i}">${st.s.map(x => Array.isArray(x) ? lineHTML(x, ++n) : `<li class="phase">${x.p}</li>`).join('')}</ul>
+        ${st.fim ? `<div class="callout warn"><b>O avaliador continua:</b> ${st.fim}</div>` : ''}</div>`).join('') + errHTML(f);
+    initChecklists(view);
+    $('[data-back]', view).addEventListener('click', drawList);
+    $('[data-train]', view).addEventListener('click', () => openTrain(f.id));
+    updBar(); window.scrollTo(0, 0);
+  }
+
+  function openTrain(id) {
+    const f = FALAS.find(x => x.id === id); list.hidden = true; view.hidden = false;
+    view.innerHTML = head(f, '<button class="btn small" type="button" data-script>Ver roteiro completo</button>') + '<div class="host"></div>';
+    $('[data-back]', view).addEventListener('click', drawList);
+    $('[data-script]', view).addEventListener('click', () => openScript(f.id));
+    const host = $('.host', view);
+    let si = 0, li = 0, got = 0, tot = 0, n = 0; const miss = [];
+    function stage() {
+      const st = f.st[si]; li = 0;
+      const d = document.createElement('div'); d.className = 'stage'; d.innerHTML = cen(st, si) + `<p class="small" style="margin:8px 0 0">Escreva exatamente o que você falaria para o avaliador, uma fala por vez. Depois confira com o roteiro.</p>`;
+      host.appendChild(d); d.scrollIntoView({ block: 'start' }); step();
+    }
+    function phaseOf(st, it) { let ph = ''; for (const x of st.s) { if (!Array.isArray(x)) ph = x.p; else if (x === it) return ph; } return ph; }
+    function step() {
+      const st = f.st[si], L = lines(st), it = L[li]; n++;
+      const d = document.createElement('div'); d.className = 'stage'; const tid = `fl-${f.id}-${si}-${li}`;
+      const ph = phaseOf(st, it);
+      d.innerHTML = `<h4>Fala ${li + 1} de ${L.length}${ph ? ` <span class="small" style="font-weight:400">· ${ph}</span>` : ''}</h4>
+        <label class="small" for="${tid}">${li === 0 ? 'O que você diz primeiro?' : 'E agora, o que você fala?'}</label>
+        <textarea class="openans" id="${tid}" rows="2" placeholder="Escreva sua fala…"></textarea>
+        <div class="row" style="margin-top:8px"><button class="btn primary" type="button" data-show>Conferir</button><span class="small">vale ${it[2]} pt</span></div><div class="fb"></div>`;
+      host.appendChild(d);
+      const ta = $('textarea', d);
+      ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('[data-show]', d)?.click(); });
+      $('[data-show]', d).addEventListener('click', ev => {
+        ev.target.remove(); ta.readOnly = true;
+        const mine = norm(ta.value), keys = kw(it[0]); const hit = keys.filter(k => mine.includes(k.slice(0, Math.max(5, k.length - 2))));
+        $('.fb', d).innerHTML = `<div class="callout ok"><b>Fala do roteiro:</b> <span class="fl-q">“${it[0]}”</span>${it[1] ? `<br><span class="small">Ação: ${it[1]}</span>` : ''}${it[3] ? `<br><span class="fl-r">Avaliador: ${it[3]}</span>` : ''}</div>
+          ${ta.value.trim() ? `<p class="small" style="margin:6px 0">${hit.length ? `Palavras-chave que você usou: ${hit.slice(0, 10).map(h => `<i class="chip">${h}</i>`).join(' ')} (${hit.length}/${keys.length})` : 'Nenhuma palavra-chave do roteiro apareceu.'}</p>` : '<p class="small">Você não escreveu nada.</p>'}
+          <div class="row selfgrade"><button class="btn" type="button" data-g="1">Falei</button><button class="btn" type="button" data-g="0.5">Falei em parte</button><button class="btn" type="button" data-g="0">Esqueci</button></div><div class="nx"></div>`;
+        $$('[data-g]', d).forEach(b => b.addEventListener('click', () => {
+          if (d.dataset.done) return; d.dataset.done = 1;
+          const g = +b.dataset.g; got += g * it[2]; tot += it[2]; if (g < 1) miss.push([it, g, si]);
+          $$('[data-g]', d).forEach(x => { x.disabled = true; x.setAttribute('aria-pressed', x === b); });
+          updBar(`Nesta estação: <b>${fmtPts(got)}/${tot}</b> · `);
+          const nx = $('.nx', d);
+          if (li < L.length - 1) { nx.innerHTML = '<button class="btn primary" type="button" style="margin-top:10px">Próxima fala →</button>'; nx.firstChild.addEventListener('click', e2 => { e2.target.remove(); li++; step(); }); }
+          else if (si < f.st.length - 1) { nx.innerHTML = `<div class="callout warn" style="margin-top:10px"><b>O avaliador continua:</b> ${st.fim}</div><button class="btn primary" type="button">Ir para a etapa ${si + 2} →</button>`; nx.lastChild.addEventListener('click', e2 => { e2.target.remove(); si++; stage(); }); }
+          else finish();
+        }));
+      });
+      d.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      setTimeout(() => ta.focus({ preventScroll: true }), 50);
+    }
+    function finish() {
+      const pct = tot ? Math.round(got / tot * 100) : 0; const prev = best(f.id);
+      if (!prev || got > prev.got) store.set('flp:' + f.id, { got, tot });
+      const nxt = FALAS[(FALAS.indexOf(f) + 1) % FALAS.length];
+      const d = document.createElement('div'); d.className = 'stage';
+      d.innerHTML = `<div class="callout ${pct >= 80 ? 'ok' : 'warn'}"><b>Resultado: ${fmtPts(got)}/${tot} pontos (${pct}%).</b></div>
+        ${miss.length ? `<h4>Falas para treinar de novo</h4><ul>${miss.map(([it, g, s]) => `<li>${g ? '<span class="pill warn">em parte</span>' : '<span class="pill crit">esqueceu</span>'} <span class="small">etapa ${s + 1}</span> — <span class="fl-q">“${it[0]}”</span></li>`).join('')}</ul>` : '<p>Você falou tudo.</p>'}
+        ${errHTML(f)}
+        <div class="row"><button class="btn primary" type="button" data-redo>Treinar de novo</button><button class="btn" type="button" data-nx>Próxima: ${esc(nxt.t)} →</button><button class="btn" type="button" data-back2>Todas</button></div>`;
+      host.appendChild(d);
+      $('[data-redo]', d).addEventListener('click', () => openTrain(f.id));
+      $('[data-nx]', d).addEventListener('click', () => openTrain(nxt.id));
+      $('[data-back2]', d).addEventListener('click', drawList);
+      d.scrollIntoView({ block: 'start' });
+    }
+    updBar(); window.scrollTo(0, 0); stage();
+  }
+  syncMode(); drawList();
 };
 
 </script>
