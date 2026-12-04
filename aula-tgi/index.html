@@ -1,0 +1,1726 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trato gastrointestinal · fisiologia e doenças</title>
+<style>
+/* Guided lesson shell. Replace the tokens per subject; keep the hierarchy:
+   progress → title → scene → one narration line + one primary action. */
+:root {
+  --font:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --bg:#f6f5f1;
+  --surface:#fff;
+  --ink:#14161b;
+  --muted:#6b6f78;
+  --faint:#a3a6ad;
+  --line:#e6e3dc;
+  --accent:#3b5bdb;
+  --accent-soft:#e9edff;
+  --accent-ink:#2a44b8;
+  --warm:#f59f00;
+  --warm-soft:#fff3d6;
+  --good:#0c8a5f;
+  --good-soft:#e3f6ee;
+  --bad:#d9480f;
+  --bad-soft:#fdebe2;
+  --radius:20px;
+  font-family:var(--font);
+  color:var(--ink);
+  background:var(--bg);
+  font-feature-settings:'cv11','ss01';
+  -webkit-font-smoothing:antialiased
+}
+* { box-sizing:border-box }
+html,body { margin:0; height:100% }
+body { background:var(--bg) }
+button,input,select,textarea { font:inherit; color:inherit }
+button { cursor:pointer }
+button:disabled { cursor:default }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:8px }
+
+.lp { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr) auto; height:100dvh; max-width:1360px; margin:0 auto; padding:0 clamp(16px,3vw,44px) }
+.lp-top { display:flex; align-items:center; gap:24px; height:64px }
+.lp-course { margin:0; font-size:14px; font-weight:600; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:30%}
+.lp-progress { flex:1; display:flex; gap:4px }
+.lp-progress button { flex:1; background:none; border:0; padding:12px 0 }
+.lp-progress span { display:block; height:5px; border-radius:99px; background:var(--line) }
+.lp-progress .done span { background:color-mix(in srgb,var(--accent) 45%,var(--line)) }
+.lp-progress [aria-current] span { background:var(--accent) }
+.lp-progress button:hover span { background:var(--faint) }
+
+.lp-stage { display:flex; flex-direction:column; min-height:0; padding-top:6px }
+.lp-kicker { margin:0; font-size:13px; font-weight:650; letter-spacing:.12em; text-transform:uppercase; color:var(--accent) }
+.lp-stage h1 { margin:6px 0 0; font-size:clamp(28px,3vw,42px); line-height:1.08; font-weight:720; letter-spacing:-.025em; max-width:30ch; text-wrap:balance }
+.lp-scene { position:relative; flex:1; min-height:0; margin:18px 0 12px; background:var(--surface); border-radius:var(--radius); box-shadow:0 1px 2px rgba(20,22,27,.04),0 12px 40px rgba(20,22,27,.06); overflow:hidden; display:flex }
+.lp-scene > * { flex:1; min-width:0 }
+.lp-inputs { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:0 0 6px }
+.lp-inputs[hidden] { display:none }
+.lp-label { font-size:15px; font-weight:600; color:var(--muted) }
+.lp-value { font:600 18px var(--mono); min-width:4ch; color:var(--ink) }
+.lp-inputs input[type=range] { width:min(320px,60vw); accent-color:var(--accent) }
+.lp-inputs select { padding:10px 12px; border:1.5px solid var(--line); border-radius:12px; background:var(--surface) }
+.lp-choices { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+.lp-choice { padding:11px 18px; border:1.5px solid var(--line); border-radius:14px; background:var(--surface); font-size:17px; font-weight:550 }
+.lp-choice:hover { border-color:var(--faint) }
+.lp-choice[aria-pressed=true] { border-color:var(--accent); background:var(--accent-soft); color:var(--accent-ink) }
+
+.lp-bar { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:18px; padding:12px 0 18px; border-top:1px solid var(--line) }
+.lp-narration p { margin:0; min-height:2.8em; display:flex; align-items:center; font-size:clamp(17px,1.45vw,21px); line-height:1.4; font-weight:520; text-wrap:pretty }
+.lp-dots { display:flex; gap:6px; margin-top:4px; height:6px }
+.lp-dots i { width:6px; height:6px; border-radius:99px; background:var(--line) }
+.lp-dots .done { background:color-mix(in srgb,var(--accent) 45%,var(--line)) }
+.lp-dots .now { width:20px; background:var(--accent) }
+.lp-go { display:flex; flex-direction:column; align-items:center; gap:4px }
+.lp-primary { min-width:170px; padding:15px 28px; border:0; border-radius:999px; background:var(--ink); color:#fff; font-size:17px; font-weight:650; box-shadow:0 6px 18px rgba(20,22,27,.18) }
+/* No CSS transitions on anything the timeline or the capture touches: they would run outside seek. */
+.lp-primary:hover:not(:disabled) { background:#000; transform:translateY(-1px) }
+.lp-primary:disabled { background:var(--faint); box-shadow:none }
+.lp-keys { font-size:12px; color:var(--faint) }
+.lp-ghost { background:none; border:0; border-radius:10px; padding:10px 14px; font-size:15px; font-weight:550; color:var(--muted) }
+.lp-ghost:hover:not(:disabled) { background:color-mix(in srgb,var(--line) 70%,transparent); color:var(--ink) }
+.lp-ghost:disabled { opacity:.35 }
+.lp-replay { font-size:22px; padding:6px 12px }
+.lp-replay[hidden] { display:block; visibility:hidden }
+
+.lp-drawer { position:fixed; inset:0 0 0 auto; width:min(440px,92vw); background:var(--surface); box-shadow:-20px 0 60px rgba(20,22,27,.15); padding:24px 28px; overflow:auto; z-index:10; font-size:15px; line-height:1.55 }
+.lp-drawer[hidden] { display:none }
+.lp-drawer-head { display:flex; justify-content:space-between; align-items:center }
+.lp-drawer h2 { margin:0; font-size:20px }
+.lp-drawer h3 { margin:22px 0 6px; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted) }
+.lp-drawer ul { margin:0; padding-left:18px }
+.lp-drawer li { margin:8px 0 }
+.lp-drawer a { color:var(--accent-ink) }
+.lp-drawer p { margin:2px 0 0; color:var(--muted) }
+
+/* Scene building blocks. A scene uses one of them; text inside stays short. */
+.sc-split { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(20px,3vw,48px); align-items:center; padding:clamp(20px,3vw,44px) }
+.sc-center { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:18px; padding:clamp(20px,3vw,44px) }
+.sc-full { display:flex; padding:clamp(12px,2vw,28px) }
+.sc-full > svg, .sc-visual > svg { width:100%; height:100%; display:block }
+.sc-visual { min-height:0; height:100%; display:flex; align-items:center }
+.sc-say { margin:0; font-size:clamp(24px,2.3vw,34px); line-height:1.22; font-weight:650; letter-spacing:-.015em; text-wrap:balance }
+.sc-sub { margin:14px 0 0; font-size:clamp(16px,1.3vw,19px); line-height:1.5; color:var(--muted); text-wrap:pretty }
+/* Deeper explanation: body style, comfortable measure, same place on every screen that has one. */
+.sc-read { margin:16px 0 0; font-size:clamp(16px,1.25vw,18px); line-height:1.65; color:var(--ink); max-width:62ch; text-wrap:pretty }
+.sc-term { display:inline-block; padding:2px 10px; border-radius:8px; background:var(--accent-soft); color:var(--accent-ink); font-weight:650 }
+.sc-big { font-size:clamp(56px,7vw,112px); line-height:1; font-weight:760; letter-spacing:-.04em; font-variant-numeric:tabular-nums }
+.sc-label { font-size:14px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted) }
+.sc-note { font-size:13px; color:var(--faint) }
+.sc-feedback { margin:18px 0 0; padding:16px 18px; border-radius:14px; font-size:18px; line-height:1.5; background:var(--good-soft); color:#075c3f }
+.sc-feedback.wrong { background:var(--bad-soft); color:#9a330a }
+.lp svg text { font-family:var(--font) }
+.sc-only-narrow { display:none!important }
+
+/* Practice: the question and its answer cards form one group in the middle of the screen. */
+.lp[data-kind=pratica] .lp-stage { justify-content:center }
+.lp[data-kind=pratica] .lp-scene { flex:0 1 auto; min-height:260px }
+.lp[data-kind=pratica] .lp-inputs { justify-content:center; margin:6px 0 24px }
+.lp[data-kind=pratica] .lp-inputs .lp-label { display:none }
+.lp[data-kind=pratica] .lp-choice { padding:16px 26px; font-size:19px }
+
+/* kit.js blocks */
+.sc-copy { max-width:44ch }
+.sc-question { max-width:780px }
+.sc-question .sc-say { font-size:clamp(26px,2.4vw,34px) }
+.sc-cards { flex:1; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; padding:clamp(20px,3vw,44px); align-content:center }
+.sc-card { padding:28px; border-radius:18px; background:var(--bg) }
+.sc-card b { display:block; font-size:44px; margin-bottom:12px }
+.sc-card p { margin:0; font-size:21px; line-height:1.35; font-weight:620 }
+.sc-card span { display:block; margin-top:10px; font-size:16px; color:var(--muted) }
+.mock-app { width:min(clamp(380px,40vw,600px),100%); font-size:clamp(16px,1.3vw,19px); border-radius:28px; background:var(--surface); border:1px solid var(--line); box-shadow:0 24px 60px rgba(20,22,27,.16); overflow:hidden; text-align:left }
+.mock-app-bar { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; border-bottom:1px solid var(--line); font-size:16px }
+.mock-app-bar em { font-style:normal; font-size:12px; font-weight:600; color:var(--muted); padding:2px 8px; border-radius:6px; background:var(--bg) }
+.mock-app-body { padding:20px 22px 24px; display:flex; flex-direction:column; gap:14px }
+.app-row { display:flex; justify-content:space-between; align-items:center; padding:clamp(14px,1.4vw,20px) 18px; border-radius:14px; background:var(--bg); font-size:inherit }
+.app-row b { font:650 1.2em var(--font); font-variant-numeric:tabular-nums }
+.app-row.on { background:var(--accent-soft); color:var(--accent-ink) }
+.app-hero { padding:6px 4px 10px }
+.app-hero span { display:block; color:var(--muted) }
+.app-hero b { display:block; margin-top:6px; font-size:2.4em; font-weight:720; letter-spacing:-.02em; font-variant-numeric:tabular-nums }
+.app-btn { padding:14px; border-radius:14px; background:var(--accent); color:#fff; text-align:center; font-weight:650 }
+.app-toast { padding:12px 14px; border-radius:12px; background:var(--good-soft); color:#075c3f; font-weight:600 }
+
+/* Realistic mock of a tool. Label it as a simulation inside the scene. */
+/* A mock fills the scene: it is the evidence the screen is about, not a thumbnail. */
+.mock { width:100%; max-width:1040px; border-radius:16px; overflow:hidden; background:#16181d; color:#e8e9ec; box-shadow:0 20px 50px rgba(20,22,27,.25); font:clamp(15px,1.35vw,20px)/1.6 var(--mono); text-align:left }
+.mock-bar { display:flex; align-items:center; gap:8px; padding:12px 16px; background:#202329; font:600 13px var(--font); color:#9aa0aa }
+.mock-bar i { width:12px; height:12px; border-radius:99px; background:#3a3e46 }
+.mock-bar span { margin-left:10px }
+.mock-bar em { margin-left:auto; font-style:normal; font-weight:500; padding:2px 8px; border-radius:6px; background:#2c3038 }
+.mock pre { margin:0; padding:22px 26px; min-height:clamp(220px,38vh,420px); white-space:pre-wrap; font:inherit }
+.mock .p { color:#7c8494 }
+.mock .k { color:#8fb4ff }
+.mock .s { color:#ffd479 }
+.mock .ok { color:#5ee0a5 }
+.mock .warn { color:#ff9f6e }
+.mock .hl { background:rgba(255,212,121,.16); border-radius:4px; box-shadow:0 0 0 3px rgba(255,212,121,.16) }
+.mock .cursor { display:inline-block; width:.6em; height:1.1em; vertical-align:-.15em; background:#e8e9ec }
+
+@media (max-width:760px), (max-height:640px) {
+  .lp { height:auto; min-height:100dvh; grid-template-rows:auto auto auto }
+  .lp-course { display:none }
+  .lp-scene { min-height:340px }
+  .lp-bar { grid-template-columns:auto 1fr auto }
+  .lp-narration { grid-column:1/-1; order:-1 }
+  .lp-keys { display:none }
+  .lp-primary { min-width:0 }
+  .sc-split { grid-template-columns:1fr }
+  .sc-only-wide { display:none!important }
+  .sc-only-narrow { display:block!important }
+  .sc-wide { overflow-x:auto }
+  .sc-wide > svg { width:760px!important; height:auto!important; flex:none }
+  .mock { font-size:13px }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none!important; scroll-behavior:auto!important } }
+
+</style>
+<style>
+/* Tema: tecido em rosados neutros; verde-petróleo = termos e estruturas nomeadas; âmbar = o que acontece agora. */
+:root{
+  --accent:#0f766e; --accent-soft:#e0f2ef; --accent-ink:#0b5c55;
+  --warm:#e8930c; --warm-soft:#fff1d9; --warm-ink:#a65f00;
+  --good:#1f7a4d; --good-soft:#e3f4ea; --bad:#c2410c; --bad-soft:#fdebe2;
+  --tissue:#f6d9d0; --tissue-2:#efc3b6; --tissue-line:#c98474; --muscle:#e7a596;
+  --liver:#c98877; --bile:#8fae5a; --panc:#efd28f; --colon:#f0cdb8;
+}
+svg .lbl{font-size:22px;font-weight:560;fill:var(--ink)}
+svg .lbl.m{fill:var(--muted)}
+svg .lbl.a{fill:var(--accent-ink);font-weight:650}
+svg .lbl.w{fill:var(--warm-ink);font-weight:650}
+svg .nm{font-size:27px;font-weight:680;fill:var(--ink)}
+svg .nm.a{fill:var(--accent-ink)}
+svg .nm.w{fill:var(--warm-ink)}
+svg .num{font-size:46px;font-weight:760;fill:var(--ink);font-variant-numeric:tabular-nums}
+svg .num.w{fill:var(--warm-ink)}
+svg .num.a{fill:var(--accent-ink)}
+svg text.c{text-anchor:middle}
+svg text.r{text-anchor:end}
+@media (max-width:760px){svg .lbl{font-size:26px}svg .nm{font-size:30px}}
+.chip-tbl{width:100%;border-collapse:collapse;font-size:17px}
+.chip-tbl td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top;line-height:1.4}
+.chip-tbl td:first-child{color:var(--muted);white-space:nowrap;width:1%}
+</style></head><body><div id="lesson"></div>
+<script>
+/* Pure motion helpers. No clocks, timers, DOM reads or hidden random state. */
+(function (global) {
+  'use strict';
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const linear = x => clamp(x);
+  const easeInOutCubic = x => (x = clamp(x)) < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2;
+  const easeOutCubic = x => 1 - (1 - clamp(x)) ** 3;
+  const lerp = (a, b, p) => a + (b - a) * p;
+  function segment(t, start, end, easing = linear) {
+    if (end <= start) return t >= end ? 1 : 0;
+    return easing(clamp((t - start) / (end - start)));
+  }
+  function cubic(a, b, c, d, p) {
+    const u = 1 - clamp(p); p = clamp(p);
+    return {
+      x: u ** 3 * a.x + 3 * u ** 2 * p * b.x + 3 * u * p ** 2 * c.x + p ** 3 * d.x,
+      y: u ** 3 * a.y + 3 * u ** 2 * p * b.y + 3 * u * p ** 2 * c.y + p ** 3 * d.y
+    };
+  }
+  function contain(source, destination) {
+    if (source.w <= 0 || source.h <= 0) throw new Error('Source must have positive dimensions');
+    const scale = Math.min(destination.w / source.w, destination.h / source.h);
+    return {
+      scale,
+      x: destination.x + (destination.w - source.w * scale) / 2 - source.x * scale,
+      y: destination.y + (destination.h - source.h * scale) / 2 - source.y * scale
+    };
+  }
+  function seeded(seed, index) {
+    let x = ((seed | 0) ^ Math.imul((index | 0) + 1, 0x9e3779b1)) >>> 0;
+    x ^= x >>> 16; x = Math.imul(x, 0x85ebca6b) >>> 0;
+    x ^= x >>> 13; x = Math.imul(x, 0xc2b2ae35) >>> 0;
+    return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
+  }
+  const easeOutQuint = x => 1 - (1 - clamp(x)) ** 5;
+  const easeInOutQuart = x => (x = clamp(x)) < .5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2;
+  // Damped spring from 0 to 1, evaluated analytically so any seek gives the same frame.
+  // Overshoot stays small (~4%): use for emphasis only, never for quantities with limits.
+  function spring(x, { damping = .72, frequency = 2.2 } = {}) {
+    x = clamp(x); if (x >= 1) return 1;
+    const w = 2 * Math.PI * frequency, d = Math.sqrt(1 - damping ** 2);
+    return 1 - Math.exp(-damping * w * x) * (Math.cos(w * d * x) + damping / d * Math.sin(w * d * x));
+  }
+  // Text and objects enter by fading and rising a few pixels; nothing slides across the screen.
+  function enter(t, start, length = .55, rise = 14) {
+    const p = easeOutCubic(segment(t, start, start + length));
+    return { opacity: p, y: (1 - p) * rise, p, style: `opacity:${p.toFixed(3)};transform:translateY(${((1 - p) * rise).toFixed(2)}px)` };
+  }
+  // i-th item of a group: start + i * gap.
+  const stagger = (t, i, start, gap = .08, length = .5, easing = easeOutCubic) => segment(t, start + i * gap, start + i * gap + length, easing);
+  // 0 → 1 → 0 bump, e.g. a highlight that pulses once when something arrives.
+  const pulse = (t, at, length = .6) => Math.sin(Math.PI * segment(t, at, at + length));
+  // Interpolated SVG viewBox: a camera that frames the part being explained.
+  function camera(a, b, p) { return [a.x, a.y, a.w, a.h].map((v, i) => lerp(v, [b.x, b.y, b.w, b.h][i], p).toFixed(2)).join(' '); }
+  // Characters typed at a constant rate; the frame depends only on t.
+  const typed = (text, t, start, cps = 28) => text.slice(0, Math.max(0, Math.floor((t - start) * cps)));
+  function escape(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  }
+  function number(value, { locale = 'pt-BR', digits = 1 } = {}) {
+    return new Intl.NumberFormat(locale, { maximumFractionDigits: digits }).format(value);
+  }
+  global.LessonMotion = Object.freeze({ clamp, linear, easeInOutCubic, easeOutCubic, easeOutQuint, easeInOutQuart, spring, enter, stagger, pulse, camera, typed, lerp, segment, cubic, contain, seeded, escape, number });
+})(window);
+
+</script><script>
+/* Scene kit: building blocks for the screen kinds of a guided lesson.
+   Every function is pure: same state and time → same markup. Requires motion.js. */
+(function (global) {
+  'use strict';
+  const M = global.LessonMotion, esc = M.escape;
+  const op = v => `opacity="${M.clamp(v).toFixed(3)}"`;
+  // SVG attributes for an element entering with fade + small rise (see M.enter).
+  const rise = e => `opacity="${e.opacity.toFixed(3)}" transform="translate(0 ${e.y.toFixed(2)})"`;
+
+  // Full-width drawing. Size w×h to the content itself, with no empty margins: the drawing then
+  // fills the scene on desktop and stays readable when it shrinks to a phone width.
+  // `view` lets a camera frame part of the drawing; mark it so the checker knows clipping is
+  // intended and only data-qa-focal must stay in frame. `scroll` is a last resort for drawings
+  // that cannot be recomposed: a phone then pans a 760 px wide copy.
+  // `narrow: { body, w, h }` is a recomposed version (e.g. stacked vertically) shown only on phones;
+  // render both from the same state: CSS picks one, so render stays independent of the viewport.
+  function diagram(body, { w = 1200, h = 560, view, camera = false, scroll = false, defs = '', narrow = null } = {}) {
+    const one = (b, box, cls) => `<svg class="${cls}" viewBox="${box}" preserveAspectRatio="xMidYMid meet" role="img" ${camera ? 'data-qa-camera="câmera segue o foco"' : ''}>${defs}${b}</svg>`;
+    const wide = one(body, view || `0 0 ${w} ${h}`, narrow ? 'sc-only-wide' : '');
+    const tall = narrow ? one(narrow.body, narrow.view || `0 0 ${narrow.w} ${narrow.h}`, 'sc-only-narrow') : '';
+    return `<div class="sc-full ${scroll ? 'sc-wide" data-qa-scroll="diagrama rola no celular' : ''}">${wide}${tall}</div>`;
+  }
+  // Copy on the left, visual on the right: the screen's single text region. `say` is the idea in one sentence;
+  // `sub` a short complement; `read` an optional deeper explanation (up to ~5 lines) in the body style.
+  function split({ say, sub = '', read = '', visual, kicker = '' }) {
+    return `<div class="sc-split"><div class="sc-copy">${kicker ? `<p class="sc-label">${kicker}</p>` : ''}<p class="sc-say" data-qa-text="say">${say}</p>${sub ? `<p class="sc-sub" data-qa-text="sub">${sub}</p>` : ''}${read ? `<p class="sc-read" data-qa-text="read">${read}</p>` : ''}</div><div class="sc-visual">${visual}</div></div>`;
+  }
+  // One big statement or number in the middle of the screen.
+  function hero({ big = '', say = '', sub = '', style = '' }) {
+    return `<div class="sc-center" style="${style}">${big ? `<p class="sc-big" data-qa-text="big">${big}</p>` : ''}${say ? `<p class="sc-say" data-qa-text="say">${say}</p>` : ''}${sub ? `<p class="sc-sub" data-qa-text="sub">${sub}</p>` : ''}</div>`;
+  }
+
+  // Terminal mock. `script[k]` holds the lines shown during step k: earlier steps appear complete,
+  // later steps are absent. A line is typed ({type:true,text,at,cps}) or shown ({text,at,cls,hl}).
+  // A highlight (hl) belongs to its own step only, so one thing is lit at a time; `keep: true` keeps it.
+  function terminal(state, time, script, { title = 'terminal', prompt = '$ ', badge = 'simulação' } = {}) {
+    let out = '';
+    script.forEach((lines, k) => {
+      if (k > state.step) return;
+      const t = k < state.step ? 1e9 : time;
+      for (const line of lines) {
+        if (t < line.at) continue;
+        if (line.type) {
+          const typed = M.typed(line.text, t, line.at, line.cps || 30), typing = typed.length < line.text.length;
+          out += `<span class="p">${esc(line.prompt ?? prompt)}</span><span class="k">${esc(typed)}</span>${typing ? '<span class="cursor"></span>' : ''}\n`;
+        } else {
+          const e = M.enter(t, line.at, .35, 6), hl = line.hl !== undefined && t >= line.hl && (k === state.step || line.keep);
+          out += `<span class="${line.cls || ''} ${hl ? 'hl' : ''}" style="${e.style};display:inline-block">${esc(line.text)}</span>\n`;
+        }
+      }
+    });
+    return `<div class="sc-center"><div class="mock" data-qa-text="terminal"><div class="mock-bar"><i></i><i></i><i></i><span>${esc(title)}</span><em>${esc(badge)}</em></div><pre>${out}</pre></div></div>`;
+  }
+  // App/screen mock: a device-like card with a title bar. `body` is HTML built from .app-* classes.
+  function app({ title, body, badge = 'simulação', note = '' }) {
+    return `<div class="sc-center"><div class="mock-app" data-qa-text="app"><div class="mock-app-bar"><b>${esc(title)}</b><em>${esc(badge)}</em></div><div class="mock-app-body">${body}</div></div>${note ? `<p class="sc-note">${esc(note)}</p>` : ''}</div>`;
+  }
+
+  // Practice screen with choice cards. Continuar stays disabled until an answer exists;
+  // the second step ("Conferir") reveals feedback specific to the chosen answer.
+  function quiz({ id, kicker = '', title, question, hint = '', options, correct, feedback, sources, lang = 'pt-BR' }) {
+    const T = { 'pt-BR': ['Escolha uma resposta', 'Conferir', 'Escolha uma resposta abaixo.', 'Boa. Agora confira.', 'Isso. Siga quando quiser.', 'Leia a explicação: ela mostra o que muda o resultado.', 'Resposta'], en: ['Choose an answer', 'Check', 'Choose an answer below.', 'Good. Now check it.', 'Right. Continue when ready.', 'Read the explanation: it shows what changes the result.', 'Answer'], es: ['Elige una respuesta', 'Comprobar', 'Elige una respuesta abajo.', 'Bien. Ahora compruébalo.', 'Correcto. Sigue cuando quieras.', 'Lee la explicación: muestra qué cambia el resultado.', 'Respuesta'] }[lang] || [];
+    for (const o of options) if (!feedback[o.value]) throw new Error(`Quiz ${id}: feedback missing for ${o.value}`);
+    return {
+      // The default (no answer) cannot reach the feedback step, so it is not a capture scenario.
+      id, kind: 'pratica', kicker, title, sources, initialInputs: { a: '' }, auditDefault: false,
+      controls: [{ key: 'a', type: 'choice', label: T[6], options }],
+      auditCases: [{ id: 'certa', inputs: { a: correct } }, { id: 'errada', inputs: { a: options.find(o => o.value !== correct).value } }],
+      ready: s => s.step > 0 || s.inputs.a !== '', waitLabel: T[0],
+      steps: [{ id: 'pergunta', label: '', duration: .6 }, { id: 'resposta', label: '', duration: .6, cta: T[1] }],
+      render({ state, time }) {
+        const a = state.inputs.a, e = M.enter(state.step === 0 ? time : 9, 0, .5), f = M.enter(state.step === 1 ? time : 0, .05, .5);
+        // The longest feedback is laid out invisibly before the answer, so nothing moves when it appears.
+        const longest = Object.values(feedback).reduce((x, y) => y.length > x.length ? y : x, '');
+        const fb = state.step === 1 && a ? `<p class="sc-feedback ${a === correct ? '' : 'wrong'}" style="${f.style}" data-qa-text="feedback">${esc(feedback[a])}</p>` : `<p class="sc-feedback" style="visibility:hidden" aria-hidden="true">${esc(longest)}</p>`;
+        return { html: `<div class="sc-center"><div class="sc-question" style="${e.style}"><p class="sc-say" data-qa-text="pergunta">${esc(question)}</p>${hint ? `<p class="sc-sub" data-qa-text="dica">${esc(hint)}</p>` : ''}${fb}</div></div>`, caption: state.step === 0 || !a ? (a ? T[3] : T[2]) : a === correct ? T[4] : T[5] };
+      }
+    };
+  }
+  // Summary cards: [{icon, text, sub}], entering one after another.
+  function cards(items, time) {
+    return `<div class="sc-cards">${items.map((c, n) => `<div class="sc-card" style="${M.enter(time, .1 + n * .18, .55).style}" data-qa-text="card${n}"><b aria-hidden="true">${c.icon || ''}</b><p>${c.text}</p>${c.sub ? `<span>${c.sub}</span>` : ''}</div>`).join('')}</div>`;
+  }
+  global.LessonKit = Object.freeze({ op, rise, diagram, split, hero, terminal, app, quiz, cards });
+})(window);
+
+</script><script>
+/* Guided lesson player. Inline with pack.mjs for a self-contained lesson.
+   The learner sees one primary action (Continuar) and one narration line; the
+   capture tools drive the same state through seek/nextStep/play. */
+(function (global) {
+  'use strict';
+  const clone = value => structuredClone(value);
+  const UI = {
+    'pt-BR': { next: 'Continuar', finish: 'Fim da aula', back: 'Voltar', replay: 'Rever animação', sources: 'Fontes', close: 'Fechar', answer: 'Escolha uma resposta', index: 'Progresso da aula', slide: 'Tela', keys: 'ou use → e ←', failed: 'Não foi possível preparar a aula', none: 'Esta tela não depende de fonte externa.' },
+    en: { next: 'Continue', finish: 'End of lesson', back: 'Back', replay: 'Replay animation', sources: 'Sources', close: 'Close', answer: 'Choose an answer', index: 'Lesson progress', slide: 'Screen', keys: 'or use → and ←', failed: 'The lesson could not be prepared', none: 'This screen does not rely on an external source.' },
+    es: { next: 'Continuar', finish: 'Fin de la clase', back: 'Volver', replay: 'Repetir animación', sources: 'Fuentes', close: 'Cerrar', answer: 'Elige una respuesta', index: 'Progreso de la clase', slide: 'Pantalla', keys: 'o usa → y ←', failed: 'No se pudo preparar la clase', none: 'Esta pantalla no depende de una fuente externa.' }
+  };
+  function create({ root, title, slides, sources = [], lang = 'pt-BR', resources = [] }) {
+    root = typeof root === 'string' ? document.querySelector(root) : root;
+    if (!root || !slides?.length) throw new Error('A mount element and slides are required');
+    const t = UI[lang] || UI['pt-BR'];
+    const ids = new Set();
+    slides.forEach(slide => {
+      if (!slide.id || ids.has(slide.id)) throw new Error('Slide IDs must be unique');
+      ids.add(slide.id);
+      if (typeof slide.render !== 'function' || !slide.steps?.length) throw new Error(`Invalid scene ${slide.id}`);
+      const steps = new Set();
+      slide.steps.forEach(step => {
+        if (!step.id || steps.has(step.id) || !Number.isFinite(step.duration) || step.duration < 0) throw new Error(`Invalid step in ${slide.id}`);
+        steps.add(step.id);
+      });
+      for (const id of slide.sources || []) if (!sources.some(s => s.id === id)) throw new Error(`Unknown source ${id} in ${slide.id}`);
+    });
+    const esc = global.LessonMotion.escape;
+    const $ = role => root.querySelector(`[data-player="${role}"]`);
+    let state = { slide: 0, step: 0, time: 0, inputs: {} };
+    let playing = false, sequence = false, clock = 0, raf = 0, renderedSlide = -1;
+    const drafts = new Map();
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    root.innerHTML = `<div class="lp" data-kind="">
+<header class="lp-top"><p class="lp-course">${esc(title)}</p><nav class="lp-progress" data-player="index" aria-label="${t.index}"></nav><button class="lp-ghost" data-command="sources" aria-expanded="false">${t.sources}</button></header>
+<main class="lp-stage"><div class="lp-head"><p class="lp-kicker" data-player="chapter"></p><h1 data-player="title" data-qa-text="lesson-title"></h1></div>
+<section class="lp-scene" data-player="scene" data-qa-boundary="scene" aria-live="off"></section>
+<section class="lp-inputs" data-player="inputs"></section></main>
+<footer class="lp-bar"><button class="lp-ghost lp-back" data-command="back">← ${t.back}</button>
+<div class="lp-narration"><p data-player="caption" aria-live="polite"></p><div class="lp-dots" data-player="steps" aria-hidden="true"></div></div>
+<button class="lp-ghost lp-replay" data-command="replay" aria-label="${t.replay}" title="${t.replay}">↺</button>
+<div class="lp-go"><button class="lp-primary" data-command="continue" data-player="continue"></button><span class="lp-keys">${t.keys}</span></div></footer>
+<aside class="lp-drawer" data-player="drawer" hidden><div class="lp-drawer-head"><h2>${t.sources}</h2><button class="lp-ghost" data-command="sources">${t.close}</button></div><div data-player="sources"></div></aside></div>`;
+    $('index').innerHTML = slides.map((s, i) => `<button data-slide="${i}" aria-label="${t.slide} ${i + 1}: ${esc(s.title)}"><span></span></button>`).join('');
+    function defaults(i) { return clone(slides[i].initialInputs || {}); }
+    function normalize(i, inputs) {
+      const result = { ...defaults(i), ...clone(inputs) };
+      for (const control of slides[i].controls || []) {
+        const key = control.key;
+        if (control.type === 'range' || control.type === 'number') {
+          const value = Number(result[key]);
+          if (!Number.isFinite(value)) throw new Error(`Invalid numeric input ${key}`);
+          result[key] = Math.max(control.min, Math.min(control.max, value));
+        }
+        if (control.options && !control.options.some(o => String(o.value) === String(result[key])) && result[key] !== '') throw new Error(`Invalid option ${key}`);
+      }
+      return result;
+    }
+    function getState() { return clone(state); }
+    function duration() { return slides[state.slide].steps[state.step].duration; }
+    const lastStep = () => state.step === slides[state.slide].steps.length - 1;
+    const lastSlide = () => state.slide === slides.length - 1;
+    // A practice step may hold the learner until an answer exists: slide.ready(state) === false.
+    const blocked = () => !playing && slides[state.slide].ready?.(getState()) === false;
+    function pause() {
+      playing = false; cancelAnimationFrame(raf);
+      $('caption')?.setAttribute('aria-live', 'polite');
+      if ($('continue')) updateBar();
+    }
+    function updateBar() {
+      const slide = slides[state.slide], step = slide.steps[state.step];
+      const go = $('continue'), wait = blocked();
+      go.disabled = wait || (!playing && lastStep() && lastSlide());
+      const following = lastStep() ? null : slide.steps[state.step + 1];
+      go.textContent = wait ? (slide.waitLabel || t.answer) : !playing && !following && lastSlide() ? t.finish : `${(!playing && following?.cta) || t.next} →`;
+      root.querySelector('[data-command="back"]').disabled = state.slide === 0 && state.step === 0;
+      root.querySelector('[data-command="replay"]').hidden = !(step.duration > 0);
+    }
+    function render() {
+      const slide = slides[state.slide], step = slide.steps[state.step];
+      const context = { state: getState(), slide, step, time: state.time, progress: step.duration ? Math.min(1, state.time / step.duration) : 1, motion: global.LessonMotion };
+      const output = slide.render(context);
+      // Rebuilding the scene would reset a scrollable diagram to 0 on every frame; keep the learner's position.
+      const scrolled = renderedSlide === state.slide ? [...$('scene').querySelectorAll('[data-qa-scroll]')].map(e => [e.scrollLeft, e.scrollTop]) : [];
+      $('scene').innerHTML = typeof output === 'string' ? output : output.html;
+      $('scene').querySelectorAll('[data-qa-scroll]').forEach((e, i) => { if (scrolled[i]) [e.scrollLeft, e.scrollTop] = scrolled[i]; });
+      renderedSlide = state.slide;
+      const caption = typeof output === 'string' ? step.label : output.caption ?? step.label;
+      // Do not announce animated numeric changes dozens of times per second.
+      if ($('caption').textContent !== caption) $('caption').textContent = caption;
+      $('steps').innerHTML = slide.steps.length > 1 ? slide.steps.map((_, i) => `<i class="${i < state.step ? 'done' : i === state.step ? 'now' : ''}"></i>`).join('') : '';
+      root.querySelectorAll('[data-output]').forEach(o => { const c = (slide.controls || []).find(c => c.key === o.dataset.output); o.textContent = c.format ? c.format(state.inputs[c.key]) : `${state.inputs[c.key]}${c.unit || ''}`; });
+      root.querySelectorAll('[data-choice]').forEach(b => b.setAttribute('aria-pressed', String(String(state.inputs[b.dataset.choice]) === b.dataset.value)));
+      updateBar();
+    }
+    function mountInputs() {
+      const controls = slides[state.slide].controls || [];
+      $('inputs').hidden = !controls.length;
+      $('inputs').innerHTML = controls.map(c => {
+        const id = `input-${state.slide}-${c.key}`, value = state.inputs[c.key];
+        if (c.type === 'choice') return `<div class="lp-choices" role="group" aria-label="${esc(c.label)}"><span class="lp-label">${esc(c.label)}</span>${c.options.map(o => `<button class="lp-choice" data-choice="${esc(c.key)}" data-value="${esc(o.value)}" aria-pressed="false">${esc(o.label)}</button>`).join('')}</div>`;
+        if (c.type === 'select') return `<label class="lp-label" for="${id}">${esc(c.label)}</label><select id="${id}" data-input="${esc(c.key)}">${c.options.map(o => `<option value="${esc(o.value)}" ${String(value) === String(o.value) ? 'selected' : ''}>${esc(o.label)}</option>`).join('')}</select>`;
+        if (c.type === 'textarea') return `<label class="lp-label" for="${id}">${esc(c.label)}</label><textarea id="${id}" data-input="${esc(c.key)}">${esc(value)}</textarea>`;
+        const output = c.type === 'range' ? `<output for="${id}" class="lp-value" data-output="${esc(c.key)}"></output>` : '';
+        return `<label class="lp-label" for="${id}">${esc(c.label)}</label><input id="${id}" data-input="${esc(c.key)}" type="${c.type === 'range' ? 'range' : 'number'}" min="${c.min}" max="${c.max}" step="${c.step || 1}" value="${esc(value)}">${output}`;
+      }).join('');
+    }
+    function mountSources() {
+      const own = slides[state.slide].sources || [];
+      const item = s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${s.note ? `<p>${esc(s.note)}</p>` : ''}</li>`;
+      $('sources').innerHTML = `<h3>${esc(slides[state.slide].title)}</h3>${own.length ? `<ul>${sources.filter(s => own.includes(s.id)).map(item).join('')}</ul>` : `<p>${t.none}</p>`}${sources.length ? `<h3>${t.sources}</h3><ul>${sources.map(item).join('')}</ul>` : ''}`;
+    }
+    function mountSlide() {
+      const slide = slides[state.slide];
+      root.querySelector('.lp').dataset.kind = slide.kind || '';
+      root.querySelector('.lp').dataset.layout = slide.layout || 'stage';
+      $('title').textContent = slide.title;
+      $('chapter').textContent = slide.kicker || slide.chapter || '';
+      $('index').querySelectorAll('button').forEach((b, i) => { b.className = i < state.slide ? 'done' : ''; i === state.slide ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+      mountInputs(); mountSources();
+    }
+    function seek(query = {}) {
+      pause();
+      const i = query.slide ?? 0;
+      if (!Number.isInteger(i) || i < 0 || i >= slides.length) throw new Error('Slide index out of range');
+      const k = query.step ?? 0;
+      if (!Number.isInteger(k) || k < 0 || k >= slides[i].steps.length) throw new Error('Step index out of range');
+      const time = query.time ?? slides[i].steps[k].duration;
+      if (!Number.isFinite(time) || time < 0) throw new Error('Invalid local time');
+      state = { slide: i, step: k, time: Math.min(time, slides[i].steps[k].duration), inputs: normalize(i, query.inputs || {}) };
+      mountSlide(); render();
+      return getState();
+    }
+    function updateInputs(patch) {
+      pause(); state.inputs = normalize(state.slide, { ...state.inputs, ...patch });
+      render(); return getState();
+    }
+    function tick(now) {
+      if (!playing) return;
+      state.time = Math.min(duration(), (now - clock) / 1000);
+      render();
+      if (state.time >= duration()) {
+        if (sequence && !lastStep()) { state.step++; state.time = 0; clock = now; }
+        else { pause(); return; }
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    function start(wholeScene) {
+      sequence = wholeScene;
+      if (media.matches || duration() === 0) { state.time = duration(); pause(); render(); return; }
+      playing = true; $('caption').setAttribute('aria-live', 'off');
+      clock = performance.now() - state.time * 1000;
+      raf = requestAnimationFrame(tick);
+    }
+    function nextStep({ animate = true } = {}) {
+      pause();
+      if (lastStep()) return getState();
+      state.step++; state.time = animate && !media.matches ? 0 : duration();
+      render();
+      if (animate && !media.matches) start(false);
+      return getState();
+    }
+    function previousStep() { pause(); state.step = Math.max(0, state.step - 1); state.time = duration(); render(); return getState(); }
+    function reset() { pause(); state.step = 0; state.time = 0; render(); start(false); return getState(); }
+    function play() {
+      pause();
+      if (state.time >= duration()) {
+        if (lastStep()) { state.step = 0; state.time = 0; }
+        else { state.step++; state.time = 0; }
+      }
+      start(true);
+    }
+    function replay() { pause(); state.time = 0; render(); start(false); }
+    function goToSlide(i, { atEnd = false } = {}) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      drafts.set(state.slide, state.inputs);
+      const step = atEnd ? slides[i].steps.length - 1 : 0;
+      seek({ slide: i, step, time: atEnd ? undefined : 0, inputs: drafts.get(i) || {} });
+      if (!atEnd) start(false); // entering a screen plays its first step, then waits
+    }
+    // The single forward action: finish a running step, else advance a step, else the next screen.
+    function proceed() {
+      if (playing) { pause(); state.time = duration(); render(); return getState(); }
+      if (blocked()) return getState();
+      if (!lastStep()) return nextStep();
+      if (!lastSlide()) goToSlide(state.slide + 1);
+      return getState();
+    }
+    function back() {
+      if (playing || state.step > 0) return previousStep();
+      if (state.slide > 0) goToSlide(state.slide - 1, { atEnd: true });
+      return getState();
+    }
+    function toggleSources(force) {
+      const drawer = $('drawer'), open = force ?? drawer.hidden;
+      drawer.hidden = !open;
+      root.querySelectorAll('[data-command="sources"]')[0].setAttribute('aria-expanded', String(open));
+    }
+    const commands = { continue: proceed, back, replay, sources: () => toggleSources(), nextStep, previousStep, reset, play, pause, previousSlide: () => goToSlide(state.slide - 1), nextSlide: () => goToSlide(state.slide + 1) };
+    root.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button || !root.contains(button) || button.disabled) return;
+      if (button.dataset.slide !== undefined) goToSlide(Number(button.dataset.slide));
+      else if (button.dataset.choice) updateInputs({ [button.dataset.choice]: button.dataset.value });
+      else if (commands[button.dataset.command]) commands[button.dataset.command]();
+    });
+    root.addEventListener('input', event => {
+      const key = event.target.dataset.input;
+      if (key) updateInputs({ [key]: event.target.type === 'range' || event.target.type === 'number' ? Number(event.target.value) : event.target.value });
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !$('drawer').hidden) { toggleSources(false); return; }
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || document.querySelector('dialog[open]') || event.target.closest('input,textarea,select,[contenteditable="true"]')) return;
+      const action = { ArrowRight: proceed, ArrowLeft: back, PageDown: proceed, PageUp: back }[event.key];
+      if (action) { event.preventDefault(); action(); }
+      if (event.code === 'Space' && !event.target.closest('button,a,summary')) { event.preventDefault(); proceed(); }
+    });
+    const api = {
+      ready: false, seek, getState, updateInputs, nextStep, previousStep, reset, play, pause, replay, proceed, back,
+      get playing() { return playing; },
+      getManifest: () => ({ title, lang, sources: clone(sources), slides: slides.map(s => ({ id: s.id, kind: s.kind || '', kicker: s.kicker || s.chapter || '', title: s.title, sources: clone(s.sources || []), auditDefault: s.auditDefault !== false, steps: s.steps.map(step => ({ ...step })), initialInputs: clone(s.initialInputs || {}), auditCases: clone(s.auditCases || []) })) }),
+      getCaptureRoot: () => $('scene')
+    };
+    api.readyPromise = Promise.all([
+      document.fonts.ready,
+      ...resources.map(src => new Promise((resolve, reject) => { const image = new Image(); image.onload = resolve; image.onerror = () => reject(new Error(`Asset failed: ${src.slice(0, 100)}`)); image.src = src; }))
+    ]).then(() => { seek({ slide: 0, step: 0, time: 0 }); start(false); api.ready = true; return api; }).catch(error => { api.error = error.message; $('scene').textContent = `${t.failed}: ${error.message}`; throw error; });
+    return api;
+  }
+  global.LessonPlayer = Object.freeze({ create });
+})(window);
+
+</script>
+<script>
+/* Utilidades compartilhadas da aula: atalhos de desenho, entrada por passo e o mapa do trato. */
+const M = LessonMotion, K = LessonKit, E = M.escape;
+window.SLIDES = [];
+const add = (...s) => window.SLIDES.push(...s);
+
+// Texto SVG: um só conjunto de classes (lbl, nm, num) para manter a escala tipográfica.
+const qaId = s => 't-' + String(s).replace(/<[^>]+>/g, '').normalize('NFD').replace(/[^\w]+/g, '-').slice(0, 24);
+const T = (x, y, s, cls = 'lbl', ext = '') => `<text class="${cls}" x="${x}" y="${y}" ${ext.includes('data-qa-text') || s === '' ? '' : `data-qa-text="${qaId(s)}"`} ${ext}>${s}</text>`;
+// Elemento que aparece no passo k (entrada calma); antes some, depois fica completo.
+function on(state, time, k, at = 0, len = .5) {
+  if (state.step > k) return { opacity: 1, y: 0, p: 1, style: 'opacity:1' };
+  if (state.step < k) return { opacity: 0, y: 14, p: 0, style: 'opacity:0' };
+  return M.enter(time, at, len);
+}
+const R = (state, time, k, at = 0, len = .5) => K.rise(on(state, time, k, at, len));
+// Progresso de um movimento dentro do passo k.
+function prog(state, time, k, a = 0, b = 1, ease = M.easeInOutCubic) {
+  if (state.step > k) return 1;
+  if (state.step < k) return 0;
+  return M.segment(time, a, b, ease);
+}
+const now = (state, k) => state.step === k;
+const COL = { warm: 'var(--warm)', acc: 'var(--accent)', ink: 'var(--ink)', mut: 'var(--muted)', line: 'var(--line)', t: 'var(--tissue)', t2: 'var(--tissue-2)', tl: 'var(--tissue-line)' };
+const arrowDefs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker><marker id="ahw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--warm)"/></marker><marker id="aha" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"/></marker></defs>`;
+const arrow = (d, kind = '', w = 3, ext = '') => `<path d="${d}" fill="none" stroke="${kind === 'w' ? 'var(--warm)' : kind === 'a' ? 'var(--accent)' : 'var(--muted)'}" stroke-width="${w}" stroke-linecap="round" marker-end="url(#ah${kind})" ${ext}/>`;
+const fmt = (v, d = 1) => v.toFixed(d).replace('.', ',');
+// Termo com a pontuação seguinte grudada (evita vírgula sozinha no começo da linha).
+const term = (s, after = '') => { const w = s.split(' '), last = w.pop(); return `<span class="sc-term">${w.length ? w.join(' ') + ' ' : ''}<span style="white-space:nowrap">${last}</span></span>${after}`; };
+// Selo honesto dentro do desenho.
+const badge = (x, y, s = 'esquemático') => T(x, y, s, 'lbl m', 'font-style:italic');
+
+// Pontos ao longo de uma polilinha, por comprimento de arco (para o bolo alimentar).
+function along(pts, p) {
+  const seg = []; let total = 0;
+  for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(l); total += l; }
+  let d = M.clamp(p) * total;
+  for (let i = 0; i < seg.length; i++) {
+    if (d <= seg[i] || i === seg.length - 1) { const f = seg[i] ? Math.min(1, d / seg[i]) : 0; return [M.lerp(pts[i][0], pts[i + 1][0], f), M.lerp(pts[i][1], pts[i + 1][1], f)]; }
+    d -= seg[i];
+  }
+  return pts[pts.length - 1];
+}
+
+/* Mapa do trato digestivo (vista frontal esquemática; esquerda do desenho = direita do paciente).
+   Coordenadas próprias 0..360 × 0..590. active: ids de órgão em destaque. */
+const ORGANS = ['boca', 'esofago', 'estomago', 'figado', 'vesicula', 'pancreas', 'duodeno', 'delgado', 'colon', 'reto'];
+const BOLUS_PATH = [[180, 40], [182, 70], [190, 140], [204, 196], [232, 212], [270, 236], [258, 268], [222, 280], [202, 284], [168, 290], [158, 316], [190, 338], [226, 333], [238, 392], [196, 404], [142, 414], [196, 432], [252, 448], [198, 468], [146, 480], [196, 498], [112, 506], [96, 504], [88, 450], [88, 392], [104, 372], [180, 372], [276, 372], [292, 400], [292, 470], [262, 512], [218, 526], [194, 548], [190, 576]];
+// Marcos do almoço da Ana (fração do caminho → órgão e hora). Tempos aproximados.
+const TIMELINE = [
+  { p: 0, organ: 'boca', clock: '12h00', txt: 'Mastigação e saliva' },
+  { p: .08, organ: 'esofago', clock: '12h00', txt: 'Deglutição: ~8 s pelo esôfago' },
+  { p: .17, organ: 'estomago', clock: '12h01', txt: 'Estômago mistura e acidifica' },
+  { p: .27, organ: 'duodeno', clock: '13h–15h30', txt: 'Esvaziamento em jatos para o duodeno' },
+  { p: .37, organ: 'delgado', clock: '15h–19h', txt: 'Delgado digere e absorve' },
+  { p: .63, organ: 'colon', clock: '19h → manhã', txt: 'Cólon seca e fermenta' },
+  { p: .96, organ: 'reto', clock: '≈ 24 h depois', txt: 'Reto: evacuação no dia seguinte' }
+];
+function tract({ active = [], target = [], bolus = null, dim = 1, labels = false, glow = 0 } = {}) {
+  const A = id => active.includes(id), B = id => target.includes(id);
+  const sc = id => A(id) ? 'var(--warm)' : B(id) ? 'var(--accent)' : 'var(--tissue-line)';
+  const sf = (id, fill) => A(id) ? 'var(--warm-soft)' : B(id) ? 'var(--accent-soft)' : fill;
+  const st = (id, fill) => `fill="${sf(id, fill)}" stroke="${sc(id)}" stroke-width="${A(id) || B(id) ? 4 : 2.2}"`;
+  const tube = (id, d, w, fill) => `<path d="${d}" fill="none" stroke="${sc(id)}" stroke-width="${w + (A(id) || B(id) ? 8 : 4.4)}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${sf(id, fill)}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let g = `<g opacity="${dim}">`;
+  // fígado e vesícula (atrás do estômago)
+  g += `<path d="M30 196 C40 156 150 146 238 170 C232 196 196 224 150 244 C110 262 62 266 44 250 C30 236 26 216 30 196Z" ${st('figado', 'var(--liver)')} opacity=".95"/>`;
+  g += `<ellipse cx="128" cy="252" rx="17" ry="26" transform="rotate(-25 128 252)" ${st('vesicula', 'var(--bile)')}/>`;
+  // boca e esôfago
+  g += `<path d="M138 36 C150 14 210 14 222 36 C210 58 150 58 138 36Z" ${st('boca', 'var(--tissue-2)')}/>`;
+  g += tube('esofago', 'M182 56 C184 100 190 150 204 198', 16, 'var(--tissue)');
+  // intestino delgado (atrás do cólon)
+  g += tube('delgado', 'M226 334 C246 360 252 384 222 396 C186 408 134 400 138 420 C142 440 250 428 254 452 C258 474 160 466 146 482 C134 498 214 494 200 506 C186 516 128 512 104 506', 20, 'var(--tissue)');
+  // duodeno e pâncreas
+  g += `<path d="M168 312 C200 300 250 292 300 286 C312 286 314 300 302 304 C262 314 220 324 186 334 C170 336 160 322 168 312Z" ${st('pancreas', 'var(--panc)')}/>`;
+  g += tube('duodeno', 'M202 284 C164 284 150 302 156 322 C162 342 200 344 226 334', 18, 'var(--tissue)');
+  // estômago
+  g += `<path d="M202 196 C206 170 262 164 286 196 C306 224 304 270 268 288 C246 298 214 294 200 286 C198 276 206 270 222 268 C246 264 260 246 252 228 C244 212 222 208 204 214Z" ${st('estomago', 'var(--tissue-2)')}/>`;
+  // cólon e reto
+  g += tube('colon', 'M100 518 C88 500 88 470 88 440 L88 392 C88 378 96 372 110 372 L272 372 C286 372 292 380 292 394 L292 466 C292 500 270 512 240 520 C214 528 196 532 192 550', 26, 'var(--colon)');
+  g += `<path d="M98 520 C104 536 110 546 104 556" fill="none" stroke="var(--tissue-line)" stroke-width="5" stroke-linecap="round"/>`;
+  g += tube('reto', 'M192 548 L190 578', 22, 'var(--colon)');
+  if (labels) {
+    const L = [['boca', 236, 40, 'boca'], ['esofago', 166, 112, 'esôfago', 'r'], ['estomago', 300, 182, 'estômago'], ['figado', 52, 214, 'fígado'], ['vesicula', 40, 292, 'vesícula'], ['pancreas', 306, 270, 'pâncreas'], ['duodeno', 40, 340, 'duodeno'], ['delgado', 140, 455, 'delgado', 'c'], ['colon', 310, 430, 'cólon'], ['reto', 210, 584, 'reto']];
+    g += L.map(([id, x, y, s, al]) => T(x, y, s, `lbl ${A(id) ? 'w' : B(id) ? 'a' : 'm'} ${al || ''}`, `data-qa-text="tract-${id}"`)).join('');
+  }
+  g += '</g>';
+  if (bolus !== null) {
+    const [bx, by] = along(BOLUS_PATH, bolus);
+    g += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${(11 + 5 * glow).toFixed(1)}" fill="var(--warm)" opacity=".28"/><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="9" fill="var(--warm)" stroke="#fff" stroke-width="2.5" data-qa-focal="bolo"/>`;
+  }
+  return g;
+}
+function timelineAt(p) { let cur = TIMELINE[0]; for (const m of TIMELINE) if (p >= m.p) cur = m; return cur; }
+
+// Fontes da aula (aparecem no painel Fontes; nunca na cena).
+const SOURCES = [
+  { id: 'guyton', title: 'Hall JE, Hall ME. Guyton & Hall Tratado de Fisiologia Médica, 14ª ed., 2021 — Unidade XII (trato gastrointestinal)', note: 'Camadas, plexos, ondas lentas, fases da secreção, volumes diários' },
+  { id: 'boron', title: 'Boron WF, Boulpaep EL. Medical Physiology, 3ª ed., 2017 — Seção VIII', note: 'Hormônios GI, célula parietal, transporte epitelial, circulação êntero-hepática, bilirrubina' },
+  { id: 'chicago', title: 'Yadlapati R et al. Esophageal motility disorders on HRM: Chicago Classification v4.0. Neurogastroenterol Motil 2021;33:e14058', url: 'https://pubmed.ncbi.nlm.nih.gov/33373111/', note: 'IRP e subtipos de acalasia' },
+  { id: 'acg-acalasia', title: 'Vaezi MF et al. ACG Clinical Guidelines: Diagnosis and Management of Achalasia. Am J Gastroenterol 2020;115:1393–1411', url: 'https://doi.org/10.14309/ajg.0000000000000731', note: 'Clínica, esofagograma e tratamento da acalasia' },
+  { id: 'lyon', title: 'Gyawali CP et al. Updates to the modern diagnosis of GERD: Lyon Consensus 2.0. Gut 2024;73:361–371', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10846564/', note: 'AET < 4% normal, 4–6% inconclusivo, > 6% conclusivo' },
+  { id: 'acg-drge', title: 'Katz PO et al. ACG Clinical Guideline for the Diagnosis and Management of GERD. Am J Gastroenterol 2022;117:27–56', url: 'https://doi.org/10.14309/ajg.0000000000001538', note: 'Sinais de alarme, IBP, Barrett' },
+  { id: 'hp-br', title: 'V Consenso Brasileiro sobre a infecção por Helicobacter pylori. Arq Gastroenterol 2026', url: 'https://www.scielo.br/j/ag/a/G9BpZdBB8tHTKdF9b5nmSbp/?lang=en', note: 'Teste respiratório 13C, suspensão de IBP antes do teste, esquemas de 14 dias' },
+  { id: 'nobel', title: 'The Nobel Prize in Physiology or Medicine 2005 — Barry Marshall e Robin Warren', url: 'https://www.nobelprize.org/prizes/medicine/2005/summary/', note: 'Descoberta do H. pylori e seu papel na úlcera péptica' },
+  { id: 'laine', title: 'Laine L, Peterson WL. Bleeding peptic ulcer. N Engl J Med 1994;331:717–727', url: 'https://doi.org/10.1056/NEJM199409153311107', note: 'Ressangramento por estigma endoscópico' },
+  { id: 'atlanta', title: 'Banks PA et al. Classification of acute pancreatitis—2012: revision of the Atlanta classification. Gut 2013;62:102–111', url: 'https://doi.org/10.1136/gutjnl-2012-302779', note: 'Diagnóstico (2 de 3) e gravidade' },
+  { id: 'waterfall', title: 'de-Madaria E et al. Aggressive or Moderate Fluid Resuscitation in Acute Pancreatitis (WATERFALL). N Engl J Med 2022;387:989–1000', url: 'https://doi.org/10.1056/NEJMoa2202884', note: 'Hidratação agressiva aumentou sobrecarga sem melhorar desfechos' },
+  { id: 'tokyo', title: 'Kiriyama S et al. Tokyo Guidelines 2018: diagnostic criteria and severity grading of acute cholangitis. J Hepatobiliary Pancreat Sci 2018;25:17–30', url: 'https://doi.org/10.1002/jhbp.512', note: 'Colangite: diagnóstico, gravidade e drenagem' },
+  { id: 'who-diarreia', title: 'OMS. The treatment of diarrhoea: a manual for physicians and other senior health workers, 4ª rev., 2005', url: 'https://www.who.int/publications/i/item/9241593180', note: 'Terapia de reidratação oral' },
+  { id: 'gap', title: 'Sweetser S. Evaluating the patient with diarrhea: a case-based approach. Mayo Clin Proc 2012;87:596–602', url: 'https://doi.org/10.1016/j.mayocp.2012.02.015', note: 'Gap osmolar fecal' },
+  { id: 'celiaca', title: 'Rubio-Tapia A et al. ACG Guidelines Update: Diagnosis and Management of Celiac Disease. Am J Gastroenterol 2023;118:59–76', url: 'https://doi.org/10.14309/ajg.0000000000002075', note: 'Anti-tTG IgA com IgA total; biópsias duodenais' },
+  { id: 'ecco', title: 'Maaser C et al. ECCO-ESGAR Guideline for Diagnostic Assessment in IBD. J Crohns Colitis 2019;13:144–164', url: 'https://doi.org/10.1093/ecco-jcc/jjy113', note: 'Distribuição e achados de Crohn e RCU' },
+  { id: 'roma', title: 'Lacy BE et al. Bowel Disorders (Roma IV). Gastroenterology 2016;150:1393–1407', url: 'https://doi.org/10.1053/j.gastro.2016.02.031', note: 'Critérios de SII' },
+  { id: 'vogelstein', title: 'Fearon ER, Vogelstein B. A genetic model for colorectal tumorigenesis. Cell 1990;61:759–767', url: 'https://doi.org/10.1016/0092-8674(90)90186-I', note: 'Sequência adenoma–carcinoma' },
+  { id: 'uspstf', title: 'US Preventive Services Task Force. Screening for Colorectal Cancer. JAMA 2021;325:1965–1977', url: 'https://doi.org/10.1001/jama.2021.6238', note: 'Rastreamento de 45 a 75 anos' }
+];
+
+</script>
+<script>
+/* Capítulo 1 · Abertura, revelação e o modelo da parede e do controle. */
+
+// 1 · Abertura: o almoço da Ana percorre o trato.
+add({
+  id: 'abertura', kind: 'abertura', kicker: 'Trato gastrointestinal', title: 'Para onde vai o almoço da Ana?',
+  sources: ['guyton'],
+  steps: [{ id: 'mapa', label: 'O mapa', duration: 1.2 }, { id: 'viagem', label: 'A viagem', duration: 7 }],
+  render({ state, time }) {
+    const p = prog(state, time, 1, .2, 6.6, M.linear), cur = timelineAt(p);
+    const active = state.step === 0 ? [] : [cur.organ];
+    const map = `<g ${R(state, time, 0, .1, .7)}>${tract({ active, bolus: state.step === 0 ? 0 : p, labels: true })}</g>`;
+    const list = TIMELINE.map((m, i) => {
+      const reached = state.step > 0 && p >= m.p, isCur = state.step > 0 && m === cur;
+      return `<g ${R(state, time, 0, .3 + i * .08)}>${T(430, 150 + i * 62, m.clock, `lbl ${isCur ? 'w' : reached ? '' : 'm'}`)}${T(600, 150 + i * 62, ORGANS_PT[m.organ], `lbl ${isCur ? 'w' : reached ? '' : 'm'}`)}</g>`;
+    }).join('');
+    const body = `<g transform="translate(0 6)">${map}</g>${T(430, 70, state.step === 0 ? '12h00' : cur.clock, 'num' + (state.step ? ' w' : ''), 'data-qa-text="relogio"')}${list}`;
+    const narrow = `<g transform="translate(10 70)">${tract({ active, bolus: state.step === 0 ? 0 : p, labels: true })}</g>${T(210, 50, state.step === 0 ? '12h00' : cur.clock, 'num c' + (state.step ? ' w' : ''))}`;
+    const caption = state.step === 0 ? 'Meio-dia: a Ana almoça arroz, feijão, bife, salada e um copo de leite. O que acontece com esse prato até o dia seguinte?'
+      : p < 1 ? `${cur.clock}: ${cur.txt}.` : 'Cerca de 24 horas e uns 8 metros de tubo. Cada etapa tem sua fisiologia e, quando falha, uma doença.';
+    return { html: K.diagram(body, { w: 760, h: 620, narrow: { body: narrow, w: 450, h: 670 } }), caption };
+  }
+});
+const ORGANS_PT = { boca: 'boca', esofago: 'esôfago', estomago: 'estômago', figado: 'fígado', vesicula: 'vesícula', pancreas: 'pâncreas', duodeno: 'duodeno', delgado: 'delgado', colon: 'cólon', reto: 'reto' };
+
+// 2 · Revelação: o balanço de 9 litros.
+const FLUX_IN = [['ingeridos', 2.0, 'var(--warm)'], ['saliva', 1.5, '#9fd2c9'], ['suco gástrico', 2.0, '#7cc0b4'], ['bile', .5, 'var(--bile)'], ['pâncreas', 1.5, '#5aa99b'], ['intestino', 1.5, '#3f9183']];
+const FLUX_OUT = [['delgado', 7.5, 'var(--accent)'], ['cólon', 1.4, '#6fb3a8'], ['fezes', .1, 'var(--warm)']];
+add({
+  id: 'balanco', kind: 'diagrama', kicker: 'Revelação', title: 'O intestino recicla quase toda a água que recebe',
+  sources: ['guyton', 'boron'],
+  steps: [{ id: 'ingeridos', label: '', duration: 1.1 }, { id: 'secrecoes', label: '', duration: 2.4 }, { id: 'absorcao', label: '', duration: 2.2 }, { id: 'revelacao', label: '', duration: .9 }],
+  render({ state, time }) {
+    const PX = 42, base = 480;
+    let y = base, left = '', right = '';
+    FLUX_IN.forEach(([name, v, c], i) => {
+      const k = i === 0 ? 0 : 1, gp = i === 0 ? prog(state, time, 0, .1, .9) : prog(state, time, 1, (i - 1) * .4, (i - 1) * .4 + .5);
+      const h = v * PX * gp; y -= h;
+      left += `<rect x="40" y="${y.toFixed(1)}" width="120" height="${h.toFixed(1)}" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
+      left += `<g ${K.op(gp > .95 ? 1 : 0)}>${T(176, (y + h / 2 + 8).toFixed(1), `${name} ${fmt(v)} L`, i === 0 ? 'lbl w' : 'lbl')}</g>`;
+    });
+    let yo = base;
+    FLUX_OUT.forEach(([name, v, c], i) => {
+      const gp = prog(state, time, 2, i * .7, i * .7 + .8), h = v * PX * gp; yo -= h;
+      right += `<rect x="400" y="${yo.toFixed(1)}" width="120" height="${Math.max(h, 0).toFixed(1)}" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
+      const ly = i === 2 ? yo - 14 : yo + h / 2 + 8;
+      right += `<g ${K.op(gp)}>${T(536, ly.toFixed(1), `${name} ${fmt(v)} L`, i === 2 ? 'lbl w' : 'lbl')}</g>`;
+    });
+    const tin = FLUX_IN.reduce((a, f) => a + f[1], 0), reab = FLUX_OUT[0][1] + FLUX_OUT[1][1];
+    const pct = reab / tin * 100;
+    const body = arrowDefs + `${T(40, 40, 'entra no lúmen', 'nm')}${T(400, 40, 'sai do lúmen', 'nm')}<line x1="20" y1="${base}" x2="700" y2="${base}" stroke="var(--line)" stroke-width="2"/>${left}${right}
+      <g ${R(state, time, 3, .05)}>${T(536, 200, `${fmt(pct)}%`, 'num w', `data-qa-text="pct" data-value="${pct.toFixed(1)}"`)}${T(536, 236, 'reabsorvido', 'lbl')}</g>
+      <g ${R(state, time, 1, 2.2)}>${T(40, 510, `total ${fmt(tin)} L/dia`, 'lbl m')}</g>${badge(400, 510, 'valores aproximados')}`;
+    const caption = ['Num dia, a Ana bebe e come cerca de 2 litros.', 'O próprio corpo despeja mais 7 litros no tubo: saliva, suco gástrico, bile, suco pancreático e secreção intestinal.', 'O delgado reabsorve 7,5 L e o cólon mais 1,4 L. Nas fezes sobram uns 100 mL.', `${fmt(pct)}% volta. Se o delgado parar de reabsorver, como na cólera, a pessoa perde litros em poucas horas.`][state.step];
+    return { html: K.diagram(body, { w: 720, h: 530, view: '20 10 700 520' }), caption };
+  }
+});
+
+// 3 · Vocabulário: as quatro camadas da parede.
+const LAYERS = [
+  { id: 'mucosa', name: 'mucosa', r0: 84, r1: 120, fill: 'var(--tissue-2)', cap: 'Mucosa: o epitélio que absorve e secreta, apoiado na lâmina própria e na muscular da mucosa.' },
+  { id: 'submucosa', name: 'submucosa', r0: 120, r1: 150, fill: '#fbe9e3', cap: 'Submucosa: tecido conjuntivo com vasos, linfáticos, glândulas e o plexo submucoso.' },
+  { id: 'muscular', name: 'muscular externa', r0: 150, r1: 200, fill: 'var(--muscle)', cap: 'Muscular externa: camada circular por dentro, longitudinal por fora. É ela que empurra o conteúdo.' },
+  { id: 'serosa', name: 'serosa', r0: 200, r1: 210, fill: '#fff', cap: 'Serosa: o peritônio visceral. No esôfago torácico não há serosa, só adventícia, o que facilita a disseminação de tumores.' }
+];
+add({
+  id: 'camadas', kind: 'explicar', kicker: 'Vocabulário', title: 'Do esôfago ao reto, a parede tem quatro camadas',
+  sources: ['guyton'],
+  steps: LAYERS.map((l, i) => ({ id: l.id, label: '', duration: i ? .8 : 1.1 })),
+  render({ state, time }) {
+    const cx = 215, cy = 225;
+    let rings = '';
+    [...LAYERS].reverse().forEach(l => {
+      const i = LAYERS.indexOf(l), hot = now(state, i), seen = state.step >= i;
+      rings += `<circle cx="${cx}" cy="${cy}" r="${l.r1}" fill="${hot ? 'var(--warm-soft)' : l.fill}" stroke="${hot ? 'var(--warm)' : 'var(--tissue-line)'}" stroke-width="${hot ? 4 : 2}" opacity="${seen ? 1 : .55}"/>`;
+    });
+    // divisão circular/longitudinal e o lúmen com dobras
+    rings += `<circle cx="${cx}" cy="${cy}" r="176" fill="none" stroke="var(--tissue-line)" stroke-width="1.5" stroke-dasharray="5 6"/>`;
+    let fold = '';
+    for (let a = 0; a <= 360; a += 6) { const r = 72 + 12 * Math.sin(a * Math.PI / 15), x = cx + r * Math.cos(a * Math.PI / 180), y = cy + r * Math.sin(a * Math.PI / 180); fold += `${a ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; }
+    rings += `<path d="${fold}Z" fill="#fff" stroke="var(--tissue-line)" stroke-width="2"/>${T(cx, cy + 8, 'lúmen', 'lbl m c')}`;
+    const labels = LAYERS.map((l, i) => {
+      const ly = 70 + i * 100, rx = cx + (l.r0 + l.r1) / 2 * Math.cos(-Math.PI / 4 + i * .35), ry = cy + (l.r0 + l.r1) / 2 * Math.sin(-Math.PI / 4 + i * .35);
+      return `<g ${R(state, time, i, .15)}><line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="455" y2="${ly - 8}" stroke="${now(state, i) ? 'var(--warm)' : 'var(--muted)'}" stroke-width="2"/><circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="5" fill="${now(state, i) ? 'var(--warm)' : 'var(--muted)'}"/>${T(462, ly, l.name, now(state, i) ? 'lbl w' : 'lbl', `data-qa-text="camada-${l.id}"`)}</g>`;
+    }).join('');
+    const visual = `<svg viewBox="0 0 690 450" role="img">${rings}${labels}</svg>`;
+    return { html: K.split({ say: `Toda a parede do tubo segue o mesmo plano: ${term('quatro camadas', ',')} de dentro para fora.`, read: 'O que muda de um órgão para outro é o detalhe de cada camada: glândulas ácidas no estômago, vilosidades no delgado, criptas no cólon. Guarde essa planta: cada doença desta aula começa numa dessas camadas.', visual }), caption: LAYERS[state.step].cap };
+  }
+});
+
+// 4 · Vocabulário: os plexos e a inervação extrínseca.
+add({
+  id: 'plexos', kind: 'explicar', kicker: 'Vocabulário', title: 'O intestino tem um sistema nervoso próprio',
+  sources: ['guyton', 'boron'],
+  steps: [{ id: 'parede', label: '', duration: 1 }, { id: 'meissner', label: '', duration: .8 }, { id: 'auerbach', label: '', duration: .8 }, { id: 'extrinseco', label: '', duration: 1.2 }],
+  render({ state, time }) {
+    const band = (y, h, fill) => `<rect x="20" y="${y}" width="420" height="${h}" fill="${fill}" stroke="var(--tissue-line)" stroke-width="1.5"/>`;
+    const node = (x, y, hot) => `<ellipse cx="${x}" cy="${y}" rx="15" ry="9" fill="${hot ? 'var(--warm)' : 'var(--accent)'}"/>`;
+    const net = (y, hot) => `<path d="M30 ${y} H430" stroke="${hot ? 'var(--warm)' : 'var(--accent)'}" stroke-width="3"/>` + [70, 160, 250, 340, 410].map(x => node(x, y, hot)).join('');
+    let villi = ''; for (let x = 28; x < 440; x += 34) villi += `<path d="M${x} 92 C${x} 60 ${x + 22} 60 ${x + 22} 92" fill="var(--tissue-2)" stroke="var(--tissue-line)" stroke-width="1.5"/>`;
+    const m = now(state, 1), a = now(state, 2), ex = state.step >= 3;
+    const body = `${T(20, 40, 'lúmen', 'lbl m')}${villi}${band(92, 52, 'var(--tissue-2)')}${band(144, 60, '#fbe9e3')}${band(204, 64, 'var(--muscle)')}${band(268, 40, '#eeb3a5')}${band(308, 10, '#fff')}
+      <g ${R(state, time, 1, .1)}>${net(174, m)}${T(452, 182, 'submucoso', m ? 'lbl w' : 'lbl a')}</g>
+      <g ${R(state, time, 2, .1)}>${net(268, a)}${T(452, 262, 'mioentérico', a ? 'lbl w' : 'lbl a')}</g>
+      ${T(452, 124, 'mucosa', 'lbl m')}${T(452, 226, 'circular', 'lbl m')}${T(452, 306, 'longitudinal', 'lbl m')}
+      <g ${R(state, time, 3, .1)}>${arrowDefs}${arrow('M150 400 C150 360 140 330 120 290', 'a', 3)}${T(40, 430, 'vago: acelera', ex && now(state, 3) ? 'lbl w' : 'lbl')}${arrow('M330 400 C330 360 330 330 330 290', '', 3)}${T(250, 430, 'simpático: freia', 'lbl')}</g>`;
+    const visual = `<svg viewBox="0 0 630 450" role="img">${body}</svg>`;
+    const caption = ['A parede de perfil: mucosa, submucosa e as duas camadas musculares.', 'Plexo submucoso (de Meissner): controla secreção e fluxo sanguíneo da mucosa.', 'Plexo mioentérico (de Auerbach), entre as camadas musculares: controla a motilidade. É ele que a doença de Chagas destrói.', 'O vago (parassimpático) acelera secreção e motilidade; o simpático freia. O sistema entérico funciona mesmo sem eles.'][state.step];
+    return { html: K.split({ say: `Duas redes de neurônios formam o ${term('sistema nervoso entérico', '.')}`, read: 'São centenas de milhões de neurônios, mais do que na medula espinhal. Eles detectam distensão e química do conteúdo e coordenam o músculo e as glândulas sozinhos; o cérebro só ajusta o volume pelo vago e pelo simpático.', visual }), caption };
+  }
+});
+
+// 5 · Modelo: hormônios gastrointestinais (interativo).
+const HORMONES = {
+  gastrina: { name: 'Gastrina', cell: 'células G do antro gástrico', src: 'estomago', tgt: ['estomago'], read: '<b>Estímulo:</b> peptídeos e aminoácidos, distensão do estômago e o vago.<br><b>Ação:</b> manda a mucosa gástrica secretar ácido e mantém o trofismo da mucosa.<br><b>Freio:</b> pH do antro abaixo de 3 libera somatostatina, que corta a gastrina.' },
+  cck: { name: 'CCK (colecistocinina)', cell: 'células I do duodeno e jejuno', src: 'duodeno', tgt: ['vesicula', 'pancreas', 'estomago'], read: '<b>Estímulo:</b> gordura e aminoácidos no duodeno.<br><b>Ação:</b> contrai a vesícula, relaxa o esfíncter de Oddi, libera as enzimas do pâncreas e retarda o esvaziamento gástrico. Também dá saciedade.' },
+  secretina: { name: 'Secretina', cell: 'células S do duodeno', src: 'duodeno', tgt: ['pancreas', 'figado', 'estomago'], read: '<b>Estímulo:</b> ácido no duodeno (pH abaixo de ~4,5).<br><b>Ação:</b> libera bicarbonato do pâncreas e dos ductos biliares para neutralizar o ácido, e reduz a secreção ácida do estômago.' },
+  gip: { name: 'GIP', cell: 'células K do duodeno e jejuno', src: 'duodeno', tgt: ['pancreas'], read: '<b>Estímulo:</b> glicose, gordura e aminoácidos.<br><b>Ação:</b> aumenta a liberação de insulina quando a glicemia sobe. É o efeito incretina: glicose oral libera mais insulina que a mesma glicose na veia.' },
+  motilina: { name: 'Motilina', cell: 'células M do duodeno', src: 'duodeno', tgt: ['estomago', 'delgado'], read: '<b>Estímulo:</b> jejum, em ciclos de ~90 a 120 minutos.<br><b>Ação:</b> dispara o complexo motor migratório, a onda de limpeza entre as refeições (o "ronco" da fome). A eritromicina age no receptor da motilina e acelera o esvaziamento.' },
+  glp1: { name: 'GLP-1', cell: 'células L do íleo e do cólon', src: 'delgado', tgt: ['pancreas', 'estomago'], read: '<b>Estímulo:</b> nutrientes que chegam ao íleo.<br><b>Ação:</b> insulina dependente de glicose, freio do esvaziamento gástrico e saciedade. É a base dos agonistas de GLP-1, como a semaglutida.' }
+};
+add({
+  id: 'hormonios', kind: 'diagrama', kicker: 'O modelo', title: 'Seis hormônios coordenam a digestão',
+  sources: ['boron', 'guyton'],
+  initialInputs: { h: 'gastrina' },
+  controls: [{ key: 'h', type: 'choice', label: 'Hormônio', options: Object.entries(HORMONES).map(([v, h]) => ({ value: v, label: h.name.split(' ')[0] })) }],
+  auditCases: Object.keys(HORMONES).filter(k => k !== 'gastrina').map(k => ({ id: k, inputs: { h: k } })),
+  steps: [{ id: 'ver', label: '', duration: .7 }],
+  render({ state, time }) {
+    const h = HORMONES[state.inputs.h];
+    const visual = `<svg viewBox="-10 0 460 600" role="img"><g ${R(state, time, 0, .05)}>${tract({ active: [h.src], target: h.tgt.filter(t => t !== h.src), labels: true })}</g></svg>`;
+    const tg = h.tgt.map(t => ORGANS_PT[t]).join(', ');
+    return { html: K.split({ say: `${term(h.name, ':')} ${h.cell}.`, read: h.read, visual }), caption: `Âmbar: onde ${h.name.split(' ')[0]} é liberada. Verde: onde ela age (${tg}). Troque o hormônio acima.` };
+  }
+});
+
+// 6 · Mecanismo: ondas lentas, espículas e peristaltismo.
+add({
+  id: 'motilidade', kind: 'diagrama', kicker: 'Mecanismo', title: 'O músculo só contrai quando a onda passa do limiar',
+  sources: ['guyton', 'boron'],
+  steps: [{ id: 'onda', label: '', duration: 2.6 }, { id: 'espiculas', label: '', duration: 2 }, { id: 'peristalse', label: '', duration: 3.2 }],
+  render({ state, time }) {
+    const x0 = 40, x1 = 680, thr = 120;
+    const draw = prog(state, time, 0, .1, 2.4, M.linear), lift = prog(state, time, 1, .1, 1.2);
+    let path = '', spikes = '';
+    for (let x = x0; x <= x0 + (x1 - x0) * draw; x += 4) {
+      const ph = (x - x0) / 160 * 2 * Math.PI, y = 175 - 30 * Math.sin(ph) - 34 * lift * (.6 + .4 * Math.max(0, Math.sin(ph)));
+      path += `${x === x0 ? 'M' : 'L'}${x} ${y.toFixed(1)}`;
+    }
+    if (lift > .6) for (let c = 0; c < 4; c++) {
+      const xc = x0 + 40 + c * 160; for (let s = -2; s <= 2; s++) spikes += `<line x1="${xc + s * 12}" y1="${thr - 4}" x2="${xc + s * 12}" y2="${thr - 40}" stroke="var(--warm)" stroke-width="3" opacity="${M.clamp((lift - .6) / .4)}"/>`;
+    }
+    const top = `<g ${R(state, time, 0, 0)}>${T(x0, 40, 'potencial de membrana', 'lbl m')}<path d="${path}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/>
+      <line x1="${x0}" y1="${thr}" x2="${x1}" y2="${thr}" stroke="var(--muted)" stroke-width="2" stroke-dasharray="8 7"/>${T(x1, thr - 10, 'limiar', 'lbl m r')}</g>${spikes}
+      <g ${R(state, time, 1, 1.2)}>${T(x0, 250, 'espículas = contração', 'lbl w')}</g>`;
+    // tubo com reflexo peristáltico
+    const bx = M.lerp(230, 470, prog(state, time, 2, .3, 3, M.easeInOutCubic)), g = (d, s) => Math.exp(-((d / s) ** 2));
+    const hw = x => 38 + 24 * g(x - bx, 42) + 12 * g(x - bx - 95, 50) - 26 * g(x - bx + 72, 26);
+    let topW = '', botW = ''; for (let x = x0; x <= x1; x += 8) { topW += `${x === x0 ? 'M' : 'L'}${x} ${(400 - hw(x)).toFixed(1)}`; botW += `${x === x0 ? 'M' : 'L'}${x} ${(400 + hw(x)).toFixed(1)}`; }
+    const tube = `<g ${R(state, time, 2, 0)}>${arrowDefs}<path d="${topW}" fill="none" stroke="var(--muscle)" stroke-width="16" stroke-linejoin="round"/><path d="${botW}" fill="none" stroke="var(--muscle)" stroke-width="16" stroke-linejoin="round"/>
+      <ellipse cx="${bx}" cy="400" rx="44" ry="30" fill="var(--warm)" data-qa-focal="bolo"/>
+      ${T(bx - 72, 318, 'contrai', 'lbl w c')}${T(bx + 95, 318, 'relaxa', 'lbl a c')}${arrow(`M${bx + 150} 400 H${bx + 210}`, 'w', 4)}</g>`;
+    const caption = ['As células intersticiais de Cajal geram ondas lentas no ritmo de cada órgão: ~3/min no estômago, ~12/min no duodeno, 8–9/min no íleo.', 'Distensão e acetilcolina levantam a onda acima do limiar; aí surgem espículas, e só elas contraem. A noradrenalina abaixa a onda.', 'Reflexo peristáltico: acima do bolo o músculo contrai (acetilcolina); abaixo relaxa (VIP e óxido nítrico). O bolo anda num só sentido.'][state.step];
+    return { html: K.diagram(top + tube, { w: 720, h: 470 }), caption };
+  }
+});
+
+</script>
+<script>
+/* Capítulo 2 · Esôfago: deglutição, manometria, acalasia, barreira antirrefluxo, pHmetria. */
+
+// 7 · Deglutição
+add({
+  id: 'degluticao', kind: 'diagrama', kicker: 'Esôfago', title: 'Engolir é abrir e fechar duas portas na hora certa',
+  sources: ['guyton', 'boron'],
+  steps: [{ id: 'repouso', label: '', duration: 1 }, { id: 'faringe', label: '', duration: 1.6 }, { id: 'onda', label: '', duration: 2.8 }, { id: 'entrada', label: '', duration: 1.3 }],
+  render({ state, time }) {
+    const s = state.step, x = 360, yEES = 86, yEEI = 420;
+    const eesOpen = s === 1 ? Math.sin(Math.PI * prog(state, time, 1, .2, 1.4)) : 0;
+    const eeiOpen = s === 2 ? prog(state, time, 2, .1, .6) : s === 3 ? 1 - prog(state, time, 3, .5, 1.1) : 0;
+    const ring = s === 2 ? M.lerp(110, 400, prog(state, time, 2, .4, 2.7, M.linear)) : s === 3 ? 420 : -100;
+    let by = -40;
+    if (s === 1) by = M.lerp(44, 150, prog(state, time, 1, .1, 1.5)); else if (s === 2) by = Math.max(150, ring + 42); else if (s === 3) by = M.lerp(462, 488, prog(state, time, 3, 0, .8));
+    const hw = y => {
+      let w = 24;
+      w -= 20 * Math.exp(-(((y - yEES) / 14) ** 2)) * (1 - eesOpen);
+      w -= 20 * Math.exp(-(((y - yEEI) / 18) ** 2)) * (1 - eeiOpen);
+      if (ring > 0 && ring < 410) w -= 18 * Math.exp(-(((y - ring) / 16) ** 2));
+      if (by > 60 && by < 440) w += 10 * Math.exp(-(((y - by) / 30) ** 2));
+      return Math.max(7, w);
+    };
+    let L = '', Rr = ''; for (let y = 40; y <= 440; y += 6) { L += `${y === 40 ? 'M' : 'L'}${(x - hw(y)).toFixed(1)} ${y}`; Rr += `${y === 40 ? 'M' : 'L'}${(x + hw(y)).toFixed(1)} ${y}`; }
+    const stomach = `<path d="M${x - 22} 436 C${x - 50} 480 ${x - 10} 530 ${x + 100} 530 C${x + 280} 530 ${x + 380} 460 ${x + 350} 380 C${x + 320} 310 ${x + 140} 330 ${x + 60} 400 C${x + 40} 414 ${x + 30} 430 ${x + 22} 436Z" fill="var(--tissue-2)" stroke="var(--tissue-line)" stroke-width="2.5"/>`;
+    const wall = `<path d="${L}" fill="none" stroke="var(--muscle)" stroke-width="14" stroke-linecap="round"/><path d="${Rr}" fill="none" stroke="var(--muscle)" stroke-width="14" stroke-linecap="round"/>`;
+    const bxx = s === 3 ? x + 70 * prog(state, time, 3, 0, .8) : x;
+    const bol = by > -20 ? `<ellipse cx="${bxx.toFixed(1)}" cy="${by.toFixed(1)}" rx="20" ry="26" fill="var(--warm)" data-qa-focal="bolo"/>` : '';
+    const lab = (y, name, state, hot) => `${T(x - 50, y, name, hot ? 'lbl w r' : 'lbl r')}${T(x - 50, y + 30, state, 'lbl m r')}`;
+    const body = stomach + wall + bol + lab(yEES + 4, 'EES (superior)', eesOpen > .3 ? 'aberto' : 'fechado', s === 1) +
+      lab(250, 'corpo', s === 2 ? 'onda peristáltica' : 'em repouso', s === 2) +
+      lab(yEEI - 8, 'EEI (inferior)', eeiOpen > .3 ? 'relaxa: NO, VIP' : 'fechado (tônico)', s === 2 || s === 3) + T(x + 40, 40, 'faringe', 'lbl m') + T(x + 160, 470, 'estômago', 'lbl m');
+    const caption = ['Em repouso, duas portas ficam fechadas: o esfíncter esofágico superior (EES) e o inferior (EEI).', 'A Ana engole: na faringe, um reflexo fecha a via aérea e abre o EES por menos de um segundo.', 'Uma onda peristáltica desce a 3–4 cm/s. Antes de ela chegar, o EEI já relaxou: neurônios inibitórios liberam óxido nítrico (NO) e VIP.', 'O bolo cai no estômago e o EEI volta a fechar. Dois defeitos possíveis: EEI que não abre e EEI que abre fora de hora.'][s];
+    return { html: K.diagram(body, { w: 660, h: 540, view: '110 0 610 540', narrow: { body, w: 680, h: 530, view: '40 10 680 530' } }), caption };
+  }
+});
+
+// 8 · Prova real: manometria de alta resolução (topografia de pressão).
+const HRM = {
+  normal: { name: 'Ana (normal)', irp: 6, per: 'peristalse normal em 10 de 10 goles' },
+  t1: { name: 'Acalasia tipo I', irp: 24, per: 'falha peristáltica em 10 de 10 goles' },
+  t2: { name: 'Acalasia tipo II', irp: 28, per: 'pressurização pan-esofágica em 8 de 10' },
+  t3: { name: 'Acalasia tipo III', irp: 22, per: 'contrações prematuras em 7 de 10' }
+};
+function hrmP(type, t, y) {
+  const g = (d, s) => Math.exp(-((d / s) ** 2));
+  let p = 4;
+  p += 90 * g(y - .07, .025) * (t > .3 && t < 1.1 ? .05 : 1); // EES
+  const relax = type === 'normal' ? (t > .8 && t < 8 ? .12 : 1) : .95;
+  p += 30 * g(y - .9, .03) * relax;
+  if (type === 'normal' && t > 8 && t < 10) p += 55 * g(y - .9, .03) * g(t - 9, .7);
+  if (type === 'normal' && t > 1.2 && t < 8.5) { const yw = .14 + (t - 1.5) / 6.4 * .72; p += 95 * g(y - yw, .045) * (y > .12 && y < .88 ? 1 : 0); }
+  if (type === 't2' && t > 1.5 && t < 6.5 && y > .12 && y < .88) p += 28;
+  if (type === 't3' && y > .45 && y < .86) p += 140 * g(t - 3, .9) * g(y - .68, .14);
+  return p;
+}
+const hrmColor = p => { const st = [[0, [244, 247, 250]], [15, [178, 222, 214]], [35, [63, 145, 131]], [70, [232, 147, 12]], [130, [194, 65, 12]]]; let a = st[0], b = st[st.length - 1]; for (let i = 1; i < st.length; i++) if (p <= st[i][0]) { a = st[i - 1]; b = st[i]; break; } const f = b[0] === a[0] ? 1 : M.clamp((p - a[0]) / (b[0] - a[0])); return `rgb(${a[1].map((v, i) => Math.round(M.lerp(v, b[1][i], f))).join(',')})`; };
+add({
+  id: 'manometria', kind: 'mock', kicker: 'Prova real', title: 'A manometria mostra a deglutição em cores',
+  sources: ['chicago', 'acg-acalasia'],
+  initialInputs: { tipo: 'normal' },
+  controls: [{ key: 'tipo', type: 'choice', label: 'Exame', options: Object.entries(HRM).map(([v, h]) => ({ value: v, label: h.name })) }],
+  auditCases: ['t1', 't2', 't3'].map(v => ({ id: v, inputs: { tipo: v } })),
+  steps: [{ id: 'gole', label: '', duration: 2.6 }, { id: 'leitura', label: '', duration: .7 }],
+  render({ state, time }) {
+    const h = HRM[state.inputs.tipo], X0 = 110, X1 = 590, Y0 = 30, Y1 = 400, NX = 48, NY = 37;
+    const sweep = prog(state, time, 0, .1, 2.4, M.linear);
+    let cells = '';
+    for (let i = 0; i < NX * sweep; i++) for (let j = 0; j < NY; j++) {
+      const t = (i + .5) / NX * 12, y = (j + .5) / NY;
+      cells += `<rect x="${(X0 + i * (X1 - X0) / NX).toFixed(1)}" y="${(Y0 + j * (Y1 - Y0) / NY).toFixed(1)}" width="${((X1 - X0) / NX + .6).toFixed(1)}" height="${((Y1 - Y0) / NY + .6).toFixed(1)}" fill="${hrmColor(hrmP(state.inputs.tipo, t, y))}"/>`;
+    }
+    const ok = h.irp < 15;
+    let leg = ''; for (let i = 0; i < 20; i++) leg += `<rect x="${X1 + 20}" y="${(Y1 - (i + 1) * 15).toFixed(1)}" width="22" height="15.6" fill="${hrmColor(i * 7)}"/>`;
+    leg += T(X1 + 50, Y1 - 280, '140', 'lbl m') + T(X1 + 50, Y1 + 2, '0', 'lbl m') + T(X1 + 20, Y1 - 312, 'mmHg', 'lbl m');
+    const axis = `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="var(--line)" stroke-width="2"/>${T(X0 - 14, Y0 + .07 * (Y1 - Y0) + 8, 'EES', 'lbl m r')}${T(X0 - 14, Y0 + .5 * (Y1 - Y0) + 8, 'corpo', 'lbl m r')}${T(X0 - 14, Y0 + .9 * (Y1 - Y0) + 8, 'EEI', 'lbl m r')}${T(X0, Y1 + 32, '0 s', 'lbl m')}${T(X1, Y1 + 32, '12 s', 'lbl m r')}${T(X1, Y0 - 6 < 20 ? 22 : Y0 - 6, 'simulação', 'lbl m r', 'font-style:italic')}`;
+    const read = `<g ${R(state, time, 1, .05)}>${T(X0, Y1 + 76, `IRP ${h.irp} mmHg`, ok ? 'nm' : 'nm w', `data-qa-text="irp" data-value="${h.irp}"`)}${T(X0 + 240, Y1 + 76, ok ? 'EEI relaxa' : 'EEI não relaxa', ok ? 'lbl' : 'lbl w')}${T(X0, Y1 + 114, h.per, 'lbl m')}</g>`;
+    const capR = { normal: 'Faixa diagonal: a onda peristáltica. O EEI relaxa (IRP 6, abaixo do limite de ~15 mmHg). É a deglutição da Ana.', t1: 'Tipo I: o EEI não relaxa (IRP 24) e o corpo não contrai. Esôfago mudo, em geral já dilatado.', t2: 'Tipo II: o EEI não relaxa e o esôfago inteiro se pressuriza de uma vez. É o tipo com melhor resposta ao tratamento.', t3: 'Tipo III (espástica): o EEI não relaxa e o esôfago distal contrai cedo demais. Responde melhor a uma miotomia longa (POEM).' };
+    const caption = state.step === 0 ? 'Manometria de alta resolução: 36 sensores medem a pressão ao longo do esôfago durante um gole de 5 mL. Vermelho = pressão alta.' : capR[state.inputs.tipo];
+    return { html: K.diagram(cells + axis + leg + read, { w: 700, h: 548 }), caption };
+  }
+});
+
+// 9 · Falha: acalasia
+add({
+  id: 'acalasia', kind: 'explicar', kicker: 'Quando falha', title: 'Acalasia: a porta de baixo não abre',
+  sources: ['acg-acalasia', 'chicago', 'guyton'],
+  steps: [{ id: 'mecanismo', label: '', duration: 1 }, { id: 'esofagograma', label: '', duration: 1 }, { id: 'tratamento', label: '', duration: .8 }],
+  render({ state, time }) {
+    const pth = 'M150 20 C150 60 110 90 100 150 C88 230 96 300 140 350 C160 372 186 384 196 400 L204 400 C220 384 250 360 262 330 C292 260 290 180 260 120 C240 80 210 60 210 20Z';
+    const img = `<rect x="0" y="0" width="380" height="470" rx="14" fill="#2b2b2f"/><path d="${pth}" fill="#e9e7e1" opacity=".92"/><path d="M196 400 C198 420 200 436 200 450" stroke="#e9e7e1" stroke-width="4"/>
+      <line x1="104" y1="200" x2="282" y2="200" stroke="#2b2b2f" stroke-width="3"/>${T(370, 36, 'esquemático', 'lbl m r', 'font-style:italic;fill:#bdbbb5')}`;
+    const lab = `<g ${R(state, time, 1, .1)}>${arrowDefs}<line x1="290" y1="200" x2="400" y2="200" stroke="var(--muted)" stroke-width="2"/>${T(410, 208, 'nível líquido', 'lbl')}
+      <line x1="270" y1="290" x2="400" y2="290" stroke="var(--muted)" stroke-width="2"/>${T(410, 298, 'esôfago dilatado', 'lbl')}
+      <line x1="206" y1="402" x2="400" y2="402" stroke="var(--warm)" stroke-width="2.5"/>${T(410, 410, 'bico de pássaro', 'lbl w')}</g>`;
+    const visual = `<svg viewBox="0 0 650 470" role="img">${img}${lab}</svg>`;
+    const caption = ['Os neurônios inibitórios do plexo mioentérico morrem: sem NO e VIP, o EEI não relaxa e o corpo perde a peristalse.', 'No esofagograma, o contraste para acima de um afilamento liso, o "bico de pássaro". A endoscopia é obrigatória para excluir tumor na junção.', 'Tratamento: romper o EEI com miotomia de Heller (com fundoplicatura), POEM ou dilatação pneumática. Nenhum devolve a peristalse.'][state.step];
+    return { html: K.split({ say: `${term('Acalasia', ':')} o EEI não abre e o corpo do esôfago não empurra.`, read: 'A disfagia é para sólidos e líquidos desde o início, com regurgitação de comida não digerida e perda de peso lenta. No Brasil, a doença de Chagas produz o mesmo quadro: o Trypanosoma cruzi destrói o plexo mioentérico e causa megaesôfago e, às vezes, megacólon.', visual }), caption };
+  }
+});
+
+// 10 · Barreira antirrefluxo (interativo)
+const BARRIER = {
+  normal: { name: 'barreira íntegra', cap: 'Com a barreira íntegra, o ácido fica no estômago mesmo com o estômago cheio do almoço.' },
+  rteei: { name: 'relaxamento transitório', cap: 'Relaxamento transitório do EEI: o esfíncter abre sem deglutição, disparado pela distensão do fundo após a refeição. É o mecanismo mais comum de refluxo.' },
+  hernia: { name: 'hérnia hiatal', cap: 'Na hérnia hiatal, o EEI sobe acima do diafragma: os pilares deixam de reforçá-lo e o ângulo de His se desfaz. O refluxo fica mais frequente e mais longo.' }
+};
+add({
+  id: 'barreira', kind: 'diagrama', kicker: 'Esôfago', title: 'DRGE: quando a barreira antirrefluxo falha',
+  sources: ['lyon', 'acg-drge', 'boron'],
+  initialInputs: { m: 'normal' },
+  controls: [{ key: 'm', type: 'choice', label: 'Situação', options: Object.entries(BARRIER).map(([v, b]) => ({ value: v, label: b.name })) }],
+  auditCases: [{ id: 'rteei', inputs: { m: 'rteei' } }, { id: 'hernia', inputs: { m: 'hernia' } }],
+  steps: [{ id: 'barreira', label: '', duration: 1.1 }, { id: 'teste', label: '', duration: 2.2 }],
+  render({ state, time }) {
+    const m = state.inputs.m, up = m === 'hernia' ? 80 : 0, jx = 330, jy = 280 - up;
+    const open = state.step === 1 && m !== 'normal' ? Math.sin(Math.PI * prog(state, time, 1, .2, 2)) : 0;
+    const eso = `<path d="M${jx - 18} 20 L${jx - 18} ${jy} M${jx + 18} 20 L${jx + 18} ${jy}" stroke="var(--muscle)" stroke-width="14" stroke-linecap="round"/>`;
+    const sac = m === 'hernia' ? `<path d="M${jx - 18} ${jy} C${jx - 50} ${jy + 30} ${jx - 40} 290 ${jx - 22} 300 L${jx + 22} 300 C${jx + 60} 290 ${jx + 50} ${jy + 30} ${jx + 18} ${jy}" fill="var(--tissue-2)" stroke="var(--tissue-line)" stroke-width="2.5"/>` : '';
+    const sy = m === 'hernia' ? 300 : jy;
+    const stPath = `M${jx - 18} ${sy} C${jx - 40} ${sy + 60} ${jx - 30} 440 ${jx + 60} 470 C${jx + 180} 500 ${jx + 300} 420 ${jx + 290} 340 C${jx + 280} 280 ${jx + 160} 250 ${jx + 70} ${sy + (m === 'hernia' ? 0 : -6)} C${jx + 40} ${sy} ${jx + 24} ${sy} ${jx + 18} ${sy}Z`;
+    const stomach = `<path d="${stPath}" fill="var(--tissue-2)" stroke="var(--tissue-line)" stroke-width="2.5"/>`;
+    const acid = `<clipPath id="stc"><path d="${stPath}"/></clipPath><path clip-path="url(#stc)" d="M${jx - 10} 430 C${jx + 60} 470 ${jx + 220} 450 ${jx + 272} 380 L${jx + 300} 520 L${jx - 40} 520Z" fill="var(--warm)" opacity=".45"/>`;
+    const dia = `<path d="M20 300 C120 260 220 280 ${jx - 34} 300 M${jx + 34} 300 C${jx + 140} 280 560 260 680 300" fill="none" stroke="#b98b6e" stroke-width="20" stroke-linecap="round"/>`;
+    const eei = `<rect x="${jx - 30}" y="${jy - 26}" width="60" height="26" rx="8" fill="${open > .2 ? 'var(--warm-soft)' : 'var(--accent-soft)'}" stroke="${open > .2 ? 'var(--warm)' : 'var(--accent)'}" stroke-width="3"/>`;
+    const tip = sy + 10 - 200 * open, refl = open > 0 ? `<path d="M${jx} ${sy + 40} L${jx} ${(tip + 14).toFixed(1)}" stroke="var(--warm)" stroke-width="${(10 * open + 2).toFixed(1)}" stroke-linecap="round" data-qa-focal="refluxo"/><path d="M${jx - 14} ${(tip + 16).toFixed(1)} L${jx} ${tip.toFixed(1)} L${jx + 14} ${(tip + 16).toFixed(1)}Z" fill="var(--warm)"/>` : '';
+    const lbls = `<g ${R(state, time, 0, .3)}>${T(jx - 46, jy - 6, 'EEI', 'lbl a r')}${T(40, 340, 'pilares do diafragma', 'lbl')}${T(jx + 64, m === 'hernia' ? 330 : jy + 34, m === 'hernia' ? 'ângulo desfeito' : 'ângulo de His', 'lbl')}${m === 'hernia' ? T(jx - 46, 250, 'hérnia', 'lbl w r') : ''}</g>`;
+    const body = arrowDefs + stomach + acid + sac + dia + eso + eei + refl + lbls + T(jx + 140, 420, 'ácido', 'lbl m');
+    const caption = state.step === 0 ? 'Três peças seguram o ácido: o EEI, os pilares do diafragma que o abraçam e o ângulo agudo de His entre esôfago e fundo.' : BARRIER[m].cap;
+    return { html: K.diagram(body, { w: 680, h: 500 }), caption };
+  }
+});
+
+// 11 · Prova real: pHmetria de 24 h
+const PH = {
+  ana: { name: 'Ana', ep: [[250, 4], [262, 3], [600, 5], [612, 3], [720, 6]] },
+  bruno: { name: 'Bruno', ep: [[250, 8], [270, 6], [300, 5], [600, 10], [620, 7], [720, 9], [740, 6], [900, 8], [1300, 10]] },
+  carlos: { name: 'Carlos', ep: [[250, 12], [280, 8], [600, 15], [630, 10], [720, 14], [760, 9], [900, 10], [1000, 25], [1100, 20], [1300, 15]] }
+};
+function phAt(eps, minute, seed) {
+  for (const [s, d] of eps) if (minute >= s && minute < s + d) return 2.2 + 1.2 * M.seeded(seed, minute);
+  return 5.6 + 1.1 * M.seeded(seed + 7, Math.floor(minute / 6)) - .4 * Math.sin(minute / 90);
+}
+add({
+  id: 'phmetria', kind: 'mock', kicker: 'Prova real', title: 'A pHmetria mede quanto tempo o esôfago fica ácido',
+  sources: ['lyon', 'acg-drge'],
+  initialInputs: { p: 'ana' },
+  controls: [{ key: 'p', type: 'choice', label: 'Paciente', options: Object.entries(PH).map(([v, p]) => ({ value: v, label: p.name })) }],
+  auditCases: [{ id: 'bruno', inputs: { p: 'bruno' } }, { id: 'carlos', inputs: { p: 'carlos' } }],
+  steps: [{ id: 'tracado', label: '', duration: 2.6 }, { id: 'calculo', label: '', duration: .8 }],
+  render({ state, time }) {
+    const pt = PH[state.inputs.p], X0 = 70, X1 = 670, Y0 = 40, Y1 = 330, toY = ph => Y1 - ph / 8 * (Y1 - Y0), toX = m => X0 + m / 1440 * (X1 - X0);
+    const sweep = prog(state, time, 0, .1, 2.4, M.linear), seed = state.inputs.p.length * 13;
+    let d = ''; for (let m = 0; m <= 1440 * sweep; m += 2) d += `${m ? 'L' : 'M'}${toX(m).toFixed(1)} ${toY(phAt(pt.ep, m, seed)).toFixed(1)}`;
+    const acidMin = pt.ep.reduce((a, e) => a + e[1], 0), aet = acidMin / 1440 * 100;
+    const shade = state.step >= 1 ? pt.ep.map(([s, du]) => `<rect x="${toX(s).toFixed(1)}" y="${toY(4)}" width="${Math.max(3, toX(s + du) - toX(s)).toFixed(1)}" height="${(Y1 - toY(4)).toFixed(1)}" fill="var(--warm)" opacity="${(.5 * prog(state, time, 1, 0, .5)).toFixed(2)}"/>`).join('') : '';
+    const verdict = aet < 4 ? 'normal' : aet <= 6 ? 'inconclusivo' : 'DRGE conclusiva';
+    const ticks = [0, 240, 480, 720, 960, 1200, 1440].map((m, i) => T(toX(m), Y1 + 30, ['08h', '12h', '16h', '20h', '00h', '04h', '08h'][i], 'lbl m c')).join('');
+    const sleep = `<rect x="${toX(900)}" y="${Y0}" width="${toX(1380) - toX(900)}" height="${Y1 - Y0}" fill="var(--bg)"/>${T(toX(1140), Y0 + 26, 'deitado', 'lbl m c')}`;
+    const body = `${sleep}<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="var(--line)" stroke-width="2"/>${shade}<line x1="${X0}" y1="${toY(4)}" x2="${X1}" y2="${toY(4)}" stroke="var(--muted)" stroke-dasharray="8 7" stroke-width="2"/>${T(X0 - 10, toY(4) + 8, 'pH 4', 'lbl m r')}
+      <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>${ticks}${T(X1, Y0 - 12, 'simulação', 'lbl m r', 'font-style:italic')}
+      <g ${R(state, time, 1, .1)}>${T(X0, Y1 + 92, `${fmt(aet)}%`, aet > 6 ? 'num w' : 'num', `data-qa-text="aet" data-value="${aet.toFixed(2)}"`)}${T(X0 + 150, Y1 + 76, `do dia com pH < 4 (${acidMin} min)`, 'lbl')}${T(X0 + 150, Y1 + 104, `Lyon 2.0: ${verdict}`, aet > 6 ? 'lbl w' : 'lbl m')}</g>`;
+    const capR = aet < 4 ? `${pt.name}: abaixo de 4% é fisiológico. Todo mundo reflui um pouco depois de comer.` : aet <= 6 ? `${pt.name}: entre 4% e 6% é inconclusivo. Decidem dados adjuvantes, como impedância e endoscopia.` : `${pt.name}: acima de 6% é DRGE conclusiva, com refluxo também deitado. Esofagite LA B a D e Barrett longo também confirmam.`;
+    return { html: K.diagram(body, { w: 700, h: 464 }), caption: state.step === 0 ? 'Uma sonda no esôfago distal mede o pH por 24 horas. Cada queda abaixo de 4 é um episódio de refluxo ácido.' : capR };
+  }
+});
+
+// 12 · Prática: diagnosticar
+add(K.quiz({
+  id: 'pratica-disfagia', kicker: 'Sua vez', title: 'Qual porta falhou no caso do Seu José?', sources: ['acg-acalasia', 'acg-drge'],
+  question: 'Seu José, 66 anos, fumante e etilista, tem disfagia há 3 meses: começou com carne e hoje engasga até com purê. Perdeu 9 kg. Qual hipótese explica melhor?',
+  hint: 'Compare o tipo de alimento do começo com o de agora.',
+  correct: 'cancer',
+  options: [{ value: 'acalasia', label: 'Acalasia' }, { value: 'cancer', label: 'Câncer de esôfago' }, { value: 'drge', label: 'DRGE com esofagite' }],
+  feedback: {
+    cancer: 'Isso. Disfagia que progride de sólidos para pastosos indica uma luz que vai se fechando: obstrução mecânica. Idade, tabaco, álcool e 9 kg perdidos apontam para carcinoma. Próximo passo: endoscopia com biópsia.',
+    acalasia: 'Na acalasia a falha é motora: a disfagia é para sólidos e líquidos desde o início, e a perda de peso é lenta. Aqui começou só com sólidos e progrediu, o padrão de uma obstrução que cresce, como um tumor.',
+    drge: 'A DRGE dá pirose e regurgitação; disfagia aparece com estenose péptica, depois de longa história de pirose. Progressão em 3 meses com 9 kg perdidos é sinal de alarme para câncer.'
+  }
+}));
+
+</script>
+<script>
+/* Capítulo 3 · Estômago: células, ácido, fases, agressão × defesa, H. pylori, HDA. */
+
+// 13 · Vocabulário: células da glândula gástrica
+const GCELLS = [
+  { id: 'parietal', name: 'parietal', cap: 'Célula parietal (corpo e fundo): secreta HCl e fator intrínseco, sem o qual a vitamina B12 não é absorvida.' },
+  { id: 'principal', name: 'principal', cap: 'Célula principal: secreta pepsinogênio, que o ácido converte em pepsina para começar a digerir as proteínas do bife.' },
+  { id: 'ecl', name: 'ECL', cap: 'Célula ECL (enterocromafim-símile): libera histamina ao lado da parietal e amplifica o estímulo para fazer ácido.' },
+  { id: 'g', name: 'G', cap: 'Célula G (antro): libera gastrina no sangue quando chegam os peptídeos do almoço da Ana.' },
+  { id: 'd', name: 'D', cap: 'Célula D: libera somatostatina, o freio. Ela inibe a gastrina, a histamina e a própria célula parietal.' }
+];
+add({
+  id: 'glandula', kind: 'explicar', kicker: 'Estômago', title: 'Cada glândula gástrica é uma pequena fábrica',
+  sources: ['guyton', 'boron'],
+  steps: GCELLS.map((c, i) => ({ id: c.id, label: '', duration: i ? .7 : 1.1 })),
+  render({ state, time }) {
+    const hot = id => GCELLS[state.step].id === id, seen = id => GCELLS.findIndex(c => c.id === id) <= state.step;
+    const gland = (x, top, bot) => `<path d="M${x - 34} ${top} L${x - 34} ${bot - 30} C${x - 34} ${bot + 20} ${x + 34} ${bot + 20} ${x + 34} ${bot - 30} L${x + 34} ${top}" fill="#fff" stroke="var(--tissue-line)" stroke-width="2.5"/>`;
+    const cell = (x, y, r, fill, id) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${id && hot(id) ? 'var(--warm)' : fill}" stroke="${id && hot(id) ? 'var(--warm-ink)' : 'var(--tissue-line)'}" stroke-width="1.5" opacity="${!id || seen(id) ? 1 : .45}"/>`;
+    let g = `<rect x="0" y="40" width="640" height="420" fill="var(--tissue)"/>${T(10, 28, 'lúmen', 'lbl m')}` + gland(120, 40, 420) + gland(430, 40, 300);
+    for (const side of [-1, 1]) {
+      for (let y = 60; y < 140; y += 26) g += cell(120 + side * 48, y, 12, '#fff7f2');
+      for (let y = 160; y < 300; y += 44) g += cell(120 + side * 54, y, 20, '#f4a9a0', 'parietal');
+      for (let y = 320; y < 410; y += 30) g += cell(120 + side * 50, y, 14, '#c9b7e3', 'principal');
+      for (let y = 60; y < 200; y += 26) g += cell(430 + side * 48, y, 12, '#fff7f2');
+    }
+    g += cell(176, 300, 10, '#9fd2c9', 'ecl') + cell(64, 236, 10, '#9fd2c9', 'ecl');
+    g += cell(482, 240, 13, '#efd28f', 'g') + cell(378, 250, 13, '#efd28f', 'g') + cell(484, 210, 10, '#b7c8e8', 'd') + cell(376, 220, 10, '#b7c8e8', 'd');
+    const L = (x, y, s, id) => T(x, y, s, `lbl ${hot(id) ? 'w' : seen(id) ? '' : 'm'}`, `data-qa-text="cel-${id}"`);
+    g += L(196, 236, 'parietal', 'parietal') + L(196, 372, 'principal', 'principal') + L(196, 310, 'ECL', 'ecl') + L(510, 252, 'G', 'g') + L(510, 216, 'D', 'd');
+    g += T(120, 450, 'corpo', 'nm c') + T(430, 340, 'antro', 'nm c');
+    const visual = `<svg viewBox="0 0 640 470" role="img">${g}</svg>`;
+    return { html: K.split({ say: `Cinco células decidem quanto ácido o estômago faz.`, read: 'O corpo e o fundo concentram as células parietais e principais; o antro tem as células G. A histamina e a somatostatina agem de perto, na célula vizinha (efeito parácrino); a gastrina vai pelo sangue (efeito endócrino).', visual }), caption: GCELLS[state.step].cap };
+  }
+});
+
+// 14 · Mecanismo: a célula parietal e os fármacos (interativo)
+const DRUGS = {
+  nenhum: { name: 'sem fármaco', out: 100, cap: 'Sem fármaco: secreção máxima depois do almoço (100%, referência).' },
+  antih2: { name: 'anti-H2', out: 40, cap: 'O anti-H2 bloqueia só a histamina; como ela potencializa os outros dois sinais, a secreção cai muito. Valores ilustrativos.' },
+  ibp: { name: 'IBP', out: 10, cap: 'O IBP bloqueia a própria bomba, a via final comum: inibe o ácido qualquer que seja o estímulo. Tome antes da refeição, com a bomba ativa.' }
+};
+add({
+  id: 'parietal', kind: 'diagrama', kicker: 'Mecanismo', title: 'Três sinais, uma bomba: como a célula parietal faz ácido',
+  sources: ['boron', 'guyton'],
+  initialInputs: { f: 'nenhum' },
+  controls: [{ key: 'f', type: 'choice', label: 'Fármaco', options: Object.entries(DRUGS).map(([v, d]) => ({ value: v, label: d.name })) }],
+  auditCases: [{ id: 'antih2', inputs: { f: 'antih2' } }, { id: 'ibp', inputs: { f: 'ibp' } }],
+  steps: [{ id: 'receptores', label: '', duration: 1.4 }, { id: 'bomba', label: '', duration: 1.8 }, { id: 'farmaco', label: '', duration: 1.1 }],
+  render({ state, time }) {
+    const f = state.inputs.f, d = DRUGS[f], s = state.step;
+    const out = s < 2 ? 100 : M.lerp(100, d.out, prog(state, time, 2, .1, .9));
+    const blockH2 = s >= 2 && f === 'antih2', blockPump = s >= 2 && f === 'ibp';
+    const cell = `<path d="M60 120 C60 90 80 80 110 80 L560 80 C590 80 610 90 610 120 L610 380 C610 410 590 420 560 420 L110 420 C80 420 60 410 60 380Z" fill="#fbe2dc" stroke="var(--tissue-line)" stroke-width="3"/>${T(80, 66, 'lúmen gástrico', 'lbl m')}`;
+    const rec = (x, name, lig, blocked) => `<g ${R(state, time, 0, .1 + x / 2000)}><rect x="${x - 34}" y="404" width="68" height="32" rx="8" fill="${blocked ? 'var(--bad-soft)' : 'var(--accent-soft)'}" stroke="${blocked ? 'var(--bad)' : 'var(--accent)'}" stroke-width="2.5"/>${T(x, 428, name, 'lbl a c')}${T(x, 476, lig, 'lbl c')}${blocked ? `<path d="M${x - 30} 398 L${x + 30} 442 M${x + 30} 398 L${x - 30} 442" stroke="var(--bad)" stroke-width="5"/>` : ''}</g>`;
+    const msg = `<g ${R(state, time, 1, 0)}>${arrow('M150 396 C160 330 230 260 300 205', '', 3)}${arrow('M290 396 C300 320 320 260 320 210', '', 3)}${arrow('M460 396 C440 320 380 250 345 205', blockH2 ? '' : '', 3, blockH2 ? 'opacity=".25"' : '')}${T(150, 320, 'Ca²⁺', 'lbl c')}${T(488, 320, 'AMPc', 'lbl c')}</g>`;
+    const pumpOn = s >= 1 && !blockPump;
+    const pump = `<g ${R(state, time, 1, .3)}><circle cx="320" cy="96" r="36" fill="${pumpOn ? 'var(--warm-soft)' : 'var(--bad-soft)'}" stroke="${pumpOn ? 'var(--warm)' : 'var(--bad)'}" stroke-width="4" data-qa-focal="bomba"/>${T(320, 104, 'H⁺/K⁺', 'lbl c')}${blockPump ? '<path d="M292 68 L348 124 M348 68 L292 124" stroke="var(--bad)" stroke-width="5"/>' : ''}
+      ${pumpOn ? arrow('M300 66 L300 30', 'w', 4) + arrow('M342 30 L342 64', '', 3) : ''}${T(286, 30, 'H⁺', 'lbl w r')}${T(356, 30, 'K⁺', 'lbl')}
+      ${T(470, 40, 'Cl⁻ segue o H⁺', 'lbl m')}${arrow('M560 396 L560 450', 'a', 3)}${T(574, 470, 'HCO₃⁻', 'lbl a')}</g>`;
+    const meter = `<g ${R(state, time, 1, .6)}><rect x="700" y="120" width="44" height="280" rx="8" fill="var(--bg)"/><rect x="700" y="${(400 - 2.8 * out).toFixed(1)}" width="44" height="${(2.8 * out).toFixed(1)}" rx="8" fill="var(--warm)"/>${T(722, 106, `${Math.round(out)}%`, 'nm w c', `data-qa-text="acido" data-value="${Math.round(out)}"`)}${T(722, 436, 'ácido', 'lbl m c')}</g>`;
+    const body = arrowDefs + cell + rec(150, 'M3', 'ACh (vago)', false) + rec(290, 'CCK2', 'gastrina', false) + rec(460, 'H2', 'histamina', blockH2) + msg + pump + meter;
+    const caption = ['Três sinais chegam pela base: acetilcolina do vago (receptor M3), gastrina do sangue (CCK2) e histamina da ECL (H2).', 'Cálcio e AMPc levam a bomba H⁺/K⁺-ATPase à membrana apical: ela troca K⁺ por H⁺. Para cada H⁺, um HCO₃⁻ vai ao sangue: a maré alcalina.', d.cap][s];
+    return { html: K.diagram(body, { w: 700, h: 516, view: '50 0 730 520' }), caption };
+  }
+});
+
+// 15 · Mecanismo: fases da secreção no almoço da Ana
+const PHASES = [
+  { id: 'cefalica', name: 'cefálica', pct: 30, t0: 0, t1: 1.2, cap: 'Fase cefálica (~30%): o cheiro e a mastigação ativam o vago antes de a comida chegar. Acetilcolina estimula a parietal e libera gastrina.' },
+  { id: 'gastrica', name: 'gástrica', pct: 60, t0: 1.2, t1: 4.6, cap: 'Fase gástrica (~60%): a distensão dispara reflexos locais e vagais; os peptídeos do bife estimulam as células G. É o pico.' },
+  { id: 'intestinal', name: 'intestinal', pct: 10, t0: 4.6, t1: 6.4, cap: 'Fase intestinal (~10%): o quimo no duodeno ainda estimula um pouco, mas logo freia o estômago com secretina, CCK e reflexos.' }
+];
+add({
+  id: 'fases', kind: 'diagrama', kicker: 'Mecanismo', title: 'O estômago acelera e freia durante o almoço',
+  sources: ['guyton'],
+  steps: [...PHASES.map(p => ({ id: p.id, label: '', duration: 1.3 })), { id: 'freio', label: '', duration: 1 }],
+  render({ state, time }) {
+    const X0 = 70, X1 = 660, Y0 = 60, Y1 = 380, tx = h => X0 + h / 6.4 * (X1 - X0);
+    const curve = h => h < .3 ? 0 : h < 1.2 ? (h - .3) / .9 * .55 : h < 2.6 ? .55 + (h - 1.2) / 1.4 * .45 : h < 4.6 ? 1 - (h - 2.6) / 2 * .7 : .3 * Math.max(0, 1 - (h - 4.6) / 1.8);
+    let areas = '';
+    PHASES.forEach((p, i) => {
+      const g = prog(state, time, i, .05, 1.1, M.linear);
+      if (g <= 0) return;
+      let d = `M${tx(p.t0)} ${Y1}`;
+      const end = p.t0 + (p.t1 - p.t0) * g;
+      for (let h = p.t0; h <= end + 1e-6; h += .05) d += ` L${tx(h).toFixed(1)} ${(Y1 - curve(h) * (Y1 - Y0)).toFixed(1)}`;
+      d += ` L${tx(end).toFixed(1)} ${Y1}Z`;
+      const hot = now(state, i);
+      areas += `<path d="${d}" fill="${hot ? 'var(--warm)' : ['#9fd2c9', '#5aa99b', '#c9e4df'][i]}" opacity="${hot ? .85 : .9}"/>`;
+      areas += `<g ${R(state, time, i, .9)}>${T(tx((p.t0 + p.t1) / 2), Y1 + 34, p.name, `lbl c ${hot ? 'w' : ''}`)}${T(tx((p.t0 + p.t1) / 2), Y1 + 64, `~${p.pct}%`, 'lbl m c')}</g>`;
+    });
+    const fr = state.step === 3;
+    const brake = `<g ${R(state, time, 3, .1)}>${T(tx(3.1), 100, 'pH do antro < 3:', 'lbl')}${T(tx(3.1), 132, 'somatostatina', 'lbl w')}${T(tx(3.1), 164, 'corta a gastrina', 'lbl w')}</g>`;
+    const ticks = [[0, '11h50'], [1.2, '12h00'], [4.6, '14h'], [6.4, '15h30']].map(([h, s]) => T(tx(h), Y0 - 18, s, 'lbl m c')).join('');
+    const body = `<line x1="${X0}" y1="${Y1}" x2="${X1}" y2="${Y1}" stroke="var(--line)" stroke-width="2"/>${ticks}${areas}${brake}${T(X0, Y0 + 20, 'secreção ácida', 'lbl m')}`;
+    const caption = fr ? 'O freio: quando o pH do antro cai abaixo de 3, a célula D libera somatostatina e a gastrina despenca. É uma retroalimentação negativa.' : PHASES[state.step].cap;
+    return { html: K.diagram(body, { w: 720, h: 460 }), caption };
+  }
+});
+
+// 16 · Modelo: agressão × defesa (interativo)
+const INSULT = {
+  nada: { name: 'mucosa saudável', agg: 2, def: 5, cap: 'Na Ana, ácido e pepsina são contidos por muco, bicarbonato, prostaglandinas, fluxo sanguíneo e renovação rápida do epitélio.' },
+  aine: { name: '+ AINE', agg: 3, def: 2, cap: 'O AINE inibe a COX-1: sem prostaglandinas, caem muco, bicarbonato e fluxo. A balança vira mesmo com ácido normal. Úlcera gástrica é a mais típica.' },
+  hp: { name: '+ H. pylori', agg: 5, def: 4, cap: 'O H. pylori inflama a mucosa e desregula a gastrina: a agressão sobe. É a causa mais comum de úlcera duodenal.' },
+  ambos: { name: 'AINE + H. pylori', agg: 6, def: 2, cap: 'Os dois juntos somam riscos: quem vai usar AINE por muito tempo deve pesquisar e tratar o H. pylori.' }
+};
+add({
+  id: 'balanca', kind: 'explicar', kicker: 'O modelo', title: 'Úlcera é agressão maior que defesa',
+  sources: ['boron', 'laine'],
+  initialInputs: { x: 'nada' },
+  controls: [{ key: 'x', type: 'choice', label: 'Condição', options: Object.entries(INSULT).map(([v, c]) => ({ value: v, label: c.name })) }],
+  auditCases: ['aine', 'hp', 'ambos'].map(v => ({ id: v, inputs: { x: v } })),
+  steps: [{ id: 'balanca', label: '', duration: 1.3 }],
+  render({ state, time }) {
+    const c = INSULT[state.inputs.x], tilt = M.clamp((c.agg - c.def) * 7, -18, 18) * prog(state, time, 0, .3, 1.2), ulc = c.agg > c.def;
+    const rad = tilt * Math.PI / 180, cx = 300, cy = 150, L = 150;
+    const lx = cx - L * Math.cos(rad), ly = cy - L * Math.sin(rad) * -1, rx = cx + L * Math.cos(rad), ry = cy - L * Math.sin(rad);
+    const pan = (x, y, title, items, hot) => `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 40}" stroke="var(--muted)" stroke-width="3"/><path d="M${x - 100} ${y + 40} L${x + 100} ${y + 40} L${x + 80} ${y + 60} L${x - 80} ${y + 60}Z" fill="${hot ? 'var(--warm)' : 'var(--accent)'}" opacity=".9"/>${T(x, y + 96, title, `nm c ${hot ? 'w' : 'a'}`)}${items.map((s, i) => T(x, y + 132 + i * 30, s, 'lbl c')).join('')}`;
+    const agg = ['ácido e pepsina', ...(state.inputs.x === 'hp' || state.inputs.x === 'ambos' ? ['H. pylori'] : []), ...(state.inputs.x === 'aine' || state.inputs.x === 'ambos' ? ['AINE'] : [])];
+    const def = state.inputs.x === 'aine' || state.inputs.x === 'ambos' ? ['muco ↓', 'bicarbonato ↓', 'prostaglandinas ✕'] : ['muco', 'bicarbonato', 'prostaglandinas', 'fluxo sanguíneo'];
+    const g = `<path d="M${cx} ${cy} L${cx - 40} 440 L${cx + 40} 440Z" fill="var(--line)"/><line x1="${lx.toFixed(1)}" y1="${(cy + L * Math.sin(rad)).toFixed(1)}" x2="${rx.toFixed(1)}" y2="${ry.toFixed(1)}" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="10" fill="var(--ink)"/>
+      ${pan(lx, cy + L * Math.sin(rad), 'agressão', agg, ulc)}${pan(rx, ry, 'defesa', def, false)}`;
+    const visual = `<svg viewBox="20 70 560 420" role="img">${g}</svg>`;
+    return { html: K.split({ say: `A mucosa vive num equilíbrio entre ${term('agressão')} e ${term('defesa', '.')}`, read: 'Quando a agressão vence, a lesão atravessa a muscular da mucosa: isso é uma úlcera; se fica só no epitélio, é erosão. Os dois grandes desequilibradores são o H. pylori e os anti-inflamatórios não esteroides (AINE). Troque a condição e veja a balança.', visual }), caption: c.cap };
+  }
+});
+
+// 17 · Mecanismo: H. pylori, dois caminhos
+add({
+  id: 'hpylori', kind: 'diagrama', kicker: 'Mecanismo', title: 'O mesmo H. pylori causa doenças opostas',
+  sources: ['nobel', 'hp-br', 'boron'],
+  steps: [{ id: 'urease', label: '', duration: 1.4 }, { id: 'antro', label: '', duration: 1.8 }, { id: 'corpo', label: '', duration: 1.8 }, { id: 'nobel', label: '', duration: .8 }],
+  render({ state, time }) {
+    const bug = `<g transform="translate(330 70)"><path d="M-60 0 C-40 -26 -10 26 20 0 C40 -18 54 -6 60 0" fill="none" stroke="var(--accent)" stroke-width="18" stroke-linecap="round"/><path d="M60 0 C80 10 90 -12 110 0 M60 0 C78 22 96 6 112 18" fill="none" stroke="var(--accent)" stroke-width="3"/></g>
+      ${T(330, 136, 'urease: ureia → NH₃ + CO₂', 'lbl c')}${T(330, 166, 'a amônia tampona o ácido em volta', 'lbl m c')}`;
+    const chain = (x, k, items) => items.map((s, i) => `<g ${R(state, time, k, .15 + i * .3)}>${i ? arrow(`M${x} ${266 + (i - 1) * 58 + 12} L${x} ${266 + i * 58 - 26}`, '', 3) : ''}${T(x, 266 + i * 58, s, `lbl c ${i === items.length - 1 ? 'w' : ''}`)}</g>`).join('');
+    const left = `<g ${R(state, time, 1, 0)}>${T(165, 226, 'gastrite do antro', 'nm a c')}</g>` + chain(165, 1, ['menos células D', 'menos somatostatina', 'mais gastrina e ácido', 'úlcera duodenal']);
+    const right = `<g ${R(state, time, 2, 0)}>${T(500, 226, 'pangastrite do corpo', 'nm a c')}</g>` + chain(500, 2, ['atrofia da mucosa', 'menos ácido', 'metaplasia intestinal', 'úlcera gástrica, câncer']);
+    const fork = `<g ${R(state, time, 1, 0)}>${arrow('M290 180 C250 186 200 188 175 196', '', 3)}</g><g ${R(state, time, 2, 0)}>${arrow('M370 180 C410 186 460 188 490 196', '', 3)}</g>`;
+    const body = arrowDefs + bug + fork + left + right;
+    const caption = ['O H. pylori vive no muco. A urease quebra a ureia em amônia, que neutraliza o ácido ao redor: é o truque de sobrevivência e a base do teste diagnóstico.', 'Infecção no antro destrói células D: sem somatostatina, a gastrina sobe e o excesso de ácido chega ao duodeno.', 'Infecção que atinge o corpo atrofia as glândulas: o ácido cai, mas a mucosa vira metaplasia. Daí úlcera gástrica, adenocarcinoma e linfoma MALT.', 'Em 1984 Barry Marshall bebeu uma cultura de H. pylori e desenvolveu gastrite. Com Robin Warren, ganhou o Nobel de 2005.'][state.step];
+    return { html: K.diagram(body, { w: 680, h: 480, view: '20 30 640 430' }), caption };
+  }
+});
+
+// 18 · Prova real: teste respiratório e esquema do V Consenso
+add({
+  id: 'teste-hp', kind: 'mock', kicker: 'Prova real', title: 'O teste respiratório usa a urease contra a bactéria',
+  sources: ['hp-br'],
+  steps: [{ id: 'exame', label: '', duration: .8 }, { id: 'laudo', label: '', duration: 1 }, { id: 'tratamento', label: '', duration: 1.1 }],
+  render({ state, time }) {
+    const basal = -23.1, t30 = -4.7, dob = t30 - basal, cut = 4.0, pos = dob >= cut;
+    const row = (k, at, a, b, on = false) => `<div class="app-row ${on ? 'on' : ''}" style="${on && state.step > k ? '' : ''}${M.enter(state.step > k ? 9 : state.step === k ? time : -1, at, .4).style}"><span>${a}</span><b>${b}</b></div>`;
+    const body = `<div class="app-hero"><span>Teste respiratório com ureia-¹³C · Marcos, 41 anos</span><b>${state.step >= 1 ? (pos ? 'Positivo' : 'Negativo') : 'Em análise'}</b></div>
+      ${row(0, .1, 'δ¹³C no ar: basal → 30 min', `${fmt(basal)} → ${fmt(t30)} ‰`)}
+      ${row(1, .1, `DOB (corte do kit ${fmt(cut)} ‰)`, `${fmt(dob)} ‰`, now(state, 1))}
+      ${row(2, .1, 'Esquema (14 dias)', 'IBP ou P-CAB + bismuto + tetraciclina + metronidazol', now(state, 2))}${row(2, .4, 'Controle de cura', '≥ 4 semanas após o fim, sem IBP há 2 semanas')}`;
+    const caption = ['Marcos tem dispepsia. Ele sopra num saco, bebe ureia marcada com ¹³C e sopra de novo 30 minutos depois.', `Só a urease da bactéria quebra a ureia: sobe o ¹³CO₂ expirado. DOB de ${fmt(dob)} ‰, acima do corte de ${fmt(cut)} ‰: positivo.`, 'O V Consenso Brasileiro (2026) prioriza 14 dias de quádrupla com bismuto; a tripla com claritromicina só com baixa resistência. Sempre confirmar a erradicação.'][state.step];
+    return { html: K.app({ title: 'Laboratório · laudo', body, badge: 'simulação' }), caption };
+  }
+});
+
+// 19 · Variação: estigmas de Forrest e risco de ressangramento
+const FORREST = {
+  ia: { name: 'Ia', desc: 'sangra em jato', risk: 55, tx: true },
+  ib: { name: 'Ib', desc: 'sangra em babação', risk: 55, tx: true },
+  iia: { name: 'IIa', desc: 'vaso visível', risk: 43, tx: true },
+  iib: { name: 'IIb', desc: 'coágulo aderido', risk: 22, tx: 'considerar' },
+  iic: { name: 'IIc', desc: 'mancha pigmentada', risk: 10, tx: false },
+  iii: { name: 'III', desc: 'base limpa', risk: 5, tx: false }
+};
+add({
+  id: 'forrest', kind: 'diagrama', kicker: 'Hemorragia digestiva alta', title: 'O fundo da úlcera prevê se ela vai voltar a sangrar',
+  sources: ['laine'],
+  initialInputs: { f: 'iia' },
+  controls: [{ key: 'f', type: 'choice', label: 'Forrest', options: Object.entries(FORREST).map(([v, f]) => ({ value: v, label: f.name })) }],
+  auditCases: Object.keys(FORREST).filter(k => k !== 'iia').map(k => ({ id: k, inputs: { f: k } })),
+  steps: [{ id: 'ver', label: '', duration: 1 }],
+  render({ state, time }) {
+    const f = FORREST[state.inputs.f], k = state.inputs.f, cx = 210, cy = 230, e = on(state, time, 0, .1, .6);
+    let stig = '';
+    if (k === 'ia') for (let i = 0; i < 5; i++) stig += `<path d="M${cx} ${cy} C${cx - 30 + i * 15} ${cy - 120} ${cx - 60 + i * 30} ${cy - 160} ${cx - 80 + i * 40} ${cy - 110}" fill="none" stroke="#b3261e" stroke-width="5" opacity="${e.opacity}"/>`;
+    if (k === 'ia' || k === 'ib' || k === 'iia') stig += `<circle cx="${cx}" cy="${cy}" r="14" fill="#b3261e" stroke="#7a1712" stroke-width="3"/>`;
+    if (k === 'ib') stig += `<path d="M${cx} ${cy + 10} C${cx + 10} ${cy + 50} ${cx - 10} ${cy + 70} ${cx + 4} ${cy + 96}" stroke="#b3261e" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+    if (k === 'iib') stig += `<path d="M${cx - 50} ${cy - 10} C${cx - 40} ${cy - 50} ${cx + 50} ${cy - 46} ${cx + 54} ${cy} C${cx + 58} ${cy + 40} ${cx - 40} ${cy + 46} ${cx - 50} ${cy - 10}Z" fill="#6e1a16"/>`;
+    if (k === 'iic') stig += `<ellipse cx="${cx + 10}" cy="${cy + 6}" rx="40" ry="22" fill="#6b4a3a" opacity=".85"/>`;
+    const ulcer = `<ellipse cx="${cx}" cy="${cy}" rx="190" ry="150" fill="var(--tissue-2)"/><ellipse cx="${cx}" cy="${cy}" rx="120" ry="92" fill="#f3efe3" stroke="var(--tissue-line)" stroke-width="5"/>${stig}${T(cx, 420, 'esquemático', 'lbl m c', 'font-style:italic')}`;
+    const tx = f.tx === true ? 'terapia endoscópica + IBP EV' : f.tx === 'considerar' ? 'remover o coágulo e tratar o que houver embaixo' : 'sem terapia endoscópica; IBP oral';
+    const panelAt = (px, py) => `<g transform="translate(${px - 440} ${py - 100})"><g ${K.rise(e)}>${T(440, 100, `Forrest ${f.name}`, 'nm w', 'data-qa-text="forrest"')}${T(440, 136, f.desc, 'lbl')}${T(440, 236, `${f.risk}%`, 'num w', `data-qa-text="risco" data-value="${f.risk}"`)}${T(440, 270, 'ressangramento', 'lbl m')}${T(440, 304, 'sem tratamento', 'lbl m')}${T(440, 366, f.tx === true ? 'tratar na endoscopia' : f.tx === 'considerar' ? 'considerar tratar' : 'não precisa tratar', f.tx === true ? 'lbl w' : 'lbl')}</g></g>`;
+    const panel = panelAt(440, 100), narrow = `<g transform="translate(-20 -50) scale(.95)">${ulcer}</g>${panelAt(30, 400)}`;
+    const caption = `Forrest ${f.name}, ${f.desc}: ${f.risk}% de ressangramento sem tratamento endoscópico. Conduta: ${tx}.`;
+    return { html: K.diagram(ulcer + panel, { w: 760, h: 440, view: '10 66 730 370', narrow: { body: narrow, w: 400, h: 680 } }), caption };
+  }
+});
+
+// 20 · Prática: decidir
+add(K.quiz({
+  id: 'pratica-hda', kicker: 'Sua vez', title: 'Dona Lúcia chegou com melena', sources: ['laine', 'hp-br'],
+  question: 'Dona Lúcia, 70 anos, toma diclofenaco para artrose. Teve melena; está estável após volume. Na endoscopia: úlcera gástrica com vaso visível, sem sangrar agora. Qual conduta?',
+  hint: 'O estigma define o risco; o risco define o tratamento.',
+  correct: 'endo',
+  options: [{ value: 'oral', label: 'IBP oral e alta no mesmo dia' }, { value: 'endo', label: 'Terapia endoscópica, IBP EV, suspender AINE e testar H. pylori' }, { value: 'cirurgia', label: 'Cirurgia de urgência' }],
+  feedback: {
+    endo: 'Isso. Vaso visível é Forrest IIa: 43% de ressangramento sem tratamento. Terapia endoscópica dupla e IBP EV reduzem esse risco; tirar o AINE e erradicar o H. pylori evitam a recidiva da úlcera.',
+    oral: 'Esse é o manejo da base limpa (Forrest III, ~5% de risco). Um vaso visível ressangra em 43% dos casos sem tratamento endoscópico: alta precoce seria perigosa.',
+    cirurgia: 'A cirurgia fica para quando a endoscopia falha, em geral após duas tentativas, ou se não há endoscopia disponível. Paciente estável com vaso visível: primeiro a terapia endoscópica.'
+  }
+}));
+
+</script>
+<script>
+/* Capítulo 4 · Pâncreas, bile e vias biliares. */
+
+// 21 · Pâncreas: secretina e CCK
+add({
+  id: 'pancreas', kind: 'diagrama', kicker: 'Pâncreas', title: 'O pâncreas responde a dois chamados do duodeno',
+  sources: ['boron', 'guyton'],
+  steps: [{ id: 'quimo', label: '', duration: 1.4 }, { id: 'secretina', label: '', duration: 2 }, { id: 'cck', label: '', duration: 2 }],
+  render({ state, time }) {
+    const s = state.step;
+    const sec = prog(state, time, 1, .1, 1.6), cck = prog(state, time, 2, .1, 1.6);
+    const ph = s === 0 ? 2 : M.lerp(2, 7, s === 1 ? sec : 1);
+    // ácino e ducto
+    let acin = ''; for (let i = 0; i < 8; i++) { const a = i / 8 * 2 * Math.PI; acin += `<circle cx="${(150 + 62 * Math.cos(a)).toFixed(1)}" cy="${(140 + 62 * Math.sin(a)).toFixed(1)}" r="30" fill="${s === 2 ? 'var(--warm-soft)' : 'var(--panc)'}" stroke="${s === 2 ? 'var(--warm)' : '#c9a85a'}" stroke-width="2.5"/>`; }
+    const duct = `<path d="M212 140 L560 140 L560 330" fill="none" stroke="#e7d7ae" stroke-width="30" stroke-linejoin="round"/>` + [280, 360, 440, 520].map(x => `<rect x="${x - 16}" y="108" width="32" height="16" fill="${s === 1 ? 'var(--warm-soft)' : '#f3e3bb'}" stroke="${s === 1 ? 'var(--warm)' : '#c9a85a'}" stroke-width="2"/>`).join('');
+    const duo = `<rect x="20" y="340" width="680" height="96" rx="20" fill="var(--tissue)" stroke="var(--tissue-line)" stroke-width="3"/><rect x="34" y="356" width="${(652 * prog(state, time, 0, .1, 1.2)).toFixed(1)}" height="64" rx="14" fill="${s === 0 ? 'var(--warm)' : '#b8ddd5'}" opacity="${s === 0 ? .55 : .7}"/>`;
+    const cellS = `<circle cx="200" cy="438" r="13" fill="${s === 1 ? 'var(--warm)' : '#b7c8e8'}"/>`, cellI = `<circle cx="320" cy="438" r="13" fill="${s === 2 ? 'var(--warm)' : '#c9b7e3'}"/>`;
+    const blood = `<path d="M260 436 C280 300 320 220 380 132" fill="none" stroke="#d98c8c" stroke-width="6" stroke-dasharray="2 10" stroke-linecap="round" opacity=".8"/>${T(250, 300, 'sangue', 'lbl m r')}`;
+    const pt = (p, a, b) => [M.lerp(a[0], b[0], p), M.lerp(a[1], b[1], p)];
+    let flow = '';
+    if (s === 1) { const [x, y] = pt(sec, [200, 430], [380, 128]); flow += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="var(--warm)"/>`; }
+    if (s >= 1) for (let i = 0; i < 4; i++) { const p = (s === 1 ? sec : 1) * 1 - i * .12; if (p > 0) { const yy = M.lerp(150, 330, M.clamp(p)); flow += `<circle cx="560" cy="${yy.toFixed(1)}" r="7" fill="var(--accent)" opacity=".85"/>`; } }
+    if (s === 2) { const [x, y] = pt(cck, [320, 430], [200, 180]); flow += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="var(--warm)"/>`; for (let i = 0; i < 5; i++) { const p = cck - .2 - i * .1; if (p > 0) { const q = M.clamp(p / .7); const x2 = q < .6 ? M.lerp(212, 560, q / .6) : 560, y2 = q < .6 ? 140 : M.lerp(140, 330, (q - .6) / .4); flow += `<rect x="${(x2 - 8).toFixed(1)}" y="${(y2 - 5).toFixed(1)}" width="16" height="10" rx="4" fill="#9b7fc4"/>`; } } }
+    const labels = `${T(150, 40, 'ácino', 'nm c')}${T(400, 90, 'células do ducto (CFTR)', 'lbl c')}${T(200, 470, 'S', 'lbl c')}${T(320, 470, 'I', 'lbl c')}${T(600, 250, 'ducto', 'lbl m')}
+      ${T(640, 392, `pH ${fmt(ph)}`, 'nm c' + (s === 0 ? ' w' : ''), `data-qa-text="ph" data-value="${ph.toFixed(1)}"`)}`;
+    const body = blood + duct + acin + duo + cellS + cellI + flow + labels;
+    const caption = ['Às 13h, o primeiro jato de quimo da Ana chega ao duodeno: pH perto de 2, com gordura e peptídeos do bife.', 'O ácido estimula as células S. A secretina vai pelo sangue às células do ducto, que secretam bicarbonato pelo canal CFTR. O pH sobe para ~7.', 'Gordura e aminoácidos estimulam as células I. A CCK faz os ácinos liberarem as enzimas. Na fibrose cística, o CFTR defeituoso entope esses ductos.'][s];
+    return { html: K.diagram(body, { w: 720, h: 490 }), caption };
+  }
+});
+
+// 22 · Zimogênios e a falha que vira pancreatite
+add({
+  id: 'zimogenios', kind: 'diagrama', kicker: 'Mecanismo', title: 'Enzimas que só podem ligar no lugar certo',
+  sources: ['boron'],
+  steps: [{ id: 'graos', label: '', duration: 1.2 }, { id: 'enteropeptidase', label: '', duration: 1.6 }, { id: 'cascata', label: '', duration: 1.8 }, { id: 'falha', label: '', duration: 1.6 }],
+  render({ state, time }) {
+    const s = state.step;
+    const pill = (x, y, name, active, hot) => `<g><rect x="${x}" y="${y}" width="250" height="44" rx="22" fill="${active ? (hot ? 'var(--warm)' : 'var(--warm-soft)') : '#fff'}" stroke="${active ? 'var(--warm)' : 'var(--faint)'}" stroke-width="2.5" stroke-dasharray="${active ? '' : '7 6'}"/>${T(x + 125, y + 30, name, `lbl c ${active ? '' : 'm'}`)}</g>`;
+    const failed = s === 3;
+    const cell = `<rect x="20" y="60" width="300" height="360" rx="30" fill="${failed ? 'var(--bad-soft)' : 'var(--panc)'}" stroke="${failed ? 'var(--bad)' : '#c9a85a'}" stroke-width="3"/>${T(170, 40, 'célula do ácino', 'nm c')}`;
+    let grains = ''; for (let i = 0; i < 9; i++) { const gx = 80 + (i % 3) * 90, gy = 130 + Math.floor(i / 3) * 80; const act = failed && prog(state, time, 3, .2 + i * .08, .5 + i * .08) > .5; grains += `<circle cx="${gx}" cy="${gy}" r="26" fill="${act ? 'var(--bad)' : '#fff'}" stroke="${act ? 'var(--bad)' : '#c9a85a'}" stroke-width="2.5" stroke-dasharray="${act ? '' : '6 5'}"/>`; }
+    const shield = `<g ${R(state, time, 0, .5)}>${T(170, 400, 'inibidor SPINK1', 'lbl a c')}</g>`;
+    const duoBox = `<rect x="380" y="60" width="330" height="360" rx="30" fill="var(--tissue)" stroke="var(--tissue-line)" stroke-width="3"/>${T(545, 40, 'lúmen do duodeno', 'nm c')}<rect x="380" y="380" width="330" height="40" fill="var(--tissue-2)"/>`;
+    const ep = `<g ${R(state, time, 1, .1)}>${T(545, 408, 'enteropeptidase', `lbl c ${now(state, 1) ? 'w' : 'a'}`)}</g>`;
+    const tryp = prog(state, time, 1, .5, 1.2) > .5;
+    const casc = prog(state, time, 2, .1, 1.6);
+    const items = [['quimotripsina', 'quimotripsinogênio'], ['elastase', 'pró-elastase'], ['fosfolipase A2', 'profosfolipase']];
+    let right = state.step >= 1 ? pill(420, 290, tryp ? 'tripsina' : 'tripsinogênio', tryp, now(state, 1)) : '';
+    if (state.step >= 2) items.forEach(([a, b], i) => { const act = casc > .25 + i * .25; right += pill(420, 90 + i * 64, act ? a : b, act, now(state, 2) && act); });
+    const fail = `<g ${R(state, time, 3, .8)}>${T(170, 480, 'autodigestão: pancreatite', 'lbl w c')}</g>`;
+    const body = arrowDefs + cell + grains + shield + duoBox + ep + right + fail + arrow('M326 240 L372 240', '', 3);
+    const caption = ['As enzimas saem do ácino desligadas, como zimogênios, guardadas em grânulos. O inibidor SPINK1 segura a tripsina que ligar por engano.', 'No duodeno, a enteropeptidase da borda em escova corta o tripsinogênio: nasce a tripsina, a chave mestra.', 'A tripsina liga as outras: quimotripsina, elastase, fosfolipase e mais tripsina. A cascata acontece no lúmen, longe do tecido.', 'Se a tripsina liga dentro do ácino (cálculo na papila, álcool, triglicerídeos altos), a cascata digere o próprio pâncreas: pancreatite aguda.'][s];
+    return { html: K.diagram(body, { w: 730, h: 500 }), caption };
+  }
+});
+
+// 23 · Prova real: pancreatite aguda na prática clínica
+add({
+  id: 'pancreatite', kind: 'explicar', kicker: 'Quando falha', title: 'Pancreatite aguda: diagnóstico, causa, gravidade e conduta',
+  sources: ['atlanta', 'waterfall'],
+  steps: [{ id: 'diagnostico', label: '', duration: 1 }, { id: 'causas', label: '', duration: .8 }, { id: 'gravidade', label: '', duration: .8 }, { id: 'waterfall', label: '', duration: 1.4 }],
+  render({ state, time }) {
+    const s = state.step, e = M.enter(time, .05, .5);
+    let v = '';
+    if (s === 0) v = ['dor epigástrica em faixa', 'lipase ≥ 3 × o limite', 'imagem típica (TC, US)'].map((t, i) => `<g ${K.rise(M.enter(time, .1 + i * .2, .5))}><rect x="20" y="${40 + i * 110}" width="520" height="80" rx="16" fill="${i < 2 ? 'var(--accent-soft)' : 'var(--bg)'}"/><text class="nm ${i < 2 ? 'a' : ''}" x="60" y="${90 + i * 110}">${i < 2 ? '✓' : '·'}</text>${T(100, 88 + i * 110, t, 'lbl')}</g>`).join('') + `<g ${K.rise(M.enter(time, .8, .5))}>${T(20, 390, '2 de 3 = diagnóstico', 'nm w')}</g>`;
+    if (s === 1) v = [['cálculo biliar', 'a principal'], ['álcool', 'a segunda'], ['triglicerídeos > 1.000 mg/dL', ''], ['pós-CPRE, fármacos', '']].map(([a, b], i) => `<g ${K.rise(M.enter(time, .1 + i * .15, .5))}>${T(20, 70 + i * 90, a, i < 2 ? 'nm' : 'lbl')}${b ? T(20, 100 + i * 90, b, 'lbl m') : ''}</g>`).join('');
+    if (s === 2) v = [['leve', 'sem falência orgânica', '#c9e4df'], ['moderadamente grave', 'falência < 48 h ou complicação local', '#7cc0b4'], ['grave', 'falência orgânica > 48 h', 'var(--warm)']].map(([a, b, c], i) => `<g ${K.rise(M.enter(time, .1 + i * .2, .5))}><rect x="20" y="${40 + i * 120}" width="22" height="90" rx="6" fill="${c}"/>${T(60, 76 + i * 120, a, 'nm')}${T(60, 108 + i * 120, b, 'lbl m')}</g>`).join('');
+    if (s === 3) { const g = prog(state, time, 3, .2, 1.2), b = (x, val, lab, hot) => `<rect x="${x}" y="${330 - val * 12 * g}" width="120" height="${val * 12 * g}" rx="8" fill="${hot ? 'var(--warm)' : 'var(--accent)'}"/>${T(x + 60, 360, lab, 'lbl c')}${T(x + 60, 318 - val * 12 * g, `${fmt(val)}%`, 'nm c' + (hot ? ' w' : ''))}`; v = `${T(20, 40, 'sobrecarga de volume', 'lbl m')}${b(80, 20.5, 'agressiva', true)}${b(300, 6.3, 'moderada', false)}<line x1="40" y1="330" x2="500" y2="330" stroke="var(--line)" stroke-width="2"/>${T(20, 410, 'mortalidade: sem diferença', 'lbl')}`; }
+    const visual = `<svg viewBox="0 0 560 440" role="img"><g ${K.rise(e)}>${v}</g></svg>`;
+    const caption = ['Pela classificação de Atlanta revisada, bastam 2 dos 3 critérios. Com dor típica e lipase alta, a TC não é necessária para o diagnóstico.', 'Cálculo biliar e álcool respondem pela maioria. Sem nenhum dos dois, dose os triglicerídeos.', 'A gravidade depende da falência orgânica e de quanto ela dura, não do valor da lipase.', 'Ensaio WATERFALL (NEJM 2022): hidratação agressiva causou mais sobrecarga de volume (20,5% vs 6,3%) sem melhorar desfechos. Hoje: hidratação moderada e dieta oral precoce.'][s];
+    return { html: K.split({ say: `Na ${term('pancreatite aguda', ',')} a tripsina ligou dentro do pâncreas.`, read: 'A autodigestão inflama a glândula e pode inflamar o corpo todo, com choque e falência de órgãos. Se a causa for biliar, retirar a vesícula na mesma internação evita uma nova crise.', visual }), caption };
+  }
+});
+
+// 24 · Circulação êntero-hepática da bile
+add({
+  id: 'bile', kind: 'diagrama', kicker: 'Bile', title: 'Os ácidos biliares dão de 6 a 10 voltas por dia',
+  sources: ['boron', 'guyton'],
+  steps: [{ id: 'sintese', label: '', duration: 1.2 }, { id: 'vesicula', label: '', duration: 1.2 }, { id: 'cck', label: '', duration: 1.6 }, { id: 'ileo', label: '', duration: 2.2 }],
+  render({ state, time }) {
+    const s = state.step;
+    const liver = `<path d="M60 110 C80 50 300 40 340 80 C330 140 250 180 150 190 C90 196 50 160 60 110Z" fill="${s === 0 ? 'var(--warm-soft)' : 'var(--liver)'}" stroke="${s === 0 ? 'var(--warm)' : 'var(--tissue-line)'}" stroke-width="3"/>${T(130, 100, 'fígado', 'nm c')}`;
+    const gb = `<ellipse cx="150" cy="250" rx="30" ry="46" fill="${s === 1 || s === 2 ? 'var(--warm-soft)' : 'var(--bile)'}" stroke="${s === 1 || s === 2 ? 'var(--warm)' : 'var(--tissue-line)'}" stroke-width="3" transform="rotate(-20 150 250)"/>${T(40, 340, 'vesícula', 'lbl')}`;
+    const duct = `<path d="M200 190 L230 300" stroke="var(--bile)" stroke-width="10" stroke-linecap="round"/><path d="M168 212 C186 226 200 232 214 240" stroke="var(--bile)" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+    const gut = `<path d="M230 330 C300 330 300 360 380 360 C460 360 470 400 560 396 C620 394 650 380 660 360" fill="none" stroke="var(--tissue-2)" stroke-width="34" stroke-linecap="round"/>${T(340, 420, 'delgado', 'lbl m c')}${T(700, 444, 'íleo terminal', `lbl r ${s === 3 ? 'w' : ''}`)}`;
+    const portal = `<path d="M650 340 C690 240 600 150 340 100" fill="none" stroke="#9a6fb0" stroke-width="8" stroke-dasharray="3 12" stroke-linecap="round"/>${T(440, 76, 'veia porta', 'lbl c')}`;
+    const pathPts = [[200, 190], [230, 300], [300, 340], [380, 360], [560, 396], [650, 350], [640, 260], [520, 160], [340, 100], [220, 120]];
+    const p = s === 0 ? 0 : s === 1 ? .1 * prog(state, time, 1, .1, 1) : s === 2 ? .1 + .3 * prog(state, time, 2, .1, 1.4) : .4 + .6 * prog(state, time, 3, .1, 2);
+    let dots = ''; for (let i = 0; i < 6; i++) { const q = p - i * .025; if (q > 0 && s > 0) { const [x, y] = along(pathPts, q); dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="var(--warm)" ${i ? 'opacity=".5"' : 'data-qa-focal="sais"'}/>`; } }
+    const counter = `<g ${R(state, time, 3, 1.4)}>${T(360, 484, '95% voltam · 5% nas fezes (~0,5 g/dia)', 'lbl w c')}</g>`;
+    const body = portal + liver + duct + gb + gut + dots + counter;
+    const caption = ['O fígado converte colesterol em ácidos biliares e os conjuga com glicina ou taurina. É a principal via de eliminação do colesterol.', 'Entre as refeições, a bile vai para a vesícula, que a concentra 5 a 10 vezes.', 'A gordura do almoço libera CCK: a vesícula contrai, o esfíncter de Oddi relaxa e a bile emulsifica a gordura em micelas no duodeno.', 'No íleo terminal, 95% dos sais biliares são reabsorvidos e voltam pela veia porta. Um estoque de ~3 g dá de 6 a 10 voltas por dia.'][s];
+    return { html: K.diagram(body, { w: 720, h: 500, view: '30 30 680 470' }), caption };
+  }
+});
+
+// 25 · Bilirrubina e as icterícias (interativo)
+const ICT = {
+  normal: { name: 'normal', brk: null, bi: 'normal', bd: 'normal', urina: 'amarelo-clara', fezes: 'marrons', cap: 'Na Ana: a hemoglobina vira bilirrubina indireta (BI); o fígado a conjuga em direta (BD), que a bile leva ao intestino.' },
+  hemolise: { name: 'hemólise', brk: 0, bi: '↑↑', bd: 'normal', urina: 'sem bilirrubina', fezes: 'escuras', cap: 'Hemólise: chega mais BI do que o fígado conjuga. A urina não escurece: a BI viaja presa à albumina e não passa no rim.' },
+  gilbert: { name: 'Gilbert', brk: 2, bi: '↑ leve', bd: 'normal', urina: 'normal', fezes: 'marrons', cap: 'Gilbert: a enzima UGT1A1 trabalha a ~30%. Icterícia leve no jejum, no estresse ou em infecções. Comum e benigno.' },
+  hepatite: { name: 'hepatite', brk: 2, bi: '↑', bd: '↑', urina: 'escura (colúria)', fezes: 'podem clarear', cap: 'Hepatite: o hepatócito lesado falha em captar, conjugar e excretar. Sobem as duas frações e ALT/AST disparam.' },
+  obstrucao: { name: 'obstrução', brk: 3, bi: 'normal', bd: '↑↑', urina: 'escura (colúria)', fezes: 'acólicas', cap: 'Obstrução: a BD não chega ao intestino e reflui ao sangue; hidrossolúvel, sai na urina. Sem bile no intestino, fezes acólicas. FA e GGT sobem.' }
+};
+add({
+  id: 'bilirrubina', kind: 'diagrama', kicker: 'Variação', title: 'Onde o caminho da bilirrubina trava, muda a icterícia',
+  sources: ['boron'],
+  initialInputs: { c: 'normal' },
+  controls: [{ key: 'c', type: 'choice', label: 'Condição', options: Object.entries(ICT).map(([v, c]) => ({ value: v, label: c.name })) }],
+  auditCases: ['hemolise', 'gilbert', 'hepatite', 'obstrucao'].map(v => ({ id: v, inputs: { c: v } })),
+  steps: [{ id: 'caminho', label: '', duration: 1.8 }, { id: 'condicao', label: '', duration: .8 }],
+  render({ state, time }) {
+    const c = ICT[state.inputs.c], show = state.step >= 1, brk = show ? c.brk : null;
+    const nodes = [['hemácia', 70, ''], ['BI', 220, 'na albumina'], ['fígado', 370, 'UGT1A1'], ['BD', 520, 'na bile'], ['intestino', 670, '']];
+    let g = '';
+    nodes.forEach(([n, x, sub], i) => {
+      const hot = brk === i, e = on(state, time, 0, .1 + i * .25);
+      g += `<g ${K.rise(e)}><rect x="${x - 60}" y="50" width="120" height="64" rx="16" fill="${hot ? 'var(--warm-soft)' : 'var(--bg)'}" stroke="${hot ? 'var(--warm)' : 'var(--line)'}" stroke-width="${hot ? 4 : 2}"/>${T(x, 90, n, `lbl c ${hot ? 'w' : ''}`)}${sub ? T(x, 144, sub, 'lbl m c') : ''}</g>`;
+      if (i) g += `<g ${K.rise(e)}>${arrow(`M${nodes[i - 1][1] + 62} 82 L${x - 64} 82`, '', 3)}</g>`;
+    });
+    g += `<g ${R(state, time, 0, 1.3)}>${arrow('M670 116 L670 170', '', 3)}${T(670, 200, 'fezes', 'lbl c')}${arrow('M630 116 C610 170 590 190 560 196', '', 3)}${T(546, 204, 'urobilinogênio → urina', 'lbl r m')}</g>`;
+    const rows = [['bilirrubina indireta', c.bi], ['bilirrubina direta', c.bd], ['urina', c.urina], ['fezes', c.fezes]];
+    const tbl = rows.map(([a, b], i) => `<g ${R(state, time, 1, .05 + i * .08)}>${T(40, 290 + i * 44, a, 'lbl m')}${T(330, 290 + i * 44, b, `lbl ${b.includes('↑') || b.includes('escura') || b.includes('acólicas') ? 'w' : ''}`, `data-qa-text="ict-${i}"`)}</g>`).join('');
+    const body = arrowDefs + g + `<line x1="20" y1="240" x2="730" y2="240" stroke="var(--line)" stroke-width="2"/>` + tbl;
+    const caption = state.step === 0 ? 'A hemácia velha vira bilirrubina indireta, presa à albumina. O fígado a conjuga e excreta como direta na bile.' : c.cap;
+    return { html: K.diagram(body, { w: 740, h: 450 }), caption };
+  }
+});
+
+// 26 · Litíase biliar: o local define a doença (interativo)
+const STONE = {
+  vesicula: { name: 'vesícula', at: [150, 300], hot: ['gb'], say: 'Cálculo solto na vesícula: colelitíase.', read: 'Bile supersaturada de colesterol, pouco sal biliar ou vesícula que esvazia mal precipitam cristais. A maioria nunca dá sintoma; achado de ultrassom sem dor, em geral, não exige cirurgia.', cap: 'Colelitíase: o cálculo está solto e não obstrui nada. Em geral, assintomático.' },
+  cistico: { name: 'ducto cístico', at: [196, 238], hot: ['gb', 'cyst'], say: 'Cálculo no cístico: cólica biliar ou colecistite.', read: 'Se o cálculo tampa o cístico por algumas horas e solta, é cólica biliar. Se fica preso, a vesícula distende e inflama: colecistite aguda, com dor no hipocôndrio direito por mais de 6 horas, febre e sinal de Murphy. Tratamento: antibiótico e colecistectomia precoce.', cap: 'Cístico obstruído: a vesícula não esvazia. Dor por mais de 6 h, febre e Murphy positivo sugerem colecistite.' },
+  coledoco: { name: 'colédoco', at: [262, 300], hot: ['cbd', 'hep'], say: 'Cálculo no colédoco: icterícia obstrutiva e risco de colangite.', read: 'Coledocolitíase dá icterícia, colúria, acolia e FA e GGT altas. Se a bile parada infecta, é colangite: febre, icterícia e dor (tríade de Charcot); com hipotensão e confusão, pêntade de Reynolds. Exige antibiótico e drenagem biliar, em geral por CPRE.', cap: 'Colédoco obstruído: é a icterícia obstrutiva da tela anterior. Febre junto sugere colangite.' },
+  ampola: { name: 'ampola', at: [282, 380], hot: ['cbd', 'panc'], say: 'Cálculo na ampola: pancreatite biliar.', read: 'Na ampola, o cálculo bloqueia o colédoco e o ducto pancreático ao mesmo tempo, e a tripsina liga dentro do pâncreas. Depois do episódio, a colecistectomia na mesma internação evita uma nova crise.', cap: 'Ampola obstruída: colédoco e ducto pancreático juntos. É a causa mais comum de pancreatite aguda.' }
+};
+add({
+  id: 'litiase', kind: 'explicar', kicker: 'Quando falha', title: 'Onde o cálculo para, decide a doença',
+  sources: ['tokyo', 'atlanta', 'guyton'],
+  initialInputs: { l: 'vesicula' },
+  controls: [{ key: 'l', type: 'choice', label: 'Local do cálculo', options: Object.entries(STONE).map(([v, s]) => ({ value: v, label: s.name })) }],
+  auditCases: ['cistico', 'coledoco', 'ampola'].map(v => ({ id: v, inputs: { l: v } })),
+  steps: [{ id: 'ver', label: '', duration: 1 }],
+  render({ state, time }) {
+    const st = STONE[state.inputs.l], H = id => st.hot.includes(id), e = on(state, time, 0, .2, .6);
+    const col = id => H(id) ? 'var(--warm)' : 'var(--bile)';
+    const g = `<path d="M40 70 C80 20 360 20 420 60 C400 120 320 150 220 160 C130 168 40 140 40 70Z" fill="var(--liver)" opacity=".9"/>${T(230, 100, 'fígado', 'lbl c')}
+      <path d="M200 150 L230 200 M290 150 L250 200" stroke="${col('hep')}" stroke-width="12" stroke-linecap="round"/>
+      <path d="M240 200 L262 330 C266 360 276 370 282 384" fill="none" stroke="${col('cbd')}" stroke-width="14" stroke-linecap="round"/>
+      <path d="M244 230 C220 236 205 236 194 240" stroke="${col('cyst')}" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="150" cy="290" rx="44" ry="66" transform="rotate(-25 150 290)" fill="${H('gb') ? 'var(--warm-soft)' : 'var(--bile)'}" stroke="${H('gb') ? 'var(--warm)' : 'var(--tissue-line)'}" stroke-width="3" opacity=".95"/>
+      <path d="M470 330 C420 340 340 360 292 384" stroke="${H('panc') ? 'var(--warm)' : '#d9bd76'}" stroke-width="10" stroke-linecap="round"/><path d="M300 330 C380 300 480 290 560 300 C570 330 540 350 470 360 C400 370 330 372 300 360Z" fill="${H('panc') ? 'var(--warm-soft)' : 'var(--panc)'}" opacity=".85"/>
+      <path d="M260 400 C240 470 340 480 360 420" fill="none" stroke="var(--tissue-2)" stroke-width="40" stroke-linecap="round"/>
+      ${T(120, 380, 'vesícula', 'lbl c')}${T(310, 250, 'colédoco', 'lbl')}${T(500, 276, 'pâncreas', 'lbl c')}${T(380, 470, 'duodeno', 'lbl')}
+      <g ${K.rise(e)}><circle cx="${st.at[0]}" cy="${st.at[1]}" r="15" fill="#7a5a3a" stroke="#fff" stroke-width="3" data-qa-focal="calculo"/></g>`;
+    const visual = `<svg viewBox="20 10 560 490" role="img">${g}</svg>`;
+    return { html: K.split({ say: st.say, read: st.read, visual }), caption: st.cap };
+  }
+});
+
+// 27 · Prática: diagnosticar
+add(K.quiz({
+  id: 'pratica-colangite', kicker: 'Sua vez', title: 'Seu Raimundo chegou febril e amarelo', sources: ['tokyo'],
+  question: 'Seu Raimundo, 58 anos, tem febre de 39 °C, icterícia e dor no hipocôndrio direito. PA 80 × 50 mmHg e está confuso. Ultrassom: colédoco dilatado. O que fazer?',
+  hint: 'Conte os sinais: são três ou cinco?',
+  correct: 'drenagem',
+  options: [{ value: 'colecistectomia', label: 'Colecistectomia de urgência' }, { value: 'drenagem', label: 'Antibiótico, ressuscitação e drenagem biliar urgente (CPRE)' }, { value: 'suporte', label: 'Suporte e sorologias para hepatite' }],
+  feedback: {
+    drenagem: 'Isso. Febre, icterícia e dor (Charcot) com hipotensão e confusão formam a pêntade de Reynolds: colangite grave. A bile infectada está sob pressão; antibiótico sozinho não basta, é preciso drenar o colédoco.',
+    colecistectomia: 'O problema não está na vesícula: o colédoco dilatado com febre e icterícia indica bile infectada e parada. Primeiro drenar a via biliar; a vesícula se resolve depois, eletivamente.',
+    suporte: 'Hepatite não explica colédoco dilatado nem choque. Com Charcot mais hipotensão e confusão, esperar sorologias atrasa a drenagem de uma colangite grave.'
+  }
+}));
+
+</script>
+<script>
+/* Capítulo 5 · Intestino delgado: absorção, água, diarreia, celíaca. */
+
+// 28 · Absorção por nutriente (interativo)
+const NUTR = {
+  glicose: { name: 'glicose', where: 'jejuno', ap: 'SGLT1 (+ 2 Na⁺)', bl: 'GLUT2', dest: 'sangue', cap: 'Glicose e galactose entram pelo SGLT1 junto com sódio e saem pelo GLUT2. O sódio puxa a glicose: guarde isso para a cólera.' },
+  frutose: { name: 'frutose', where: 'jejuno', ap: 'GLUT5', bl: 'GLUT2', dest: 'sangue', cap: 'A frutose entra por difusão facilitada no GLUT5, sem sódio, e por isso é absorvida mais devagar. Excesso de frutose fermenta e dá gases.' },
+  proteina: { name: 'proteína', where: 'jejuno', ap: 'PepT1 (+ H⁺)', bl: 'transportador de aminoácido', dest: 'sangue', cap: 'As proteínas do bife chegam como aminoácidos e di/tripeptídeos. O PepT1 leva os peptídeos com H⁺; peptidases dentro da célula terminam o serviço.' },
+  gordura: { name: 'gordura', where: 'jejuno', ap: 'micela → difusão', bl: 'quilomícron', dest: 'linfa (lácteo)', cap: 'Ácidos graxos chegam em micelas de sais biliares, difundem, viram triglicerídeo de novo e saem em quilomícrons pelo vaso linfático, não pelo sangue.' },
+  b12: { name: 'vitamina B12', where: 'íleo terminal', ap: 'cubilina', bl: 'transcobalamina', dest: 'sangue', cap: 'A B12 precisa do fator intrínseco da célula parietal e só é absorvida no íleo terminal. Gastrite atrófica ou ressecção do íleo causam deficiência.' },
+  ferro: { name: 'ferro', where: 'duodeno', ap: 'DMT1 (Fe²⁺)', bl: 'ferroportina', dest: 'sangue', cap: 'O ferro é absorvido no duodeno pelo DMT1 e sai pela ferroportina, que a hepcidina fecha quando há ferro de sobra. Celíaca no duodeno causa anemia ferropriva.' }
+};
+add({
+  id: 'absorcao', kind: 'diagrama', kicker: 'Intestino delgado', title: 'Cada nutriente tem sua porta no enterócito',
+  sources: ['boron'],
+  initialInputs: { n: 'glicose' },
+  controls: [{ key: 'n', type: 'choice', label: 'Nutriente', options: Object.entries(NUTR).map(([v, n]) => ({ value: v, label: n.name })) }],
+  auditCases: Object.keys(NUTR).filter(k => k !== 'glicose').map(k => ({ id: k, inputs: { n: k } })),
+  steps: [{ id: 'ver', label: '', duration: 2.4 }],
+  render({ state, time }) {
+    const n = NUTR[state.inputs.n], fat = state.inputs.n === 'gordura';
+    let mv = ''; for (let x = 150; x < 560; x += 22) mv += `<rect x="${x}" y="96" width="12" height="40" rx="6" fill="var(--tissue-2)" stroke="var(--tissue-line)" stroke-width="1.5"/>`;
+    const cell = `<rect x="140" y="134" width="440" height="220" rx="14" fill="#fbe9e3" stroke="var(--tissue-line)" stroke-width="3"/>${mv}${T(560, 70, 'lúmen', 'lbl m c')}${T(160, 250, 'enterócito', 'lbl m')}`;
+    const vessel = `<rect x="120" y="400" width="${fat ? 230 : 480}" height="44" rx="22" fill="#f2c9c9" opacity="${fat ? .45 : 1}"/>${fat ? '<rect x="370" y="400" width="230" height="44" rx="22" fill="#f4ecd2" stroke="#d8c58c" stroke-width="2"/>' : ''}${T(fat ? 485 : 470, 478, n.dest, 'lbl c')}`;
+    const ap = `<rect x="330" y="118" width="60" height="34" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/>${T(318, 40, n.ap, 'lbl a r')}<line x1="322" y1="46" x2="344" y2="116" stroke="var(--accent)" stroke-width="2"/>`;
+    const bl = `<rect x="330" y="338" width="60" height="34" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="3"/>${T(600, 330, n.bl, 'lbl a r')}`;
+    const p = prog(state, time, 0, .3, 2.2, M.linear);
+    const [mx, my] = along([[360, 40], [360, 130], [360, 250], [360, 340], [fat ? 485 : 360, 420]], p);
+    const mol = `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="13" fill="var(--warm)" stroke="#fff" stroke-width="2.5" data-qa-focal="nutriente"/>`;
+    const where = `${T(20, 478, `onde: ${n.where}`, 'lbl w')}`;
+    return { html: K.diagram(cell + vessel + ap + bl + mol + where, { w: 720, h: 500, view: '14 6 596 484' }), caption: n.cap };
+  }
+});
+
+// 29 · Água segue o sódio; a cólera e a reidratação oral
+add({
+  id: 'colera', kind: 'diagrama', kicker: 'Quando falha', title: 'A água segue o sódio e o cloro',
+  sources: ['boron', 'who-diarreia'],
+  steps: [{ id: 'saldo', label: '', duration: 1.4 }, { id: 'toxina', label: '', duration: 1.8 }, { id: 'tro', label: '', duration: 1.6 }],
+  render({ state, time }) {
+    const s = state.step;
+    const secr = s === 0 ? 1 : s === 1 ? M.lerp(1, 6, prog(state, time, 1, .3, 1.4)) : 6;
+    const abs = s < 2 ? 4 : M.lerp(4, 8, prog(state, time, 2, .2, 1.2));
+    const net = abs - secr;
+    const cellBox = (x, title, hot) => `<rect x="${x}" y="140" width="220" height="200" rx="16" fill="${hot ? 'var(--warm-soft)' : '#fbe9e3'}" stroke="${hot ? 'var(--warm)' : 'var(--tissue-line)'}" stroke-width="3"/>${T(x + 110, 380, title, 'nm c')}`;
+    const up = (x, w, lab, cls) => { const c = cls === 'w' ? 'var(--warm)' : 'var(--accent)'; return `<path d="M${x} 132 L${x} 58" stroke="${c}" stroke-width="${w.toFixed(1)}"/><path d="M${x - w / 2 - 10} 60 L${x} 34 L${x + w / 2 + 10} 60Z" fill="${c}"/>${T(x + w / 2 + 16, 80, lab, `lbl ${cls}`)}`; };
+    const down = (x, w, lab) => `<path d="M${x} 40 L${x} 112" stroke="var(--accent)" stroke-width="${w.toFixed(1)}"/><path d="M${x - w / 2 - 10} 110 L${x} 136 L${x + w / 2 + 10} 110Z" fill="var(--accent)"/>${T(x + w / 2 + 16, 80, lab, 'lbl a')}`;
+    let g = `<rect x="20" y="20" width="680" height="120" fill="#f2f7f6"/>${T(30, 130, 'lúmen', 'lbl m')}`;
+    g += cellBox(80, 'vilosidade', s === 2) + cellBox(420, 'cripta', s === 1);
+    g += down(190, 4 + abs * 2.4, `Na⁺ + água${s === 2 ? ' + glicose' : ''}`);
+    g += up(530, 4 + secr * 2.4, 'Cl⁻ + água', s >= 1 ? 'w' : 'a');
+    g += `<g ${R(state, time, 1, .1)}>${T(530, 230, 'AMPc ↑↑', 'nm w c')}${T(530, 270, 'CFTR aberto', 'lbl c')}</g>`;
+    g += `<g ${R(state, time, 2, .2)}>${T(190, 240, 'SGLT1 intacto', 'lbl c')}</g>`;
+    g += `${T(360, 450, `saldo: ${net >= 0 ? 'absorve' : 'secreta'} ${fmt(Math.abs(net) / 4, 1)} u`, `nm c ${net < 0 ? 'w' : ''}`, `data-qa-text="saldo" data-value="${net.toFixed(2)}"`)}${T(360, 480, 'unidades ilustrativas', 'lbl m c', 'font-style:italic')}`;
+    const caption = ['Na vilosidade, o enterócito absorve Na⁺ e a água vai atrás. Na cripta, o Cl⁻ sai pelo canal CFTR e leva água. No saldo, o delgado absorve.', 'A toxina da cólera trava a proteína Gs ligada: o AMPc dispara, o CFTR fica aberto e a cripta despeja água. A diarreia pode passar de 1 litro por hora.', 'O SGLT1 continua funcionando: glicose e sódio juntos arrastam água de volta. É a base da reidratação oral, que salva a maioria dos pacientes sem soro na veia.'][s];
+    return { html: K.diagram(g, { w: 720, h: 500 }), caption };
+  }
+});
+
+// 30 · Prova real: eletrólitos fecais e gap osmolar (calculadora)
+add({
+  id: 'gap', kind: 'mock', kicker: 'Prova real', title: 'Duas dosagens nas fezes separam os tipos de diarreia',
+  sources: ['gap'],
+  initialInputs: { na: 110, k: 35 },
+  controls: [{ key: 'na', type: 'range', label: 'Na⁺ fecal', min: 0, max: 150, step: 5, format: v => `${v} mmol/L` }, { key: 'k', type: 'range', label: 'K⁺ fecal', min: 0, max: 150, step: 5, format: v => `${v} mmol/L` }],
+  auditCases: [{ id: 'osmotica', inputs: { na: 40, k: 25 } }, { id: 'meio', inputs: { na: 70, k: 30 } }],
+  steps: [{ id: 'laudo', label: '', duration: .8 }, { id: 'calculo', label: '', duration: .9 }],
+  render({ state, time }) {
+    const { na, k } = state.inputs, gap = 290 - 2 * (na + k);
+    const type = gap < 50 ? 'secretória' : gap > 125 ? 'osmótica' : 'indefinida';
+    const e1 = on(state, time, 1, .1, .5);
+    const body = `<div class="app-hero"><span>Eletrólitos fecais · diarreia aquosa</span><b>${state.step ? `gap ${gap} mOsm/kg` : 'Na⁺ ' + na + ' · K⁺ ' + k}</b></div>
+      <div class="app-row"><span>Fórmula</span><b>290 − 2 × (Na⁺ + K⁺)</b></div>
+      <div class="app-row ${state.step ? 'on' : ''}" style="${e1.style}"><span>2 × (${na} + ${k})</span><b>${2 * (na + k)} mOsm/kg</b></div>
+      <div class="app-row ${state.step ? 'on' : ''}" style="${e1.style}"><span>Interpretação</span><b data-qa-text="tipo">${type === 'indefinida' ? 'faixa indefinida' : 'diarreia ' + type}</b></div>`;
+    const capR = type === 'secretória' ? `Gap ${gap}: os eletrólitos explicam a osmolalidade das fezes. A água está sendo secretada com Na⁺ e Cl⁻: diarreia secretória, que não melhora com jejum.` : type === 'osmótica' ? `Gap ${gap}: algo não medido segura água no lúmen, como lactose não absorvida, magnésio ou sorbitol. Diarreia osmótica: para com o jejum.` : `Gap ${gap}: entre 50 e 125 o cálculo não decide. Teste o jejum e procure outras pistas.`;
+    return { html: K.app({ title: 'Laboratório · fezes', body, badge: 'simulação' }), caption: state.step === 0 ? 'Mova os valores de Na⁺ e K⁺. O 290 é a osmolalidade do plasma, que as fezes têm ao sair do cólon.' : capR };
+  }
+});
+
+// 31 · Falha: doença celíaca
+add({
+  id: 'celiaca', kind: 'explicar', kicker: 'Quando falha', title: 'Na doença celíaca, o glúten apaga as vilosidades',
+  sources: ['celiaca'],
+  steps: [{ id: 'normal', label: '', duration: 1 }, { id: 'gluten', label: '', duration: 1.2 }, { id: 'atrofia', label: '', duration: 1.6 }, { id: 'diagnostico', label: '', duration: .8 }],
+  render({ state, time }) {
+    const atro = state.step < 2 ? 0 : prog(state, time, 2, .1, 1.4);
+    let v = '';
+    for (let i = 0; i < 6; i++) {
+      const x = 40 + i * 84, h = M.lerp(200, 26, atro), w = M.lerp(50, 76, atro);
+      v += `<path d="M${x} 330 L${x} ${330 - h + w / 2} C${x} ${330 - h - w / 3} ${x + w} ${330 - h - w / 3} ${x + w} ${330 - h + w / 2} L${x + w} 330Z" fill="var(--tissue-2)" stroke="var(--tissue-line)" stroke-width="2.5"/>`;
+      if (atro > .4) for (let j = 0; j < 3; j++) v += `<circle cx="${x + 12 + j * 22}" cy="${(330 - h + 18).toFixed(1)}" r="6" fill="var(--accent)" opacity="${M.clamp((atro - .4) / .4)}"/>`;
+    }
+    const cryptD = M.lerp(70, 140, atro);
+    v += `<rect x="30" y="330" width="510" height="${cryptD + 20}" fill="#fbe9e3"/>` + [0, 1, 2, 3, 4, 5].map(i => `<rect x="${78 + i * 84}" y="336" width="20" height="${cryptD}" rx="10" fill="#fff" stroke="var(--tissue-line)" stroke-width="2"/>`).join('');
+    const gl = `<g ${R(state, time, 1, .1)}>${[0, 1, 2, 3].map(i => `<rect x="${80 + i * 110}" y="64" width="54" height="20" rx="10" fill="var(--warm)"/>`).join('')}${T(30, 48, 'gliadina + tTG → linfócitos T', 'lbl w')}</g>`;
+    const lbl = state.step >= 2 ? `<g ${R(state, time, 2, 1)}>${T(556, 300, 'atrofia', 'lbl w')}${T(556, 420, 'criptas', 'lbl')}${T(556, 360, 'linfócitos', 'lbl a')}</g>` : `${T(556, 200, 'vilosidade', 'lbl m')}${T(556, 380, 'cripta', 'lbl m')}`;
+    const visual = `<svg viewBox="10 10 690 490" role="img">${v}${gl}${lbl}</svg>`;
+    const caption = ['Vilosidades normais multiplicam a área de absorção, sobretudo no duodeno e no jejuno.', 'Em quem tem HLA-DQ2 ou DQ8, a transglutaminase tecidual (tTG) modifica a gliadina do glúten, que passa a ativar linfócitos T na mucosa.', 'A inflamação achata as vilosidades, alonga as criptas e enche o epitélio de linfócitos (classificação de Marsh).', 'Diagnóstico: anti-tTG IgA com IgA total, ainda comendo glúten; confirmação por biópsia do duodeno (bulbo e pelo menos 4 fragmentos distais).'][state.step];
+    return { html: K.split({ say: `${term('Doença celíaca', ':')} uma reação imune ao glúten que destrói a superfície de absorção.`, read: 'Sem vilosidades, a absorção cai, sobretudo no duodeno: anemia por falta de ferro, osteoporose, diarreia, perda de peso e dermatite herpetiforme. Pode ser quase silenciosa. O tratamento é dieta sem glúten para sempre, e a mucosa se recupera.', visual }), caption };
+  }
+});
+
+// 32 · Prática: prever
+add(K.quiz({
+  id: 'pratica-lactose', kicker: 'Sua vez', title: 'O copo de leite do Pedro', sources: ['gap', 'boron'],
+  question: 'Pedro, 25 anos, tem distensão e diarreia aquosa sempre que toma leite. As fezes têm Na⁺ 40 e K⁺ 25 mmol/L. O que você prevê?',
+  hint: 'Calcule 290 − 2 × (Na⁺ + K⁺) antes de responder.',
+  correct: 'osmotica',
+  options: [{ value: 'secretoria', label: 'Diarreia secretória: não melhora com jejum' }, { value: 'osmotica', label: 'Diarreia osmótica: para com jejum de lactose' }, { value: 'inflamatoria', label: 'Diarreia inflamatória: sangue e leucócitos nas fezes' }],
+  feedback: {
+    osmotica: 'Isso. Gap = 290 − 2 × 65 = 160, acima de 125. Sem lactase, a lactose fica no lúmen segurando água, e as bactérias a fermentam em gases. Sem leite, a diarreia some. O teste do H₂ expirado confirma.',
+    secretoria: 'Secretória teria gap abaixo de 50, com Na⁺ e K⁺ altos explicando a osmolalidade. Aqui o gap é 290 − 130 = 160: sobra osmolalidade não medida, a lactose.',
+    inflamatoria: 'Nada indica inflamação: não há sangue, febre ou leucócitos, e a diarreia depende do leite. Gap de 160 aponta para um soluto osmótico, a lactose não digerida.'
+  }
+}));
+
+</script>
+<script>
+/* Capítulo 6 · Cólon, DII, SII, câncer colorretal e fechamento. */
+
+// 33 · Cólon: secar, fermentar, guardar, evacuar
+add({
+  id: 'colon', kind: 'diagrama', kicker: 'Cólon', title: 'O cólon seca, fermenta e guarda até a hora certa',
+  sources: ['guyton', 'boron'],
+  steps: [{ id: 'agua', label: '', duration: 1.8 }, { id: 'fermentacao', label: '', duration: 1.2 }, { id: 'massa', label: '', duration: 1.6 }, { id: 'defecacao', label: '', duration: 1.8 }],
+  render({ state, time }) {
+    const s = state.step;
+    const path = [[90, 430], [80, 300], [80, 120], [120, 90], [330, 90], [370, 120], [370, 330], [330, 400], [250, 420], [230, 470]];
+    let d = ''; path.forEach(([x, y], i) => d += `${i ? 'L' : 'M'}${x} ${y}`);
+    const colon = `<path d="${d}" fill="none" stroke="${s === 0 || s === 2 ? 'var(--warm)' : 'var(--tissue-line)'}" stroke-width="58" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--colon)" stroke-width="50" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const w = prog(state, time, 0, .1, 1.6, M.linear);
+    let water = ''; if (s === 0) for (let i = 0; i <= 18; i++) { const q = i / 18; if (q > w) break; const [x, y] = along(path, q); water += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(16 * (1 - q) + 3).toFixed(1)}" fill="var(--accent)" opacity=".55"/>`; }
+    const vol = s === 0 ? M.lerp(1.5, .1, w) : .1;
+    let bugs = ''; if (s === 1) for (let i = 0; i < 14; i++) { const [x, y] = along(path, .1 + i * .06); bugs += `<ellipse cx="${(x + 10 * Math.sin(i * 1.7)).toFixed(1)}" cy="${(y + 10 * Math.cos(i * 2.3)).toFixed(1)}" rx="9" ry="4" fill="var(--accent-ink)" opacity="${prog(state, time, 1, i * .04, .3 + i * .04).toFixed(2)}"/>`; }
+    let mass = ''; if (s === 2) { const [x, y] = along(path, M.lerp(.35, .85, prog(state, time, 2, .1, 1.4))); mass = `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="22" ry="18" fill="#8a6a4a" data-qa-focal="massa"/>`; }
+    // canal anal (detalhe)
+    const ext = s === 3, relax = prog(state, time, 3, .4, 1);
+    const inset = `<g ${R(state, time, 3, 0)}><rect x="460" y="70" width="240" height="410" rx="20" fill="var(--bg)"/>${T(580, 110, 'reto e canal anal', 'nm c')}
+      <path d="M520 140 C520 260 540 300 560 330 L560 420 M640 140 C640 260 620 300 600 330 L600 420" fill="none" stroke="var(--muscle)" stroke-width="14" stroke-linecap="round"/>
+      <rect x="${(538 - 6 * relax).toFixed(1)}" y="330" width="16" height="60" rx="6" fill="${ext ? 'var(--warm)' : 'var(--accent)'}"/><rect x="${(606 + 6 * relax).toFixed(1)}" y="330" width="16" height="60" rx="6" fill="${ext ? 'var(--warm)' : 'var(--accent)'}"/>
+      <rect x="512" y="344" width="16" height="70" rx="6" fill="#b04a3a"/><rect x="632" y="344" width="16" height="70" rx="6" fill="#b04a3a"/>
+      ${T(580, 432, 'interno relaxa', 'lbl c a')}${T(580, 462, 'externo segura', 'lbl c')}</g>`;
+    const lbls = `${T(80, 486, 'ceco', 'lbl m c')}${T(230, 44, 'cólon', 'lbl m c')}
+      ${s === 0 ? T(230, 260, `${fmt(vol)} L`, 'num c a', `data-qa-text="vol" data-value="${vol.toFixed(2)}"`) : ''}${s === 1 ? T(230, 250, 'fibra → AGCC', 'nm c a') + T(230, 290, 'butirato nutre a mucosa', 'lbl c') : ''}${s === 2 ? T(230, 250, 'movimento de massa', 'nm c w') : ''}`;
+    const body = colon + water + bugs + mass + lbls + inset;
+    const caption = ['Do ceco ao reto, o cólon absorve sódio (com ajuda da aldosterona) e água: 1,5 L chegam, ~0,1 L sai nas fezes.', 'Bactérias fermentam a fibra do feijão da Ana em ácidos graxos de cadeia curta (AGCC). O butirato é o combustível do colonócito; os gases vêm junto.', 'Uma a três vezes por dia, um movimento de massa empurra o conteúdo. O café da manhã do dia seguinte dispara o reflexo gastrocólico.', 'O reto distende e o esfíncter interno (liso, involuntário) relaxa por reflexo. O externo (estriado, nervo pudendo) segura até a Ana decidir.'][s];
+    return { html: K.diagram(body, { w: 720, h: 510, view: '20 20 690 490' }), caption };
+  }
+});
+
+// 34 · Crohn × retocolite ulcerativa (interativo)
+const DII = {
+  crohn: { name: 'doença de Crohn', segs: [[.02, .1], [.16, .26], [.62, .72]], ileo: true, transmural: true, feats: ['boca ao ânus, salteada', 'íleo terminal típico', 'transmural: fístulas', 'granulomas; fumo piora'] },
+  rcu: { name: 'retocolite ulcerativa', segs: [[.55, 1]], ileo: false, transmural: false, feats: ['do reto para cima', 'só mucosa: sangra', 'sem fístula ou granuloma', 'colangite esclerosante'] }
+};
+add({
+  id: 'dii', kind: 'diagrama', kicker: 'Variação', title: 'Crohn e retocolite: mesma família, mapas diferentes',
+  sources: ['ecco'],
+  initialInputs: { d: 'crohn' },
+  controls: [{ key: 'd', type: 'choice', label: 'Doença', options: Object.entries(DII).map(([v, d]) => ({ value: v, label: d.name })) }],
+  auditCases: [{ id: 'rcu', inputs: { d: 'rcu' } }],
+  steps: [{ id: 'mapa', label: '', duration: 1.2 }, { id: 'parede', label: '', duration: 1.2 }],
+  render({ state, time }) {
+    const d = DII[state.inputs.d], g = prog(state, time, 0, .1, 1);
+    const path = [[90, 430], [80, 300], [80, 120], [120, 90], [330, 90], [370, 120], [370, 330], [330, 400], [250, 420], [230, 470]];
+    const seg = (a, b, w, col) => { let p = ''; for (let i = 0; i <= 20; i++) { const [x, y] = along(path, a + (b - a) * i / 20); p += `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; } return `<path d="${p}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`; };
+    let colon = seg(0, 1, 52, 'var(--colon)');
+    const ileum = `<path d="M40 330 C60 380 70 420 88 430" fill="none" stroke="var(--tissue-2)" stroke-width="22" stroke-linecap="round"/>`;
+    d.segs.forEach(([a, b]) => colon += state.inputs.d === 'rcu' ? seg(b - (b - a) * g, b, 30, 'var(--warm)') : seg(a, a + (b - a) * g, 30, 'var(--warm)'));
+    const il = d.ileo ? `<path d="M40 330 C60 380 70 420 88 430" fill="none" stroke="var(--warm)" stroke-width="12" stroke-linecap="round" opacity="${g}"/>` : '';
+    const fist = d.transmural ? `<g opacity="${g}"><path d="M232 470 C260 480 280 476 300 466" stroke="var(--warm)" stroke-width="4" fill="none" stroke-dasharray="6 5"/>${T(306, 476, 'fístula', 'lbl w')}</g>` : '';
+    // corte da parede
+    const tw = prog(state, time, 1, .1, 1);
+    const layers = [['mucosa', 'var(--tissue-2)'], ['submucosa', '#fbe9e3'], ['muscular', 'var(--muscle)'], ['serosa', '#fff']];
+    const wall = `<g ${R(state, time, 1, 0)}>${layers.map(([n, c], i) => `<rect x="430" y="${100 + i * 56}" width="140" height="56" fill="${c}" stroke="var(--tissue-line)" stroke-width="1.5"/>${T(582, 136 + i * 56, n, 'lbl m')}`).join('')}
+      <rect x="460" y="100" width="40" height="${((d.transmural ? 224 : 56) * tw).toFixed(1)}" fill="var(--warm)" opacity=".75"/>${T(430, 80, d.transmural ? 'parede toda inflama' : 'só a mucosa inflama', 'lbl w')}</g>`;
+    const featsN = `<g ${R(state, time, 1, .4)}>${d.feats.map((f, i) => T(i < 2 ? 20 : 380, 556 + (i % 2) * 36, f, 'lbl')).join('')}</g>`;
+    const feats = `<g ${R(state, time, 1, .4)}>${d.feats.map((f, i) => T(430, 392 + i * 34, f, 'lbl')).join('')}</g>`;
+    const common = ileum + colon + il + fist + wall;
+    const body = common + feats + T(80, 486, 'ceco', 'lbl m c') + T(230, 54, 'cólon', 'lbl m c') + T(160, 470, 'reto', 'lbl m r') + T(14, 312, 'íleo', 'lbl m');
+    const capMap = state.inputs.d === 'crohn' ? 'Crohn: lesões salteadas em qualquer ponto do tubo, mais no íleo terminal e no cólon direito, com doença perianal.' : 'Retocolite: começa no reto e sobe de forma contínua; pode parar no sigmoide ou tomar o cólon inteiro. Não atinge o delgado.';
+    const capWall = state.inputs.d === 'crohn' ? 'Por ser transmural, o Crohn fura e estreita: fístulas, abscessos e estenoses. Granulomas na biópsia reforçam o diagnóstico.' : 'Por ficar na mucosa, a retocolite sangra: diarreia com sangue, urgência e tenesmo. Fumar tende a protegê-la; parar de fumar pode desencadeá-la.';
+    const narrow = (common + featsN + T(80, 486, 'ceco', 'lbl m c') + T(230, 44, 'cólon', 'lbl m c') + T(160, 470, 'reto', 'lbl m r') + T(14, 312, 'íleo', 'lbl m'));
+    return { html: K.diagram(body, { w: 740, h: 520, view: '6 24 728 494', narrow: { body: narrow, w: 740, h: 610 } }), caption: state.step === 0 ? capMap : capWall };
+  }
+});
+
+// 35 · Falha funcional: SII (Roma IV)
+add({
+  id: 'sii', kind: 'explicar', kicker: 'Quando falha', title: 'Na SII o intestino é normal; a sensação não',
+  sources: ['roma'],
+  steps: [{ id: 'dor', label: '', duration: 1.6 }, { id: 'criterios', label: '', duration: 1 }, { id: 'alarme', label: '', duration: 1 }],
+  render({ state, time }) {
+    const s = state.step;
+    let v = '';
+    if (s === 0) { const f = prog(state, time, 0, .1, 1.4, M.linear); for (let w = 0; w < 13; w++) for (let dd = 0; dd < 7; dd++) { const i = w * 7 + dd, pain = M.seeded(7, i) < .3 || dd === (w * 3) % 7; v += `<rect x="${30 + dd * 64}" y="${30 + w * 30}" width="56" height="24" rx="5" fill="${i / 91 <= f && pain ? 'var(--warm)' : 'var(--bg)'}"/>`; } v += T(30, 440, '13 semanas · ≥ 1 dia de dor por semana', 'lbl'); }
+    if (s === 1) v = ['ligada à evacuação', 'mudança na frequência', 'mudança na forma das fezes'].map((t, i) => `<g ${K.rise(M.enter(time, .1 + i * .2, .5))}><rect x="20" y="${50 + i * 110}" width="500" height="80" rx="16" fill="var(--accent-soft)"/>${T(60, 100 + i * 110, t, 'lbl')}</g>`).join('') + `<g ${K.rise(M.enter(time, .8, .5))}>${T(20, 410, 'precisa de 2 dos 3', 'nm a')}</g>`;
+    if (s === 2) v = ['começou depois dos 45–50 anos', 'sangue nas fezes ou anemia', 'perda de peso, febre', 'acorda à noite com sintomas', 'família com câncer colorretal ou DII'].map((t, i) => `<g ${K.rise(M.enter(time, .1 + i * .15, .5))}>${T(30, 70 + i * 74, '!', 'nm w')}${T(70, 70 + i * 74, t, 'lbl')}</g>`).join('');
+    const visual = `<svg viewBox="0 0 540 460" role="img">${v}</svg>`;
+    const caption = ['Roma IV: dor abdominal recorrente, em média pelo menos 1 dia por semana nos últimos 3 meses, com início há 6 meses ou mais.', 'A dor precisa ter 2 de 3 relações: com a evacuação, com a frequência ou com a forma das fezes. A forma define o subtipo: constipação, diarreia ou misto.', 'Sinais de alarme mudam a conversa: com qualquer um deles, investigue (colonoscopia, exames) antes de rotular como SII.'][s];
+    return { html: K.split({ say: `Na ${term('síndrome do intestino irritável', ',')} o diagnóstico é positivo, por critérios.`, read: 'Não há lesão: o problema está na sensibilidade visceral, no eixo intestino-cérebro, na microbiota e na motilidade. Sem sinais de alarme, não é preciso excluir tudo com exames; com eles, é obrigatório investigar.', visual }), caption };
+  }
+});
+
+// 36 · Câncer colorretal: sequência adenoma–carcinoma e rastreamento
+const CRC = [
+  { id: 'normal', gene: '', size: 0, cap: 'Mucosa normal do cólon: criptas que se renovam a cada poucos dias.' },
+  { id: 'apc', gene: 'APC', size: .35, cap: 'Perda do APC: a via Wnt fica ligada e a cripta não para de proliferar. Nasce um adenoma pequeno.' },
+  { id: 'kras', gene: 'KRAS', size: .7, cap: 'Mutação no KRAS: o adenoma cresce e fica mais displásico. Leva anos.' },
+  { id: 'tp53', gene: 'TP53', size: 1, cap: 'Perda do TP53: a célula escapa do controle de dano ao DNA e invade a submucosa. Agora é carcinoma. A sequência toda costuma levar uns 10 anos.' },
+  { id: 'rastreio', gene: '', size: 1, cap: 'Essa década é a janela do rastreamento: dos 45 aos 75 anos, colonoscopia a cada 10 anos ou teste imunoquímico fecal anual (USPSTF 2021).' }
+];
+add({
+  id: 'ccr', kind: 'diagrama', kicker: 'Mecanismo', title: 'O câncer colorretal leva cerca de 10 anos para se formar',
+  sources: ['vogelstein', 'uspstf'],
+  steps: CRC.map((c, i) => ({ id: c.id, label: '', duration: i ? 1.2 : .9 })),
+  render({ state, time }) {
+    const s = state.step, prevSize = s ? CRC[s - 1].size : 0, size = M.lerp(prevSize, CRC[s].size, prog(state, time, s, .1, 1));
+    let crypts = ''; for (let x = 40; x < 540; x += 50) crypts += `<rect x="${x}" y="250" width="22" height="80" rx="11" fill="#fff" stroke="var(--tissue-line)" stroke-width="2"/>`;
+    const mucosa = `<rect x="20" y="240" width="540" height="110" fill="var(--tissue-2)"/>${crypts}<rect x="20" y="350" width="540" height="60" fill="#fbe9e3"/><rect x="20" y="410" width="540" height="40" fill="var(--muscle)"/>${T(570, 300, 'mucosa', 'lbl m')}${T(570, 386, 'submucosa', 'lbl m')}`;
+    const r = 30 + 120 * size, polyp = size > 0 ? `<path d="M${290 - r} 242 C${290 - r} ${242 - r * 1.1} ${290 + r} ${242 - r * 1.1} ${290 + r} 242Z" fill="${s >= 3 ? '#c2410c' : 'var(--warm)'}" opacity=".85" data-qa-focal="lesao"/>` : '';
+    const inv = s >= 3 ? `<path d="M250 250 C240 300 260 350 240 ${M.lerp(250, 400, prog(state, time, 3, .3, 1)).toFixed(1)} M330 250 C340 300 320 350 340 ${M.lerp(250, 390, prog(state, time, 3, .3, 1)).toFixed(1)}" stroke="#c2410c" stroke-width="12" fill="none" stroke-linecap="round"/>` : '';
+    const genes = ['APC', 'KRAS', 'TP53'].map((gname, i) => `<g ${R(state, time, i + 1, .1)}>${T(90 + i * 200, 50, gname, `nm c ${s === i + 1 ? 'w' : ''}`)}${i ? arrow(`M${90 + (i - 1) * 200 + 50} 42 L${90 + i * 200 - 50} 42`, '', 3) : ''}</g>`).join('');
+    const scr = `<g ${R(state, time, 4, .1)}>${T(20, 496, '45–75 anos: colonoscopia ou FIT', 'nm a')}</g>`;
+    const body = arrowDefs + mucosa + polyp + inv + genes + scr + T(690, 140, 'esquemático', 'lbl m r', 'font-style:italic');
+    return { html: K.diagram(body, { w: 720, h: 524 }), caption: CRC[s].cap };
+  }
+});
+
+// 37 · Prática: diagnosticar
+add(K.quiz({
+  id: 'pratica-dii', kicker: 'Sua vez', title: 'O mapa da colonoscopia da Carla', sources: ['ecco', 'roma'],
+  question: 'Carla, 28 anos, não fuma. Há 2 meses tem diarreia com sangue, urgência e tenesmo. Colonoscopia: inflamação contínua do reto ao sigmoide, mucosa friável; íleo normal. Qual o diagnóstico mais provável?',
+  hint: 'Olhe onde começa e se há saltos.',
+  correct: 'rcu',
+  options: [{ value: 'crohn', label: 'Doença de Crohn' }, { value: 'rcu', label: 'Retocolite ulcerativa' }, { value: 'sii', label: 'Síndrome do intestino irritável' }],
+  feedback: {
+    rcu: 'Isso. Inflamação que começa no reto e sobe sem saltos, restrita à mucosa (sangue, tenesmo) e com íleo poupado é o mapa da retocolite. A biópsia deve mostrar colite crônica sem granulomas.',
+    crohn: 'O Crohn tende a ser salteado, poupa o reto com frequência e gosta do íleo terminal. Aqui a inflamação é contínua desde o reto e o íleo está normal: mapa de retocolite.',
+    sii: 'Sangue nas fezes é sinal de alarme e a colonoscopia mostrou inflamação. A SII não tem lesão visível; esse quadro é orgânico.'
+  }
+}));
+
+// 38 · Prática integradora: variar
+add(K.quiz({
+  id: 'pratica-ileo', kicker: 'Sua vez', title: 'E se faltar o íleo terminal?', sources: ['boron', 'ecco'],
+  question: 'Um paciente com Crohn teve 1 metro do íleo terminal retirado. Qual combinação você mais espera nos meses seguintes?',
+  hint: 'Lembre o que só o íleo terminal reabsorve.',
+  correct: 'b12',
+  options: [{ value: 'ferro', label: 'Anemia por falta de ferro e baixa de cálcio' }, { value: 'b12', label: 'Deficiência de B12 e diarreia por sais biliares' }, { value: 'acido', label: 'Hipersecreção ácida e úlcera duodenal' }],
+  feedback: {
+    b12: 'Isso. O íleo terminal é o único lugar que absorve a B12 com fator intrínseco e que reabsorve 95% dos sais biliares. Sem ele, falta B12 e os sais biliares chegam ao cólon, onde fazem o cólon secretar água. Perdas maiores esgotam o estoque e passam a dar esteatorreia e cálculos.',
+    ferro: 'Ferro e cálcio são absorvidos sobretudo no duodeno, que continua lá. O que some com o íleo terminal é a absorção da B12 e a reciclagem dos sais biliares.',
+    acido: 'A secreção ácida depende do estômago e da gastrina; o íleo não participa diretamente. O que falta aqui é o que só o íleo terminal faz: absorver B12 e reabsorver sais biliares.'
+  }
+}));
+
+// 39 · Fechamento
+add({
+  id: 'resumo', kind: 'resumo', kicker: 'Fechamento', title: 'O almoço da Ana, agora com as falhas no mapa',
+  sources: ['guyton'],
+  steps: [{ id: 'cartoes', label: '', duration: 1.4 }],
+  render({ time }) {
+    return {
+      html: K.cards([
+        { icon: '↓', text: 'Esôfago: duas portas e uma onda.', sub: 'EEI que não abre: acalasia. Que abre fora de hora: DRGE.' },
+        { icon: 'H⁺', text: 'Estômago: ácido com freio.', sub: 'Agressão maior que defesa: úlcera, por H. pylori ou AINE.' },
+        { icon: '⟳', text: 'Pâncreas e bile: ligar no lugar certo.', sub: 'Tripsina no ácino: pancreatite. Cálculo: da cólica à colangite.' },
+        { icon: 'Na⁺', text: 'Intestino: a água segue o sódio.', sub: 'Cólera, celíaca, DII e câncer são falhas de transporte, mucosa ou crescimento.' }
+      ], time),
+      caption: 'O almoço da Ana passou por tudo isso sem ela perceber. Quando algo der errado, você já sabe em que etapa procurar.'
+    };
+  }
+});
+
+</script>
+<script>
+window.lesson = LessonPlayer.create({ root: '#lesson', title: 'TGI · fisiologia e doenças', lang: 'pt-BR', sources: SOURCES, slides: window.SLIDES });
+
+</script>
+</body></html>
